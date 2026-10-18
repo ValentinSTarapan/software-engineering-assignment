@@ -13,7 +13,7 @@ Welcome to the repository. These commandments govern how our code is written, st
 ## 0. The Law of Provenance and Attribution
 
 1. **The Header Mandate:** Every single file across the repository must begin with a standardized header comment declaring its lineage and the degree of artificial intelligence involvement.
-2. **AIs:** The attribution marker must use one of the following exact categories:
+2. **AI:** The attribution marker must use one of the following exact categories:
 
 - **`> 50%`** (Extensive - _prompsitiute_)
 - **`20% - 50%`** (Majorly assisted - _clankersexual_)
@@ -89,7 +89,7 @@ Refactored UserAccountProcessor:
 
 ```typescript
 /**
- * File: userAccountProcessor.ts
+ * File: user_account_processor.ts
  * Author: Development Team
  * AI: 0% (actually human)
  */
@@ -128,7 +128,7 @@ Refactored DiscountCalculator:
 
 ```typescript
 /**
- * File: discountCalculator.ts
+ * File: discount_calculator.ts
  * Author: Development Team
  * AI: 0% (actually human)
  */
@@ -241,7 +241,7 @@ Refactored OrderService:
 
 ```typescript
 /**
- * File: orderService.ts
+ * File: order_service.ts
  * Author: Development Team
  * AI: 0% (actually human)
  */
@@ -276,7 +276,7 @@ Visibility and State Example:
 
 ```typescript
 /**
- * File: userSessionManager.ts
+ * File: user_session_manager.ts
  * Author: Development Team
  * AI: 0% (actually human)
  */
@@ -299,7 +299,7 @@ Side Effect Documentation Example:
 
 ```typescript
 /**
- * File: userPersistenceService.ts
+ * File: user_persistence_service.ts
  * Author: Development Team
  * AI: 0% (actually human)
  *
@@ -337,7 +337,7 @@ Nomenclature Example:
 
 ```typescript
 /**
- * File: userManagementService.ts
+ * File: user_management_service.ts
  * Author: Development Team
  * AI: 0% (actually human)
  */
@@ -431,3 +431,36 @@ To manage, compile, and execute the monorepo workspaces, run the following root 
     ```bash
     npm run start
     ```
+
+---
+
+## XI. Thou Shalt Obey Strict Naming Conventions
+
+1. **Class Names:** Must follow `PascalCase` (e.g., `UserRegistrationService`).
+2. **File Names:** Must follow `snake_case` (e.g., `user_registration_service.ts`).
+3. **Methods and Functions:** Must follow `pascalCase` (e.g., `createNewUserRecord`).
+4. **HTML Class Names, IDs, and Attributes:** Must follow `kebab-case` (e.g., `user-profile-container`, `submit-button`).
+5. **Variables:** Must follow `pascalCase` (e.g., `userEntityInstance`).
+6. **Global Constants:** Must follow `UPPER_SNAKE_CASE` (e.g., `MAXIMUM_RETRY_ATTEMPTS`).
+7. **Local Constants:** Must follow `pascalCase` (e.g., `resolvedUserIdentifier`).
+8. **Interfaces and Types:** Must follow `PascalCase` with descriptive semantic suffixes (e.g., `UserEntityInterface`).
+9. **React and JSX/TSX:** Must follow `PascalCase` as their filename and function/method name (e.g., `SendButton.tsx`, `function SendButton()`).
+
+Naming Conventions Example:
+
+```typescript
+/**
+ * File: user_registration_controller.ts
+ * Author: Development Team
+ * AI: 0% (actually human)
+ */
+
+const MAXIMUM_LOGIN_ATTEMPTS: number = 3;
+
+export class UserRegistrationController {
+    public async registerNewUserAccount(userPayload: UserEntityInterface): Promise<UserEntityInterface ErrorRecord |> {
+        const resolvedAttemptLimit: number = MAXIMUM_LOGIN_ATTEMPTS;
+        return await processRegistration(userPayload, resolvedAttemptLimit);
+    }
+}
+```
