@@ -13,7 +13,8 @@ Welcome to the repository. These commandments govern how our code is written, st
 ## 0. The Law of Provenance and Attribution
 
 1. **The Header Mandate:** Every single file across the repository must begin with a standardized header comment declaring its lineage and the degree of artificial intelligence involvement.
-2. **AI:** The attribution marker must use one of the following exact categories:
+2. As per the rules of the assignment, no AI code may be used on any core logic.
+3. **AI:** The attribution marker must use one of the following exact categories:
 
 - **`> 50%`** (Extensive - _prompsitiute_)
 - **`20% - 50%`** (Majorly assisted - _clankersexual_)
