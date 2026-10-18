@@ -1,0 +1,25 @@
+{
+	"name": "my-fullstack-app",
+	"private": true,
+	"workspaces": [
+		"shared",
+		"client",
+		"server"
+	],
+	"scripts": {
+		"clean": "rimraf client/dist server/dist shared/dist",
+		"build:shared": "npm run build --workspace=shared",
+		"build:client": "npm run build --workspace=client",
+		"build:server": "npm run build --workspace=server",
+		"build": "npm run build:shared && npm run build:client && npm run build:server",
+		"watch:server": "npm run watch --workspace=server",
+		"watch:client": "npm run dev --workspace=client",
+		"watch": "concurrently \"npm run watch:server\" \"npm run watch:client\"",
+		"start:server": "node server/dist/server.js",
+		"start": "npm run build && npm run start:server"
+	},
+	"devDependencies": {
+		"concurrently": "^8.2.2",
+		"rimraf": "^5.0.5"
+	}
+}
