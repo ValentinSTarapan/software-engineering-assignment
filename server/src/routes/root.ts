@@ -7,14 +7,12 @@
  * - Sends HTTP response back to client
  *
  * How to use:
- * app.get('/', root);
+ * app.get('/', handleRootRequest);
  */
-import { Router, type Request, type Response } from 'express';
-import * as server from '../server.js';
+import { type Request, type Response } from 'express';
 import * as path from 'path';
+import * as server from '../server.ts';
 import { readFileContent } from '../helpers/files.ts';
-
-export const rootRouter: Router = Router();
 
 export async function handleRootRequest(request: Request, response: Response): Promise<void> {
 	const indexFilePath = path.join(server.CLIENT_ROOT_DIR, 'index.html');
@@ -29,6 +27,3 @@ export async function handleRootRequest(request: Request, response: Response): P
 
 	response.send(responseBody);
 }
-
-rootRouter.get('/', handleRootRequest);
-rootRouter.get('/index.html', handleRootRequest);

@@ -20,8 +20,12 @@
 		"start": "npm run build && npm run start:server"
 	},
 	"devDependencies": {
+		"@types/ws": "^8.18.2",
 		"concurrently": "^8.2.2",
-		"rimraf": "^5.0.5",
-		"nodemon": ""
+		"nodemon": "",
+		"rimraf": "^5.0.5"
+	},
+	"dependencies": {
+		"ws": "^8.22.0"
 	}
 }
