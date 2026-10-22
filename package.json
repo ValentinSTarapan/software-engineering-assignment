@@ -15,11 +15,17 @@
 		"watch:server": "npm run watch --workspace=server",
 		"watch:client": "npm run dev --workspace=client",
 		"watch": "concurrently \"npm run watch:server\" \"npm run watch:client\"",
+		"start:nodemon": "nodemon server/dist/server.js",
 		"start:server": "node server/dist/server.js",
 		"start": "npm run build && npm run start:server"
 	},
 	"devDependencies": {
+		"@types/ws": "^8.18.2",
 		"concurrently": "^8.2.2",
+		"nodemon": "",
 		"rimraf": "^5.0.5"
+	},
+	"dependencies": {
+		"ws": "^8.22.0"
 	}
 }
