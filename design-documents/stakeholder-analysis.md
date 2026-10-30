@@ -25,3 +25,5 @@ First identified stakeholders:
 |End-user|Primary|  |M|H|Project to be in a functional state|
 |Copyright holders|Secondary|L|L|Project to respect copyright laws|
 |Accessibility users|Primary|L|M|Project to have functional accessibility features|
+
+![stakeholder-map](./assets/stakeholder-map.png)
