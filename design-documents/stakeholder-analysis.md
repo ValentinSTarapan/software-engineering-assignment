@@ -24,6 +24,6 @@ First identified stakeholders:
 |Bournemouth University|Secondary|H|L|System to respect university policies|
 |End-user|Primary|M|H|System to be able to handle a conversation between the user and the chosen persona|
 |Copyright holders|Secondary|L|L|System to respect copyright laws|
-|Accessibility users|Primary|L|M|System to handle color-blind mode, System to handle text to speech, TBC|
+|Accessibility users|Primary|L|M|System to be [WCAG 2.2](https://www.w3.org/TR/WCAG22/) compliant|
 
 ![stakeholder-map](./assets/stakeholder-map.png)
