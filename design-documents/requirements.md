@@ -1,3 +1,9 @@
+> File: requirements.md
+>
+> Author: Ben Garratt
+>
+> AI: 0% (No AI)
+
 # 1 UI & UX
 
 ## 1 Layout and Formatting
