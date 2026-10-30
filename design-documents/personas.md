@@ -1,3 +1,11 @@
+> File: personas.md
+>
+> Author: Dan Ball
+>
+> AI: > 0% and < 1% (Checked by)
+>
+> AI details: Markdown formatting (headings, bullet points, layout) and minor punctuation applied by Claude (Anthropic, Claude Opus 5.5) via Claude Code. All persona content written by Dan Ball.
+
 # User Personas
 
 ## Persona Structure
@@ -40,7 +48,3 @@
   - Small buttons that are hard to see/press.
   - Cluttered screens or lots happening at once.
 - **Notes:** Eyesight isn't what it used to be...
-
----
-
-> **AI use:** Persona content written by Dan Ball. Markdown formatting (headings, bullet points, layout) applied by Claude (Anthropic, Claude Opus 5.5) via Claude Code. No persona content was added or changed by AI beyond splitting frustrations into separate bullet points and minor punctuation.

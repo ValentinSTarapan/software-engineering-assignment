@@ -1,3 +1,11 @@
+> File: journey-maps.md
+>
+> Author: Dan Ball
+>
+> AI: > 0% and < 1% (Checked by)
+>
+> AI details: Spelling corrections and markdown formatting (headings, bullet points, layout) applied by Claude (Anthropic, Claude Opus 5.5) via Claude Code. All journey map content written by Dan Ball.
+
 # Journey Maps
 
 ## Bob: Finding out where Queen got their name from
@@ -57,7 +65,3 @@
 - **Feels:** It's very satisfying that there are little easter eggs that I can look for. Now I want to send this chat to my friend to show him and see what else we can find.
 - **Pain Point:** Can't possibly handle every reference to a song lyric so it could be disappointing when one falls flat.
 - **Opportunity:** Various song lyric related responses for when a response doesn't have a registered reply. These replies redirect towards actual conversation points. Possibly loose keyword matching would help for references. Hints for easter eggs.
-
----
-
-> **AI use:** Journey map content written by Dan Ball. Spelling corrections and markdown formatting (headings, bullet points, layout) applied by Claude (Anthropic, Claude Opus 5.5) via Claude Code. No journey map content was added or changed by AI beyond spelling, capitalisation and minor punctuation.
