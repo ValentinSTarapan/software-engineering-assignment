@@ -9,7 +9,7 @@
 - "As a user I want a way to send my messages to Freddie so that he can see them"
 - "As a user I want Freddie to send messages back as I may feel lonely otherwise"
 - "As a user I want the buttons and bits to be simple and easy as I can get easily confused"
-- "As a suer I would like the website to talk as if I am actually chatting to Freddie"
+- "As a user I would like the website to talk as if I am actually chatting to Freddie"
 - "As a user I would like to hear Freddie's voice as it so beautiful"
 - "As a user I want the text size to be scaleable and clear so I can read messages without straining my eyes"
 - "As a user I want Freddie to respond with humour and passionately so I get a giggle"
