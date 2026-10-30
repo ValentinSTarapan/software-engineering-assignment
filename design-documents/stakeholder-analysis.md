@@ -2,7 +2,7 @@
 >
 > Author: Sorin
 >
-> AI: 0% (No AI)
+> AI: > 0% and < 1% (Checked by)
 
 Purpose: Identify the stakeholders of the application and their respective stakes in order to support the System Requirements.
 
