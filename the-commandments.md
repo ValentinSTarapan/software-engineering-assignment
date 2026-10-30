@@ -368,6 +368,7 @@ export class UserManagementService {
     - Create a dedicated feature branch from `main` (e.g., `chat-button`).
     - Only one person shall work on any individual branch.
     - Once completed, submit a Pull Request into `main`. Once merged into `main`, branches are immutable; any subsequent changes require a new branch (e.g., `bug-fix-chat-button`).
+	- Dont merge thine own pull request
 3. **Rebase Mandate:** Local branches must be pulled and rebased against `main` before a Pull Request can be submitted.
 
 Git Workflow Example:

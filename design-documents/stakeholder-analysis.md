@@ -17,11 +17,11 @@ First identified stakeholders:
 * Accessibility users
 * TBC
 
-| Stakeholder | Type (primary / secondary / key) | Interest in the system | Influence (H/M/L) | Interest (H/M/L) | Key needs |
-|---|---|---|---|---|---|
-|Developers|Key|  |H|H|   |
-|Marker|Key|  |H|H|Project to respect and follow the brief and the marking rubric|
-|Bournemouth University|Secondary|  |H|L|  |
-|End-user|Primary|  |M|H|  |
-|Copyright holders|Secondary|  |M|L|  |
-|Accessibility users|Primary|  |L|M|  |
+| Stakeholder | Type (primary / secondary / key) | Influence (H/M/L) | Interest (H/M/L) | Key needs |
+|---|---|---|---|---|
+|Developers|Key|H|H|Project to respect deadlines, cooperation between members|
+|Marker|Key|H|H|Project to respect and follow the brief and the marking rubric|
+|Bournemouth University|Secondary|H|L|Project to respect university policies|
+|End-user|Primary|  |M|H|Project to be in a functional state|
+|Copyright holders|Secondary|M|L|Project to respect copyright laws|
+|Accessibility users|Primary|L|M|Project to have functional accessibility features|
