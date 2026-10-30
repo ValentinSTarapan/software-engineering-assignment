@@ -23,5 +23,5 @@ First identified stakeholders:
 |Marker|Key|H|H|Project to respect and follow the brief and the marking rubric|
 |Bournemouth University|Secondary|H|L|Project to respect university policies|
 |End-user|Primary|  |M|H|Project to be in a functional state|
-|Copyright holders|Secondary|M|L|Project to respect copyright laws|
+|Copyright holders|Secondary|L|L|Project to respect copyright laws|
 |Accessibility users|Primary|L|M|Project to have functional accessibility features|
