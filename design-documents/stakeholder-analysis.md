@@ -1,4 +1,4 @@
-> File: stakeholder_analysis.md
+> File: stakeholder-analysis.md
 >
 > Author: Sorin
 >
@@ -19,11 +19,11 @@ First identified stakeholders:
 
 | Stakeholder | Type (primary / secondary / key) | Influence (H/M/L) | Interest (H/M/L) | Key needs |
 |---|---|---|---|---|
-|Developers|Key|H|H|Project to respect deadlines, cooperation between members|
-|Marker|Key|H|H|Project to respect and follow the brief and the marking rubric|
-|Bournemouth University|Secondary|H|L|Project to respect university policies|
-|End-user|Primary|  |M|H|Project to be in a functional state|
-|Copyright holders|Secondary|L|L|Project to respect copyright laws|
-|Accessibility users|Primary|L|M|Project to have functional accessibility features|
+|Developers|Key|H|H|System to respect deadlines, cooperation between members|
+|Marker|Key|H|H|System to respect and follow the brief and the marking rubric|
+|Bournemouth University|Secondary|H|L|System to respect university policies|
+|End-user|Primary|M|H|System to be able to handle a conversation between the user and the chosen persona|
+|Copyright holders|Secondary|L|L|System to respect copyright laws|
+|Accessibility users|Primary|L|M|System to handle color-blind mode, System to handle text to speech, TBC|
 
 ![stakeholder-map](./assets/stakeholder-map.png)
