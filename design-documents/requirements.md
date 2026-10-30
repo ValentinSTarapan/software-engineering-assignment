@@ -1,7 +1,8 @@
 # 1 UI & UX
 
 ## 1 Layout and Formatting
-1. The system **must** have minimal options as to keep it simple
+
+1. The system **must** have as few options as possible to keep it simple whilst still having all the features needed
 
 ### 1 Colour Scheme
 
@@ -65,6 +66,7 @@
 # 2 Architecture
 
 ## 1 Requests
+
 1. The system **must** run as a React frontend with an Express backend, written in TypeScript
 2. The system **must** send a request to backend when submit is hit
 3. The system **must** send backend response to frontend
