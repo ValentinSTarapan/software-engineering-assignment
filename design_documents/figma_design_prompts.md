@@ -2,7 +2,7 @@
 >
 > Author: Dan Ball
 >
-> AI: > 0% and < 1% (Checked by)
+> AI: > 0% and < 1%
 >
 > AI details: File header added by Claude (Anthropic, Claude Opus 5.5) via Claude Code. All prompt content written by Dan Ball.
 
