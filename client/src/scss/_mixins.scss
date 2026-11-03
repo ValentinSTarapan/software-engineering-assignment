@@ -1,0 +1,32 @@
+/**
+ * file: _mixins.scss
+ * author: Toby Gore
+ */
+
+@use 'variables' as *;
+
+@mixin retro-shadow($color: $charcoal-dark, $offset: 6px) {
+	box-shadow: $offset $offset 0px 0px $color;
+}
+
+@mixin retro-gradient($color1, $color2) {
+	background: linear-gradient(135deg, $color1 0%, $color2 100%);
+}
+
+@mixin groovy-border($width: 3px, $color: $accent-gold) {
+	border: $width solid $color;
+	border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+}
+
+@mixin vintage-tint($tint-color: rgba(230, 126, 34, 0.15)) {
+	position: relative;
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-color: $tint-color;
+		mix-blend-mode: multiply;
+		pointer-events: none;
+	}
+}
