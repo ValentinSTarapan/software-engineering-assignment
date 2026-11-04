@@ -8,16 +8,17 @@
 	],
 	"scripts": {
 		"clean": "rimraf client/dist server/dist shared/dist",
-		"build:shared": "npm run build --workspace=shared",
-		"build:client": "npm run build --workspace=client",
-		"build:server": "npm run build --workspace=server",
-		"build": "npm run build:shared && npm run build:client && npm run build:server",
-		"watch:server": "npm run watch --workspace=server",
-		"watch:client": "npm run dev --workspace=client",
-		"watch": "concurrently \"npm run watch:server\" \"npm run watch:client\"",
-		"start:nodemon": "nodemon server/dist/server.js",
-		"start:server": "node server/dist/server.js",
-		"start": "npm run build && npm run start:server"
+		"shared:build": "npm run build --workspace=shared",
+		"client:build": "npm run build --workspace=client",
+		"server:build": "npm run build --workspace=server",
+		"build": "npm run shared:build && npm run client:build && npm run server:build",
+		"client:dev": "npm run dev --workspace=client",
+		"server:dev": "npm run watch --workspace=server",
+		"dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+		"client:lint": "npm run lint --workspace=client",
+		"server:start": "node server/dist/server.js",
+		"server:start:nodemon": "nodemon server/dist/server.js",
+		"start": "npm run build && npm run server:start"
 	},
 	"devDependencies": {
 		"@types/ws": "^8.18.2",

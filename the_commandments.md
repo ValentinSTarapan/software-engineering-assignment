@@ -368,7 +368,7 @@ export class UserManagementService {
     - Create a dedicated feature branch from `main` (e.g., `chat-button`).
     - Only one person shall work on any individual branch.
     - Once completed, submit a Pull Request into `main`. Once merged into `main`, branches are immutable; any subsequent changes require a new branch (e.g., `bug-fix-chat-button`).
-	- Dont merge thine own pull request
+    - Dont merge thine own pull request
 3. **Rebase Mandate:** Local branches must be pulled and rebased against `main` before a Pull Request can be submitted.
 
 Git Workflow Example:
@@ -421,18 +421,21 @@ To manage, compile, and execute the monorepo workspaces, run the following root 
     ```bash
     npm run clean
     ```
-- **Build Entire Project (Shared, Client, Server):**
+- **Build Entire Project:**
     ```bash
     npm run build
     ```
+- **Build Individual Workspaces:**
+    - **Shared:** `npm run shared:build`
+    - **Client:** `npm run client:build`
+    - **Server:** `npm run server:build`
 - **Run Development Watchers (Concurrent Hot-Reload):**
-    ```bash
-    npm run watch
-    ```
+    - **Full Stack (Concurrent):** `npm run dev`
+    - **Client Only:** `npm run client:dev`
+    - **Server Only:** `npm run server:dev`
 - **Start Production Server:**
-    ```bash
-    npm run start
-    ```
+    - **Build & Start:** `npm run start`
+    - **Start Server Only (Post-Build):** `npm run server:start`
 
 ---
 
@@ -447,6 +450,7 @@ To manage, compile, and execute the monorepo workspaces, run the following root 
 7. **Local Constants:** Must follow `pascalCase` (e.g., `resolvedUserIdentifier`).
 8. **Interfaces and Types:** Must follow `PascalCase` with descriptive semantic suffixes (e.g., `UserEntityInterface`).
 9. **React and JSX/TSX:** Must follow `PascalCase` as their filename and function/method name (e.g., `SendButton.tsx`, `function SendButton()`).
+10. **SCSS and class/id names:** Must follow `kebab-case` as their (e.g., `<div class="epic-div">`, `#some-id {...}`).
 
 Naming Conventions Example:
 

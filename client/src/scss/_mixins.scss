@@ -3,6 +3,7 @@
  * author: Toby Gore
  */
 
+@use 'sass:color';
 @use 'variables' as *;
 
 @mixin retro-shadow($color: $charcoal-dark, $offset: 6px) {
@@ -29,4 +30,12 @@
 		mix-blend-mode: multiply;
 		pointer-events: none;
 	}
+}
+@mixin text-block($background-colour, $text-colour) {
+	background-color: rgba($color: $background-colour, $alpha: 0.6);
+	border: solid 0.16rem rgba($color: color.adjust($background-colour, $lightness: -10%), $alpha: 0.8);
+	color: $text-colour;
+	padding: 1rem;
+	border-radius: 0.36rem;
+	width: fit-content;
 }
