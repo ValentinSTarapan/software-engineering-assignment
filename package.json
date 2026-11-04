@@ -18,7 +18,16 @@
 		"client:lint": "npm run lint --workspace=client",
 		"server:start": "node server/dist/server.js",
 		"server:start:nodemon": "nodemon server/dist/server.js",
-		"start": "npm run build && npm run server:start"
+		"start": "npm run build && npm run server:start",
+		"git:tree": "git log --oneline --graph --decorate --all",
+		"git:add": "git add .",
+		"git:commit": "git commit -a",
+		"git:push": "git push",
+		"git:pull": "git pull",
+		"git:branch:mk": "git checkout -b ",
+		"git:branch:rm": "git branch -D ",
+		"git:branch:mv": "git branch -m ",
+		"git:branch:cd": "git checkout "
 	},
 	"devDependencies": {
 		"@types/ws": "^8.18.2",
