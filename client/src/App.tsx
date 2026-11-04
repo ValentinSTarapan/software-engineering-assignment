@@ -11,9 +11,9 @@ function App(): ReactElement {
 	const [] = useState(0);
 
 	return (
-		<div id="app">
+		<main id="app">
 			<ChatWindow></ChatWindow>
-		</div>
+		</main>
 	);
 }
 
