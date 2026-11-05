@@ -16,8 +16,15 @@
 
 # 0.1.0
 
-- Design files found under `design-documents`
+- Design files found under `design_documents`
     - Assets for `designs` found under `.../assets`
+    - figma prototype designs
+    - journey map
+    - personas
+    - requirements
+    - stakeholder analysis
+    - task list
+    - user stories
 
 - Backend server works for static HTTP request and routs & initialising WS connections
 
