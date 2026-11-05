@@ -368,7 +368,7 @@ export class UserManagementService {
     - Create a dedicated feature branch from `main` (e.g., `chat-button`).
     - Only one person shall work on any individual branch.
     - Once completed, submit a Pull Request into `main`. Once merged into `main`, branches are immutable; any subsequent changes require a new branch (e.g., `bug-fix-chat-button`).
-	- Dont merge thine own pull request
+    - Dont merge thine own pull request
 3. **Rebase Mandate:** Local branches must be pulled and rebased against `main` before a Pull Request can be submitted.
 
 Git Workflow Example:
@@ -442,9 +442,9 @@ To manage, compile, and execute the monorepo workspaces, run the following root 
 2. **File Names:** Must follow `snake_case` (e.g., `user_registration_service.ts`).
 3. **Methods and Functions:** Must follow `pascalCase` (e.g., `createNewUserRecord`).
 4. **HTML Class Names, IDs, and Attributes:** Must follow `kebab-case` (e.g., `user-profile-container`, `submit-button`).
-5. **Variables:** Must follow `pascalCase` (e.g., `userEntityInstance`).
+5. **Variables:** Must follow `camelCase` (e.g., `userEntityInstance`).
 6. **Global Constants:** Must follow `UPPER_SNAKE_CASE` (e.g., `MAXIMUM_RETRY_ATTEMPTS`).
-7. **Local Constants:** Must follow `pascalCase` (e.g., `resolvedUserIdentifier`).
+7. **Local Constants:** Must follow `camelCase` (e.g., `resolvedUserIdentifier`).
 8. **Interfaces and Types:** Must follow `PascalCase` with descriptive semantic suffixes (e.g., `UserEntityInterface`).
 9. **React and JSX/TSX:** Must follow `PascalCase` as their filename and function/method name (e.g., `SendButton.tsx`, `function SendButton()`).
 
