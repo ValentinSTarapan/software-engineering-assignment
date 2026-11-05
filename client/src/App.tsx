@@ -1,10 +1,12 @@
 /**
  * @file App.tsx
  * @author Toby Gore
+ * AI: 0%
  */
 
 import { useState, type ReactElement } from 'react';
 import { ChatWindow } from './components/ChatWindow/ChatWindow';
+import { FreddieTabWindow } from './components/FreddieTabWindow/FreddieTabWindow';
 import './App.scss';
 
 function App(): ReactElement {
@@ -12,6 +14,7 @@ function App(): ReactElement {
 
 	return (
 		<main id="app">
+			<FreddieTabWindow></FreddieTabWindow>
 			<ChatWindow></ChatWindow>
 		</main>
 	);

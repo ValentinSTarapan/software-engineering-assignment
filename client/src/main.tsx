@@ -1,6 +1,7 @@
 /**
  * @file main.tsc
  * @author Toby Gore
+ * AI: 0%
  */
 
 import { StrictMode } from 'react';

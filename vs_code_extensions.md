@@ -1,3 +1,9 @@
+> File: vs_code_extensions.md
+>
+> Author: Toby Gore
+>
+> AI: 0%
+
 - [Auto rename tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)
 - [Better comments](https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments)
 - [Code spell checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)

@@ -1,6 +1,7 @@
 /**
  * @file ChatWindow.tsc
  * @author Toby Gore
+ * AI: 0%
  */
 
 import { type ReactElement } from 'react';

@@ -1,5 +1,5 @@
-> File: ...
+> File: template.md
 >
-> Author: ...
-> 
-> AI: ..%
+> Author: Template
+>
+> AI: 0%
