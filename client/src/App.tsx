@@ -9,7 +9,7 @@ import { ChatWindow } from './components/ChatWindow/ChatWindow';
 import { FreddieTabWindow } from './components/FreddieTabWindow/FreddieTabWindow';
 import './App.scss';
 
-function App(): ReactElement {
+export default function App(): ReactElement {
 	const [] = useState(0);
 
 	return (
@@ -19,5 +19,3 @@ function App(): ReactElement {
 		</main>
 	);
 }
-
-export default App;
