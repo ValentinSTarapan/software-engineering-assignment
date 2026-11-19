@@ -7,6 +7,11 @@
     "types": ["vite/client"],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
+    "paths": {
+      "@scss/*": [
+        "./src/scss",
+      ]
+    },
 
     /* Bundler mode */
     "moduleResolution": "bundler",

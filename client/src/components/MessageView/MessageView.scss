@@ -4,6 +4,9 @@
  * AI: 0%
  */
 
-#message-view {
+@use 'sass:color';
+@use '@scss/variables' as *;
+@use '@scss/mixins' as *;
 
+#message-view {
 }

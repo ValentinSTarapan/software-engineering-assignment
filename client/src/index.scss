@@ -23,3 +23,8 @@
 .info {
 	@include text-block(blue, black);
 }
+
+body {
+	padding: 0;
+	margin: 0;
+}

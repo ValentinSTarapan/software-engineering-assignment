@@ -5,4 +5,11 @@
  */
 
 #app {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+
+	height: 100dvh;
+	width: 100dvw;
 }
