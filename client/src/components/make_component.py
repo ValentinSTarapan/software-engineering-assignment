@@ -57,8 +57,9 @@ class Text:
 
 
 if len(sys.argv) != 3:
-    print('\"', *sys.argv, '\"', "is invalid")
+    print('\"', *sys.argv[1:], '\"', "is invalid")
     print("correct usage \"py make_component.py <author> <component name>")
+    sys.exit(1)
 
 author: Text = Text(sys.argv[1].strip())
 
