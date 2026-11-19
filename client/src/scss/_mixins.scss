@@ -32,6 +32,7 @@
 		pointer-events: none;
 	}
 }
+
 @mixin text-block($background-colour, $text-colour) {
 	background-color: rgba($color: $background-colour, $alpha: 0.6);
 	border: solid 0.16rem rgba($color: color.adjust($background-colour, $lightness: -10%), $alpha: 0.8);
@@ -39,4 +40,36 @@
 	padding: 1rem;
 	border-radius: 0.36rem;
 	width: fit-content;
+}
+
+@mixin button-1() {
+	border-radius: 0.6rem;
+	color: $charcoal-dark;
+
+	display: inline-flex;
+	justify-content: center;
+	align-content: center;
+
+	gap: $padding * 0.36;
+	padding: $padding * 0.36;
+
+	border: $charcoal-dark 0.15rem solid;
+	background-color: $cream-vintage;
+
+	text-transform: capitalize;
+
+	&:hover,
+	&:focus-within {
+		filter: brightness(60%);
+		scale: 1.1;
+	}
+
+	&:active {
+		filter: brightness(160%);
+		scale: 0.85;
+	}
+
+	img {
+		width: 1rem;
+	}
 }

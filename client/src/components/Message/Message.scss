@@ -1,0 +1,68 @@
+/** 
+ * file: Message.scss
+ * author: toby gore
+ * AI: 0%
+ */
+@use 'sass:color';
+@use '@scss/variables' as *;
+@use '@scss/mixins' as *;
+
+.message {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	max-width: 80%;
+	width: fit-content;
+
+	.sender-info {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: $deep-burgundy;
+
+		.badge {
+			border: 1px solid rgba($deep-burgundy, 0.4);
+			border-radius: 0.25rem;
+			padding: 0.15rem 0.4rem;
+			font-size: 0.7rem;
+		}
+	}
+
+	.bubble,
+	p {
+		margin: 0;
+		padding: $padding * 0.85 $padding;
+		border-radius: 0.5rem;
+		line-height: 1.5;
+		border: 1px solid rgba($deep-burgundy, 0.3);
+	}
+
+	&.user {
+		align-self: flex-end;
+		align-items: flex-end;
+
+		.bubble,
+		p {
+			background-color: $secondary;
+			color: $white;
+			border-color: $secondary;
+			border-bottom-right-radius: 0;
+		}
+	}
+
+	&.mercury {
+		align-self: flex-start;
+		align-items: flex-start;
+
+		.bubble,
+		p {
+			background-color: rgba($deep-burgundy, 0.06);
+			color: $deep-burgundy;
+			border-bottom-left-radius: 0;
+		}
+	}
+}

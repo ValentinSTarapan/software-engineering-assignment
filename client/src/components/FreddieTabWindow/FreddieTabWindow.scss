@@ -10,6 +10,29 @@
 
 #freddie-tab-window {
 	flex: 1;
-	background-color: $deep-burgundy;
 	height: 100%;
+	background-color: $deep-burgundy;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+
+	color: $cream-vintage;
+
+	* {
+		margin: $padding;
+	}
+
+	.title {
+		margin: 0.6rem;
+	}
+	.sub-title {
+		margin: 0.3rem;
+	}
+
+	#freddie-pic {
+		margin-top: auto;
+		max-width: 90%;
+	}
 }

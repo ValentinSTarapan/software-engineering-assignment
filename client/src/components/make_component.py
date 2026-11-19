@@ -88,9 +88,9 @@ with open(f'{component.pascal()}/{component.pascal()}.scss', 'w') as file:
         f" * author: {author}",
         f" * AI: 0%",
         f" */",
-        f'@use \'sass:color\';'
-        f'@use \'@scss/variables\' as *'
-        f'@use \'@scss/mixins\' as *'
+        f'@use \'sass:color\';',
+        f'@use \'@scss/variables\' as *;',
+        f'@use \'@scss/mixins\' as *;',
         f"",
         f"#{component.kebab()} {{",
         f"",
