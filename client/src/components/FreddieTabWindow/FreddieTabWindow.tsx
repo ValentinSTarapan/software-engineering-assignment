@@ -10,7 +10,7 @@ import freddieHero from '../../assets/freddie_hero.jpg';
 
 export function FreddieTabWindow(): ReactElement {
 	const name: string = 'Freddie Mercury';
-	const bourn: string = '1946';
+	const born: string = '1946';
 	const death: string = '1991';
 	const heroAltText: string = `picture of ${name}`;
 
