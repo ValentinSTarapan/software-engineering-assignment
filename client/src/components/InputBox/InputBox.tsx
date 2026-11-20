@@ -4,14 +4,38 @@
 - AI: 0%
  */
 
-import { type ReactElement } from 'react';
+import { type ReactElement, type SubmitEventHandler } from 'react';
 import './InputBox.scss';
+import sendIcon from '../../assets/send_icon.png';
 
-export function InputBox(): ReactElement {
-    return (
-        <form id="input-box">
-            <input type="text" name="message" id="message" placeholder="Have a netter with Freddie" />
-            <button type="submit" id="send-message">→</button>
-        </form>
-    );
+interface InputBoxProps {
+	sendMessage: SubmitEventHandler<HTMLFormElement>;
+	isDisabled: boolean;
+}
+
+export function InputBox({ sendMessage, isDisabled }: InputBoxProps): ReactElement {
+	return (
+		<form
+			id="input-box"
+			onSubmit={sendMessage}
+		>
+			<input
+				type="text"
+				name="message"
+				id="message"
+				placeholder="Have a netter with Freddie"
+				disabled={isDisabled}
+			/>
+			<button
+				type="submit"
+				id="send-message"
+			>
+				<img
+					src={sendIcon}
+					alt="Send Message"
+					style={{ filter: 'invert()' }}
+				/>
+			</button>
+		</form>
+	);
 }

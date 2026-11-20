@@ -7,22 +7,19 @@
 import { type ReactElement } from 'react';
 import './MessageView.scss';
 import { Message } from '../Message/Message';
+import { type MessageType } from '../../../../shared/src/index';
 
-export function MessageView(): ReactElement {
-	const messages: Array<[string, 'mercury' | 'user']> = [
-		[
-			"Hello, darling. I'm Freddie. Ask me about the music, the stage, or the glorious chaos in between.",
-			'mercury',
-		],
-		['What did performing live mean to you?', 'user'],
-	];
+interface MessageViewProps {
+	messages: MessageType[];
+}
 
+export function MessageView({ messages }: MessageViewProps): ReactElement {
 	return (
 		<div id="message-view">
-			{messages.map(([message, sender], index) => (
+			{messages.map(({ id, text, sender }) => (
 				<Message
-					key={index}
-					message={message}
+					key={id}
+					message={text}
 					sentByWho={sender}
 				/>
 			))}

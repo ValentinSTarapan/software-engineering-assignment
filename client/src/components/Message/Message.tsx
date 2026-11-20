@@ -10,7 +10,7 @@ import './Message.scss';
 
 interface MessageProps {
 	message: string;
-	sentByWho: 'mercury' | 'user' | string;
+	sentByWho: 'freddie' | 'user' | string;
 }
 
 export function Message({ message, sentByWho }: MessageProps): ReactElement {
