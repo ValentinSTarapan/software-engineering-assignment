@@ -1,3 +1,9 @@
+/**
+ * @file files.ts
+ * @author Toby Gore
+ * AI: 0%
+ */
+
 import * as fs from 'fs/promises';
 
 export async function readFileContent(filePath: string): Promise<string | Error> {

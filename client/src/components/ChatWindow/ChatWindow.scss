@@ -1,0 +1,61 @@
+/** 
+- file: ChatWindow.scss
+- author: Toby Gore
+- AI: 0%
+ */
+
+@use 'sass:color';
+@use '@scss/variables' as *;
+@use '@scss/mixins' as *;
+
+#chat-window {
+	display: flex;
+	flex-direction: column;
+	flex: 3;
+	height: 100%;
+	background-color: $cream-vintage;
+	color: $deep-burgundy;
+
+	#top-bar {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		padding: $padding;
+		border-bottom: 1px solid rgba($deep-burgundy, 0.25);
+
+		.title {
+			color: $deep-burgundy;
+			font-size: 1.75rem;
+			font-weight: 800;
+			margin: 0;
+		}
+
+		.buttons {
+			display: inline-flex;
+			flex-direction: row;
+			gap: $padding * 0.6;
+			margin: 0;
+
+			button {
+				background: transparent;
+				border: 1px solid rgba($deep-burgundy, 0.4);
+				border-radius: 0.4rem;
+				padding: ($padding * 0.4) ($padding * 0.8);
+				color: $deep-burgundy;
+				cursor: pointer;
+
+				&:hover {
+					background-color: rgba($deep-burgundy, 0.08);
+				}
+			}
+		}
+	}
+
+	#conversation-window {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		overflow: hidden;
+	}
+}

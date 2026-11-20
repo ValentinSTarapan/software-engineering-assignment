@@ -1,0 +1,12 @@
+/** 
+ * file: DownloadChatButton.scss
+ * author: toby gore
+ * AI: 0%
+ */
+@use 'sass:color';
+@use '@scss/variables' as *;
+@use '@scss/mixins' as *;
+
+#download-chat-button {
+	@include button-1();
+}

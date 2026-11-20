@@ -1,0 +1,30 @@
+/**
+ * file: index.scss
+ * author: toby gore
+ * AI: 0%
+ */
+
+@use 'sass:color';
+@use 'scss/variables' as *;
+@use 'scss/mixins' as *;
+
+.error {
+	@include text-block(red, black);
+}
+
+.warning {
+	@include text-block(orange, black);
+}
+
+.success {
+	@include text-block(limegreen, black);
+}
+
+.info {
+	@include text-block(blue, black);
+}
+
+body {
+	padding: 0;
+	margin: 0;
+}

@@ -1,0 +1,18 @@
+/** 
+- file: MessageView.scss
+- author: toby gore
+- AI: 0%
+ */
+
+@use 'sass:color';
+@use '@scss/variables' as *;
+@use '@scss/mixins' as *;
+
+#message-view {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	padding: $padding * 1.5;
+	overflow-y: auto;
+}

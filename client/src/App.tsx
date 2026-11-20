@@ -1,9 +1,21 @@
-import { useState } from 'react';
+/**
+ * @file App.tsx
+ * @author Toby Gore
+ * AI: 0%
+ */
 
-function App() {
+import { useState, type ReactElement } from 'react';
+import { ChatWindow } from './components/ChatWindow/ChatWindow';
+import { FreddieTabWindow } from './components/FreddieTabWindow/FreddieTabWindow';
+import './App.scss';
+
+export default function App(): ReactElement {
 	const [] = useState(0);
 
-	return <></>;
+	return (
+		<main id="app">
+			<FreddieTabWindow></FreddieTabWindow>
+			<ChatWindow></ChatWindow>
+		</main>
+	);
 }
-
-export default App;
