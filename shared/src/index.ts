@@ -10,7 +10,9 @@ export interface MessageType {
     sender: 'user' | 'freddie';
 }
 
-export enum MessageTypeSender {
-    user = 'user',
-    freddie = 'freddie'
-}
+export const MessageTypeSender = {
+    User: 'user',
+    Freddie: 'freddie',
+} as const;
+
+export type MessageTypeSender = typeof MessageTypeSender[keyof typeof MessageTypeSender];
