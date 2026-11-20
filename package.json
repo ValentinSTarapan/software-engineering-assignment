@@ -37,6 +37,7 @@
 		"sass-embedded": "^1.108.2"
 	},
 	"dependencies": {
+		"cors": "^2.8.6",
 		"ws": "^8.22.0"
 	}
 }
