@@ -1,5 +1,10 @@
 {
+<<<<<<< HEAD
 	"name": "group-4",
+=======
+	"name": "my-fullstack-app",
+	"version": "0.1.0",
+>>>>>>> 8b86a9b (Changelog 0.1.0)
 	"private": true,
 	"workspaces": [
 		"shared",
