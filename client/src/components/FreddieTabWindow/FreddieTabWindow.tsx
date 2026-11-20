@@ -18,7 +18,7 @@ export function FreddieTabWindow(): ReactElement {
 		<section id="freddie-tab-window">
 			<h1 className="title">{name}</h1>
 			<h3 className="sub-title">
-				{bourn} - {death}
+				{born} - {death}
 			</h3>
 			<img
 				id="freddie-pic"
