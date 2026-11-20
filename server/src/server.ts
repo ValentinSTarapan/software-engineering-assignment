@@ -1,7 +1,7 @@
 /**
- * File: server.ts
- * Author: Toby
- * AI: n/a
+ * @file: server.ts
+ * @author: Toby
+ * AI: 0%
  */
 
 import express, { type Express, type Request, type Response } from 'express';
@@ -30,7 +30,6 @@ APP.post('/', (req: Request, res: Response) => {
 		res.send(JSON.stringify(response));
 	}, 3000);
 });
-
 
 APP.listen(PORT, () => {
 	console.log(`App listening on port http://localhost:${PORT}/`);
