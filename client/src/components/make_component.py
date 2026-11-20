@@ -1,6 +1,9 @@
+# file: make_component.py
+# author: Toby Gore
+# AI: 1% (used for assistance with syntax)
+
 import sys
 import os
-
 import re
 
 

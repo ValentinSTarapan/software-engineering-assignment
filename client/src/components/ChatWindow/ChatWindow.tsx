@@ -1,7 +1,7 @@
 /**
 - @file ChatWindow.tsx
 - @author Toby Gore
-- AI: 0%
+- AI: 1% (template text was taken from the generated prototype designs)
  */
 
 import { type SyntheticEvent, type ReactElement, useState } from 'react';
@@ -35,8 +35,13 @@ export function ChatWindow(): ReactElement {
 		const formData = new FormData(event.currentTarget);
 		const messageText: string = (formData.get('message') ?? '').toString().trim();
 
-		if (messageText === '' || isDisabled) {
-			console.warn('Empty or disabled message, will not send');
+		if (messageText === '') {
+			console.warn('Empty message, will not send');
+			return;
+		}
+
+		if (isDisabled) {
+			console.warn('Disabled message, will not send');
 			return;
 		}
 
@@ -64,7 +69,10 @@ export function ChatWindow(): ReactElement {
 			</div>
 			<div id="conversation-window">
 				<MessageView messages={messages} />
-				<InputBox sendMessage={sendMessage} isDisabled={isDisabled} />
+				<InputBox
+					sendMessage={sendMessage}
+					isDisabled={isDisabled}
+				/>
 			</div>
 		</section>
 	);
