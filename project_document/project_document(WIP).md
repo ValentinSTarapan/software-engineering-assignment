@@ -133,6 +133,7 @@ How to use this file
 > - Evaluate how well the final experience meets its intended purpose, functional requirements and quality goals. Support your judgement with evidence from testing, feedback or the demonstration.
 > - Reflect critically on what went well and what did not, including technical design, interaction quality, teamwork and project management.
 > - Identify your most important lessons about software engineering and explain specific improvements you would make with more time.
+- Probably best done later in the project
 
 ## AI use acknowledgement
 
@@ -142,3 +143,13 @@ How to use this file
 # REFERENCES
 
 > - List all sources cited in the report in APA format, including relevant reading, documentation, standards, historical materials and third-party software or resources. References are excluded from the 12-page limit.
+
+Figma. (2026). *Figma* [Computer software]. https://www.figma.com/
+
+Gaphor. (2026). *Gaphor* [Computer software]. https://gaphor.org/
+
+GitHub. (2026). *GitHub* [Online software]. https://github.com/
+
+Microsoft. (2026). *Visual Studio Code* [Computer software]. https://code.visualstudio.com/
+
+Mermaid. (2026). *Mermaid* [Computer software]. https://mermaid.js.org/
