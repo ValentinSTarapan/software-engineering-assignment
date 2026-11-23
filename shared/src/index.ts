@@ -7,7 +7,7 @@
 export interface MessageType {
     id: number;
     text: string;
-    sender: 'user' | 'freddie';
+    sender: 'user' | 'freddie' | 'freddie-typing';
 }
 
 export const MessageTypeSender = {
