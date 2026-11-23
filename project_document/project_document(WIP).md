@@ -76,13 +76,14 @@ How to use this file
 > - Describe and justify the design you planned before implementation. Use clear, labelled diagrams or wireframes where they provide evidence; refer to them in the text.
 - TO CREATE DIAGRAGMS AND WIREFRAMES
 - Wireframes: [Figma](https://www.figma.com/)
-- Labelled Diagrams: [Mermaid](https://mermaid.js.org/)
+- Labelled Diagrams: [Mermaid](https://mermaid.js.org/) / [Gaphor](https://gaphor.org/)
 
 ## System architecture and data flow
 
 > - Include an architecture diagram showing the client, server, data/logic and their responsibilities. Explain the data flow and how the frontend and backend communicate.
 > - Justify significant design decisions (e.g. API routes, component boundaries, how state is managed, how data is organised, or choices supporting modularity and maintainability).
--TO BE ADDED LATER IN THE PROJECT
+- TO BE ADDED LATER IN THE PROJECT
+- CAN DO DATA FLOW
 
 ## Conversational interaction design
 
@@ -96,6 +97,7 @@ How to use this file
 > - Discuss clarity, consistency, accessibility, navigation and responsive behaviour across devices; refer to user needs and design trade-offs, not just visual appearance.
 - TO CREATE WIREFRAMES
 - TO ADD FROM [user_stories](../design_documents/user_stories.md)
+- CAN DO UI/UX FROM CURRENT FRONTEND
 
 <p align="center">
   <img src="assets/figure_1_example_chatbot.png" alt="A screenshot of a chatbot" width="475">
