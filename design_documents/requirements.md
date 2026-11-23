@@ -40,10 +40,14 @@
 
 #### 4 Accessability
 
-1. The system **should** have onscreen keyboard option
-2. The system **should** have keyboard shortcuts for all buttons on screen
-3. The system **should** have customisable fonts across the page
-4. The system **could** have mobile compatibility
+1. The system **must**
+2.
+3.
+4.
+5. The system **should** have onscreen keyboard option
+6. The system **should** have keyboard shortcuts for all buttons on screen
+7. The system **should** have customisable fonts across the page
+8. The system **could** have mobile compatibility
 
 ## 2 Audio
 
