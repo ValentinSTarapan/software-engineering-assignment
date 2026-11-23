@@ -7,6 +7,9 @@
 > AI details: Converted from the module's `Software_Engineering_Project_Report_Template_2026-27.docx` into Markdown by Claude (Anthropic) via Claude Code. The template wording is the module's; the report content will be written by the team.
 
 <!--
+
+ IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT
+
 How to use this file
 - Everything in a "> " quote block below a heading is the template's guidance text
   (yellow-highlighted in the original .docx). Replace it with our own content, then delete it.
@@ -16,11 +19,11 @@ How to use this file
 
 *Historical Figure – Interactive Conversational Experience | Project Report (Software Engineering 26/27)*
 
-**Historical figure / project title:** [Name of figure and project]
+**Historical figure / project title:** Freddie Mercury / "Freddie's Singing Chatbot"
 
-**Group members:** [Student 1 Name (ID); Student 2 Name (ID); Student 3 Name (ID); Student 4 Name (ID) – adapt if required]
+**Group members:** Valentin-Sorin Tarapan (s5821352); Toby Gore (s5808278); Ben Garratt (s5805807); Dan Ball (s5729185)
 
-**GitHub repository:** [Repository URL]
+**GitHub repository:** https://github.com/ValentinSTarapan/software-engineering-assignment
 
 > [!IMPORTANT]
 > **INSTRUCTIONS** – replace or remove all yellow-highlighted text before submission.
