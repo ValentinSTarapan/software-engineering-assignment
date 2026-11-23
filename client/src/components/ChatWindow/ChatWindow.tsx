@@ -21,15 +21,20 @@ export function ChatWindow(): ReactElement {
 			text: "Hello, darling. I'm Freddie. Ask me about the music, the stage, or the glorious chaos in between.",
 			sender: 'freddie',
 		},
-		{
-			id: 2,
-			text: 'What did performing live mean to you?',
-			sender: 'user',
-		},
 	];
 	const [messages, setMessages] = useState<MessageType[]>(testData);
 
-	function sendMessage(event: SyntheticEvent<HTMLFormElement>): void {
+	function appendMessage(newMessage: MessageType): void {
+		setMessages((prevMessages) => [...prevMessages, newMessage]);
+	}
+
+	function popMessage(): MessageType | null {
+		const message = messages[messages.length - 1];
+		setMessages((prevMessages) => prevMessages.slice(0, prevMessages.length - 2));
+		return message;
+	}
+
+	async function sendMessage(event: SyntheticEvent<HTMLFormElement>): Promise<void> {
 		event.preventDefault();
 
 		const formData = new FormData(event.currentTarget);
@@ -47,13 +52,21 @@ export function ChatWindow(): ReactElement {
 
 		console.info(`Message: ${messageText}`);
 
+		setIsDisabled(true);
+
 		const newMessage: MessageType = {
 			id: Date.now(),
 			text: messageText,
 			sender: 'user',
 		};
 
-		setMessages((prevMessages) => [...prevMessages, newMessage]);
+		appendMessage(newMessage);
+
+		appendMessage({
+			id: newMessage.id + 1,
+			text: '',
+			sender: 'freddie-typing',
+		});
 
 		event.currentTarget.reset();
 	}
