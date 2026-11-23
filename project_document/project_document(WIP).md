@@ -75,6 +75,8 @@ How to use this file
 
 > - Describe and justify the design you planned before implementation. Use clear, labelled diagrams or wireframes where they provide evidence; refer to them in the text.
 - TO CREATE DIAGRAGMS AND WIREFRAMES
+- Wireframes: [Figma](https://www.figma.com/)
+- Labelled Diagrams: [Mermaid](https://mermaid.js.org/)
 
 ## System architecture and data flow
 
