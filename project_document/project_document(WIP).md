@@ -53,6 +53,7 @@ How to use this file
 > - List functional requirements that describe observable user or system behaviours. Give each a clear identifier and consider how you will verify it.
 > - List specific, testable non-functional requirements for quality attributes such as usability, accessibility, responsiveness, performance, security, robustness and maintainability. Where relevant, reference measurable targets or standards.
 - At first, requirements have been identified through BU material, such as lecture slides from CiB 2025-2026, team discussion and user stories + journey maps
+- During later stages, more requirements have been added through research (BU Software Engineering lectures), comparable experiences and prototypes designed by team members
 
 ## Functional requirements
 
