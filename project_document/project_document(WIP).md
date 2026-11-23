@@ -7,9 +7,6 @@
 > AI details: Converted from the module's `Software_Engineering_Project_Report_Template_2026-27.docx` into Markdown by Claude (Anthropic) via Claude Code. The template wording is the module's; the report content will be written by the team.
 
 <!--
-
- IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT
-
 How to use this file
 - Everything in a "> " quote block below a heading is the template's guidance text
   (yellow-highlighted in the original .docx). Replace it with our own content, then delete it.
@@ -19,11 +16,11 @@ How to use this file
 
 *Historical Figure – Interactive Conversational Experience | Project Report (Software Engineering 26/27)*
 
-**Historical figure / project title:** Freddie Mercury / "Freddie's Singing Chatbot"
+**Historical figure / project title:** Freddie Mercury - "AmazingTitleHere"
 
-**Group members:** Valentin-Sorin Tarapan (s5821352); Toby Gore (s5808278); Ben Garratt (s5805807); Dan Ball (s5729185)
+**Group members:** Toby Gore (s5808278); Dan Ball (s5729185); Ben Garratt (s5805807); Valentin-Sorin Tarapan (s5821352);
 
-**GitHub repository:** https://github.com/ValentinSTarapan/software-engineering-assignment
+**GitHub repository:** [Repository link](https://github.com/ValentinSTarapan/software-engineering-assignment)
 
 > [!IMPORTANT]
 > **INSTRUCTIONS** – replace or remove all yellow-highlighted text before submission.
@@ -41,12 +38,21 @@ How to use this file
 > - Explain the purpose of your interactive conversational experience, its intended audience, and why you selected this historical figure.
 > - Summarise the main user interactions, including how the user's choices or actions influence the progression of the experience.
 > - Introduce your overall solution (React frontend, Express backend and structured conversational data/logic), plus any distinctive features or optional extensions.
+## Purpose
+- Our interactive conversational experience aims to allow users of all ages to have a conversation with Freddie Mercury
+- We have chosen our figure based on popularity across most age groups
+
+## User Interaction
+- Users have the power to chat with Freddie about his life, his music and to experience what a casual chat with him might have been like.
+- Users' behaviour influences Freddie's answers, such as hostility which leads to different responses
+
 
 # REQUIREMENTS
 
 > - Explain how you identified and refined requirements (for example: team discussion, review of comparable experiences, user needs, prototyping or feedback). Describe any significant changes to scope.
 > - List functional requirements that describe observable user or system behaviours. Give each a clear identifier and consider how you will verify it.
 > - List specific, testable non-functional requirements for quality attributes such as usability, accessibility, responsiveness, performance, security, robustness and maintainability. Where relevant, reference measurable targets or standards.
+- At first, requirements have been identified through BU material, such as lecture slides from CiB 2025-2026, team discussion and user stories + journey maps
 
 ## Functional requirements
 
@@ -54,6 +60,7 @@ How to use this file
 > - Use consistent numbering (e.g., 1.1, 1.2, 2.1).
 > - Ensure each requirement is atomic, clear and testable.
 > - Provide a brief rationale for each requirement.
+- TO BE ADDED FROM [requirements.md](..\design_documents\requirements.md)
 
 ## Non-functional requirements
 
@@ -61,25 +68,31 @@ How to use this file
 > - Ensure requirements are specific, measurable and testable, avoiding vague statements.
 > - Reference relevant standards or guidelines where appropriate.
 > - Provide a brief rationale for each requirement.
+- TO BE ADDED FROM [requirements.md](..\design_documents\requirements.md)
 
 # DESIGN
 
 > - Describe and justify the design you planned before implementation. Use clear, labelled diagrams or wireframes where they provide evidence; refer to them in the text.
+- TO CREATE DIAGRAGMS AND WIREFRAMES
 
 ## System architecture and data flow
 
 > - Include an architecture diagram showing the client, server, data/logic and their responsibilities. Explain the data flow and how the frontend and backend communicate.
 > - Justify significant design decisions (e.g. API routes, component boundaries, how state is managed, how data is organised, or choices supporting modularity and maintainability).
+-TO BE ADDED LATER IN THE PROJECT
 
 ## Conversational interaction design
 
 > - Explain how the historical figure's conversational content is represented (for example JSON structure, dialogue nodes, conditions or state transitions).
 > - Illustrate a representative conversation path or flowchart. Show how user choices affect branching, progression, feedback and any restart or recovery behaviour.
+-TO BE ADDED LATER IN THE PROJECT
 
 ## User experience and interface design
 
 > - Include a wireframe, user journey or annotated design visual and explain the reasoning behind your interaction and presentation choices.
 > - Discuss clarity, consistency, accessibility, navigation and responsive behaviour across devices; refer to user needs and design trade-offs, not just visual appearance.
+- TO CREATE WIREFRAMES
+- TO ADD FROM [user_stories](../design_documents/user_stories.md)
 
 <p align="center">
   <img src="assets/figure_1_example_chatbot.png" alt="A screenshot of a chatbot" width="475">
@@ -104,6 +117,7 @@ How to use this file
 > - Explain how you checked important non-functional requirements and what issues were identified and fixed. Present selected outcomes rather than a long unanalysed list.
 > - Describe relevant security and robustness measures, such as validating user input, safe handling of API requests and errors, avoiding exposed secrets and handling unexpected interactions.
 > - Identify any outstanding quality limitations and explain their impact. Cross-reference supporting screenshots, tables, tests or repository evidence.
+- TO ADD CLEAR TESTING TO THE CODE, LATER IN THE PROJECT
 
 # PROJECT PROCESS
 
@@ -118,6 +132,7 @@ How to use this file
 ## AI use acknowledgement
 
 > - State whether and how AI tools were used in design, coding, testing, writing or optional features. Acknowledge material AI use as required by the brief, while making clear that the core conversational logic was implemented by the team.
+- All files in the project have a header, clearly labeling AI usage within the specified file
 
 # REFERENCES
 
