@@ -4,7 +4,9 @@
 >
 > AI: > 50% (Extensive)
 >
-> AI details: Converted from the module's `Software_Engineering_Project_Report_Template_2026-27.docx` into Markdown by Claude (Anthropic) via Claude Code. The template wording is the module's; the report content will be written by the team.
+> AI details: 
+> Converted from the module's `Software_Engineering_Project_Report_Template_2026-27.docx` into Markdown by Claude (Anthropic) via Claude Code. The template wording is the module's; the report content will be written by the team.
+> Created an APA references list for all tools used in the creation of the project, arranged in alphabetical order
 
 <!--
 How to use this file
