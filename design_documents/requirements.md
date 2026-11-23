@@ -40,14 +40,32 @@
 
 #### 4 Accessability
 
-1. The system **must**
-2.
-3.
-4.
-5. The system **should** have onscreen keyboard option
-6. The system **should** have keyboard shortcuts for all buttons on screen
-7. The system **should** have customisable fonts across the page
-8. The system **could** have mobile compatibility
+##### 1 Perceivable
+
+1. The system **must** have clearly labeled features
+2. The system **must** have captions for audio
+3. The system **must** have alt text for images
+
+##### 2 Operable
+
+1. The system **must** have Keyboard only access
+2. The system **must** not induce seizures
+3. The system **must** have a magnifier option
+3. The system **should** have customisable shortcuts
+4. The system **should** have onscreen keyboard option
+
+
+##### 3 Understandable
+
+1. The system **must** indicate language
+2. The system **must** be compatible with a screen reader
+3. The system **must** stay consistent in design
+4. The system **must** have proper contrast (minimum 4.5 to 1)
+5. the system **must** be predictable (Jakob’s Law)
+
+##### 4 Robust
+1. The system **could** have mobile compatibility
+
 
 ## 2 Audio
 
