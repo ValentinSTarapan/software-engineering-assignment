@@ -13,9 +13,10 @@ import cors from 'cors';
 export const APP: Express = express();
 
 APP.use(cors());
+APP.use(express.json());
 
 APP.post('/', (req: Request, res: Response) => {
-	console.info(req.body);
+	console.log(req.body);
 
 	setTimeout(() => {
 		const response: MessageType = {
