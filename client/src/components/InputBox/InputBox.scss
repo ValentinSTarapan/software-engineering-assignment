@@ -27,7 +27,9 @@
 		padding: $padding * 0.85 $padding;
 		font-size: 1rem;
 		outline: none;
-		transition: border-color 0.2s ease, background-color 0.2s ease;
+		transition:
+			border-color 0.2s ease,
+			background-color 0.2s ease;
 
 		&::placeholder {
 			color: rgba($deep-burgundy, 0.55);

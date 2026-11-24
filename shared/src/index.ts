@@ -16,3 +16,5 @@ export const MessageTypeSender = {
 } as const;
 
 export type MessageTypeSender = typeof MessageTypeSender[keyof typeof MessageTypeSender];
+
+export const port = 3000;

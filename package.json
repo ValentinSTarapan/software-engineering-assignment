@@ -31,6 +31,7 @@
 		"git:branch:cd": "git checkout "
 	},
 	"devDependencies": {
+		"@types/cors": "^2.8.19",
 		"@types/ws": "^8.18.2",
 		"concurrently": "^8.2.2",
 		"nodemon": "",

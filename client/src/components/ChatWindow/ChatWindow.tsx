@@ -11,7 +11,7 @@ import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
 import { DownloadChatButton } from '../DownloadChatButton/DownloadChatButton';
 import { UploadChatButton } from '../UploadChatButton/UploadChatButton';
-import { type MessageType } from '../../../../shared/src/index';
+import { type MessageType, port } from '../../../../shared/src/index';
 
 export function ChatWindow(): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
@@ -30,7 +30,7 @@ export function ChatWindow(): ReactElement {
 
 	function popMessage(): MessageType | null {
 		const message = messages[messages.length - 1];
-		setMessages((prevMessages) => prevMessages.slice(0, prevMessages.length - 2));
+		setMessages((prevMessages) => prevMessages.slice(0, prevMessages.length - 1));
 		return message;
 	}
 
@@ -62,13 +62,39 @@ export function ChatWindow(): ReactElement {
 
 		appendMessage(newMessage);
 
+		event.currentTarget.reset();
+
 		appendMessage({
 			id: newMessage.id + 1,
 			text: '',
 			sender: 'freddie-typing',
 		});
 
-		event.currentTarget.reset();
+		let message: MessageType = {
+			id: Date.now(),
+			text: "Sorry darling I'm unable to respond at the moment",
+			sender: 'freddie',
+		};
+
+		const response = await fetch(`http://localhost:${port}/`, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify(newMessage),
+		});
+
+		if (!response.ok) {
+			throw new Error('Server returned an error');
+		}
+
+		const rawMessage = await response.text();
+		message = JSON.parse(rawMessage);
+
+		popMessage();
+		appendMessage(message);
+
+		setIsDisabled(false);
 	}
 
 	return (
