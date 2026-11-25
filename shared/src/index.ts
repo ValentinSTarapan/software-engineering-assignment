@@ -1,7 +1,7 @@
 /**
- * @file index.ts
- * @author ...
- * AI: ...
+- @file index.ts
+- @author Toby Gore
+- AI: 0%
  */
 
 export interface MessageType {
@@ -18,3 +18,9 @@ export const MessageTypeSender = {
 export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageTypeSender];
 
 export const port = 5172;
+
+const isLocal =
+	typeof window !== 'undefined' &&
+	(window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+export const SERVER_URL = isLocal ? `http://localhost:${port}` : `https://server.freddie.t440s.duckdns.org`;
