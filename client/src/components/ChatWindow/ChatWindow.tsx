@@ -9,7 +9,7 @@ import './ChatWindow.scss';
 
 import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
-import { type MessageType, port } from '../../../../shared/src/index';
+import { type MessageType, SERVER_URL } from '../../../../shared/src/index';
 
 export function ChatWindow(): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
@@ -74,7 +74,7 @@ export function ChatWindow(): ReactElement {
 			sender: 'freddie',
 		};
 
-		const response = await fetch(`http://localhost:${port}/`, {
+		const response = await fetch(SERVER_URL, {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
