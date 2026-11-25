@@ -16,3 +16,9 @@
 	padding: $padding * 1.5;
 	overflow-y: auto;
 }
+
+@media only screen and (max-width: 900px) {
+	#message-view {
+		padding: 0;
+	}
+}

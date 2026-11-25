@@ -9,8 +9,6 @@ import './ChatWindow.scss';
 
 import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
-import { DownloadChatButton } from '../DownloadChatButton/DownloadChatButton';
-import { UploadChatButton } from '../UploadChatButton/UploadChatButton';
 import { type MessageType, port } from '../../../../shared/src/index';
 
 export function ChatWindow(): ReactElement {
@@ -99,13 +97,6 @@ export function ChatWindow(): ReactElement {
 
 	return (
 		<section id="chat-window">
-			<div id="top-bar">
-				<h1 className="title">Conversation</h1>
-				<div className="buttons">
-					<DownloadChatButton />
-					<UploadChatButton />
-				</div>
-			</div>
 			<div id="conversation-window">
 				<MessageView messages={messages} />
 				<InputBox
