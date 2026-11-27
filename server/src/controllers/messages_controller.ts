@@ -12,7 +12,6 @@ import { generateResponseMessage } from '../services/messages_services.ts';
 
 export async function handleUserMessage(req: Request, res: Response): Promise<void> {
     const userMessage: MessageType = req.body;
-    logMessage(userMessage);
     const responseMessages: Array<MessageType> = await generateResponseMessage([userMessage]);
     res.send(JSON.stringify(responseMessages));
     logMessage(responseMessages[0]);
