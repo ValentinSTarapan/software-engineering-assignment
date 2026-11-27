@@ -7,14 +7,14 @@
 import express, { type Express, type Request, type Response } from 'express';
 import { APIRoutes, PORT, type MessageType } from 'group-4-shared';
 import cors from 'cors';
-import { handleUserMessage } from './controllers/messages_controller.ts';
+import { MESSAGES_ROUTER } from './routes/messages_routes.ts';
 
 export const APP: Express = express();
 
 APP.use(cors());
 APP.use(express.json());
 
-APP.post(APIRoutes.SEND_MESSAGE, handleUserMessage);
+APP.use(APIRoutes.SEND_MESSAGE, MESSAGES_ROUTER);
 
 
 APP.listen(PORT, () => {
