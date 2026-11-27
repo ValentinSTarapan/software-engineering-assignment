@@ -29,7 +29,7 @@ export function InputBox({ sendMessage, isDisabled }: InputBoxProps): ReactEleme
 				type="text"
 				name="message"
 				id="message"
-				placeholder="Have a netter with Freddie"
+				placeholder="Have a natter with Freddie"
 				disabled={isDisabled}
 			/>
 			<button
