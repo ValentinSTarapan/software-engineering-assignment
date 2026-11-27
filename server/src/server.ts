@@ -5,13 +5,27 @@
  */
 
 import express, { type Express, type Request, type Response } from 'express';
-import * as path from 'path';
-
-export const APP: Express = express();
-export const PORT = 3000;
+import { PORT, type MessageType } from 'group-4-shared';
 import cors from 'cors';
 
+export const APP: Express = express();
+
 APP.use(cors());
+APP.use(express.json());
+
+APP.post('/', (req: Request, res: Response) => {
+	console.log(req.body);
+
+	setTimeout(() => {
+		const response: MessageType = {
+			id: Date.now(),
+			sender: 'freddie',
+			text: 'Hello friend',
+		};
+		res.send(JSON.stringify(response));
+	}, 3000);
+});
+
 APP.listen(PORT, () => {
 	console.log(`App listening on port http://localhost:${PORT}/`);
 });

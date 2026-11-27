@@ -6,6 +6,8 @@
 
 import { type ReactElement } from 'react';
 import './FreddieTabWindow.scss';
+import { DownloadChatButton } from '../DownloadChatButton/DownloadChatButton';
+import { UploadChatButton } from '../UploadChatButton/UploadChatButton';
 import freddieHero from '../../assets/freddie_hero.jpg';
 
 export function FreddieTabWindow(): ReactElement {
@@ -17,9 +19,13 @@ export function FreddieTabWindow(): ReactElement {
 	return (
 		<section id="freddie-tab-window">
 			<h1 className="title">{name}</h1>
-			<h3 className="sub-title">
+			<h2 className="sub-title">
 				{born} - {death}
-			</h3>
+			</h2>
+			<div className="buttons">
+				<DownloadChatButton />
+				<UploadChatButton />
+			</div>
 			<img
 				id="freddie-pic"
 				src={freddieHero}

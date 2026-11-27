@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022",
+    "composite": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "declaration": true,
@@ -10,5 +11,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true
   },
-  "include": ["src/**/*"]
+  "include": [
+    "src/**/*"
+  ]
 }

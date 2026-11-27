@@ -19,6 +19,12 @@ export function InputBox({ sendMessage, isDisabled }: InputBoxProps): ReactEleme
 			id="input-box"
 			onSubmit={sendMessage}
 		>
+			<label
+				htmlFor="message"
+				className="visually-hidden"
+			>
+				Message Input Box
+			</label>
 			<input
 				type="text"
 				name="message"

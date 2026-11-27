@@ -1,7 +1,6 @@
 {
 	"name": "group-4-client",
 	"private": true,
-	"version": "0.0.0",
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
