@@ -17,10 +17,10 @@ export const MessageTypeSender = {
 
 export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageTypeSender];
 
-export const port = 5172;
+export const PORT = 5172;
 
 const isLocal =
 	typeof window !== 'undefined' &&
 	(window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-export const SERVER_URL = isLocal ? `http://localhost:${port}` : `https://server.freddie.t440s.duckdns.org`;
+export const SERVER_URL = isLocal ? `http://localhost:${PORT}` : `https://server.freddie.t440s.duckdns.org`;

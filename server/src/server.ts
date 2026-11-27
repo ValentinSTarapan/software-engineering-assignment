@@ -5,7 +5,7 @@
  */
 
 import express, { type Express, type Request, type Response } from 'express';
-import { port, type MessageType } from 'group-4-shared';
+import { PORT, type MessageType } from 'group-4-shared';
 import cors from 'cors';
 
 export const APP: Express = express();
@@ -26,6 +26,6 @@ APP.post('/', (req: Request, res: Response) => {
 	}, 3000);
 });
 
-APP.listen(port, () => {
-	console.log(`App listening on port http://localhost:${port}/`);
+APP.listen(PORT, () => {
+	console.log(`App listening on port http://localhost:${PORT}/`);
 });
