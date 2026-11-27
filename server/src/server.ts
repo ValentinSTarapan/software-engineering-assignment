@@ -21,12 +21,16 @@ APP.post('/', (req: Request, res: Response) => {
 	setTimeout(() => {
 		const response: MessageType = {
 			id: Date.now(),
-			sender: 'freddie',
 			text: 'Hello friend',
+			sender: 'freddie',
 		};
+
+		//Log freddie's response to the console and send it back to the client
+		console.log(response);
 		res.send(JSON.stringify(response));
 	}, 3000);
 });
+
 
 APP.listen(PORT, () => {
 	console.log(`App listening on port http://localhost:${PORT}/`);
