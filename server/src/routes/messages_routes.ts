@@ -1,5 +1,13 @@
 /** 
  * @file messages_routes.ts
- * @author ...
- * AI: 0%
+ * @author Sorin Tarapan
+ * AI: 100%
  */
+
+import { Router } from 'express';
+import { logUserMessage } from '../middleware/messages_middleware.ts';
+import { handleUserMessage } from '../controllers/messages_controller.ts';
+
+export const MESSAGES_ROUTER: Router = Router();
+
+MESSAGES_ROUTER.post('/', logUserMessage, handleUserMessage);
