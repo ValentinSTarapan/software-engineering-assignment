@@ -9,7 +9,7 @@ import './ChatWindow.scss';
 
 import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
-import { type MessageType, SERVER_URL } from '../../../../shared/src/index';
+import { APIRoutes, type MessageType, SERVER_URL } from '../../../../shared/src/index';
 
 export function ChatWindow(): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
@@ -68,13 +68,15 @@ export function ChatWindow(): ReactElement {
 			sender: 'freddie-typing',
 		});
 
-		let message: MessageType = {
-			id: Date.now(),
-			text: "Sorry darling I'm unable to respond at the moment",
-			sender: 'freddie',
-		};
+		let messages: MessageType[] = [
+			{
+				id: Date.now(),
+				text: "Sorry darling I'm unable to respond at the moment",
+				sender: 'freddie',
+			}
+		];
 
-		const response = await fetch(SERVER_URL, {
+		const response = await fetch(`${SERVER_URL}${APIRoutes.SEND_MESSAGE}`, {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
@@ -86,11 +88,14 @@ export function ChatWindow(): ReactElement {
 			throw new Error('Server returned an error');
 		}
 
-		const rawMessage = await response.text();
-		message = JSON.parse(rawMessage);
+		const rawMessages = await response.text();
+		messages = JSON.parse(rawMessages);
 
 		popMessage();
-		appendMessage(message);
+		
+		messages.forEach((message) => {
+			appendMessage(message);
+		});
 
 		setIsDisabled(false);
 	}
