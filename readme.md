@@ -9,3 +9,27 @@
 * Toby Gore
 * Trapin Sorrin 
 * Dan Ball
+
+
+# How to run
+
+## Install
+```
+npm install --force
+npm install --workspace=server/ --force
+npm install --workspace=client/ --force
+npm install --workspace=shared/ --force
+```
+
+## How to run
+
+### Run the client in one terminal
+
+```sh
+npm run client:dev
+```
+
+### Run the server in a second terminal
+```sh
+npm run serer:build && npm run server:start
+```
