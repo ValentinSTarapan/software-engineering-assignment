@@ -27,4 +27,5 @@ export const SERVER_URL = isLocal ? `http://localhost:${PORT}` : `https://server
 
 export class APIRoutes {
 	static readonly SEND_MESSAGE = '/api/messages/send';
+	static readonly ROOT = '/';
 }
