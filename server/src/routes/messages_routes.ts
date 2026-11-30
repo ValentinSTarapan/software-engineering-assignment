@@ -11,4 +11,4 @@ import { APIRoutes } from 'group-4-shared';
 
 export const MESSAGES_ROUTER: Router = Router();
 
-MESSAGES_ROUTER.post('${APIRoutes.ROOT}', logUserMessage, handleUserMessage);
+MESSAGES_ROUTER.post(`${APIRoutes.ROOT}`, logUserMessage, handleUserMessage);
