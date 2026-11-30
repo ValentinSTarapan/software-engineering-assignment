@@ -21,6 +21,11 @@ npm install --workspace=client/ --force
 npm install --workspace=shared/ --force
 ```
 
+## Build `shared/`
+```sh
+npm run shared:build
+```
+
 ## How to run
 
 ### Run the client in one terminal
