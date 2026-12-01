@@ -41,9 +41,18 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
         return generateFallbackMessage();
     }
     
-    
-    return generateFallbackMessage(); // Default response if no matching response is found
+    const matchingTopic : string | Error = await findMatchingTopic(userMessage, parsedResponses.topics);
+    if (matchingTopic instanceof Error) {
+        console.error(matchingTopic.message);
+        return generateFallbackMessage();
+    }
 
+    
+    return [{
+        id: Date.now(),
+        text: parsedResponses.answer[matchingTopic].text,
+        sender: 'freddie',
+    }]; // Return the response message as an array of MessageType
 }
 
 function responseWait(milliseconds: number): Promise<void> {
@@ -73,12 +82,17 @@ function normaliseText(text: string): string {
     .trim();
 }
 
-async function findMatchingResponse(
+async function findMatchingTopic(
     userMessage: Array<MessageType>,
     topic: ResponseTreeType['topics']
-): Promise<Array<MessageType> | null> {
+): Promise<string | Error> {
     const normalisedUserMessage = normaliseText(userMessage[0].text);
+    for (const [topicKey, topicValues] of Object.entries(topic)) {
+        if (topicValues.some(value => normaliseText(value) === normalisedUserMessage)) {
+            return topicKey;
+        }
+    }
 
 
-    return null; // Placeholder implementation, to be replaced with actual logic for finding a matching response
+    return Error(`No matching response found for message: "${userMessage[0].text}"`);
 }
