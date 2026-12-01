@@ -1,7 +1,7 @@
 {
   "topics":  {
      "greeting": ["hi", "hey"],
-     "question": ["how are you?"] 
+     "question": ["how are you", "how's it going", "what's up"] 
     },
 
   "answer":  {
