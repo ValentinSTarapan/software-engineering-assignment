@@ -7,12 +7,12 @@
  */
 
 
-interface AnswerInterface { 
+export interface AnswerType { 
     readonly text: string;
     readonly mediaType: 'sound' | 'image' | 'none';
     readonly media: string }
 
-interface ResponseTreeInterface {
+export interface ResponseTreeType {
   readonly topics: Readonly<Record<string, ReadonlyArray<string>>>;
-  readonly answer: Readonly<Record<string, AnswerInterface>>;
+  readonly answer: Readonly<Record<string, AnswerType>>;
 }
