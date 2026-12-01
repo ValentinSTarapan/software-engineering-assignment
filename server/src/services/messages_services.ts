@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { readFileContent } from '../helpers/files.ts';
 import { generateFallbackMessage } from '../helpers/fallback_message.ts';
 
-const RESPONSES_FILE_PATH = fileURLToPath(new URL('../data/responses.json', import.meta.url));
+const RESPONSES_FILE_PATH = fileURLToPath(new URL('../../data/responses.json', import.meta.url));
 
 function parseResponseTree(jsonText: string): unknown {
     try {
