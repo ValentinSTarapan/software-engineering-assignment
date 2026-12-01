@@ -20,9 +20,7 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
     await responseWait(replyWaitTime); //Timer to simulate a delay in response
 
     // Convert the user message to lowercase for case-insensitive matching
-    userMessage.forEach((msg) => {
-        msg.text = normaliseText(msg.text);
-    });
+    userMessage[0].text = normaliseText(userMessage[0].text);
 
     // Read the responses from the JSON file and throw an error if the file does not exist or cannot be read + default response in case of an error
     const responses : string | Error = await readFileContent(RESPONSES_FILE_PATH);
@@ -67,13 +65,6 @@ function parseResponseTree(jsonText: string): unknown {
     }
 }
 
-async function findMatchingResponse(userMessage: Array<MessageType>,
-    responseTree: ResponseTreeType)
-    : Promise<Array<MessageType> | null> {
-        
-        return null; // Placeholder implementation, to be replaced with actual logic for finding a matching response
-}
-
 function normaliseText(text: string): string {
     return text
     .toLowerCase()
@@ -87,5 +78,7 @@ async function findMatchingResponse(
     topic: ResponseTreeType['topics']
 ): Promise<Array<MessageType> | null> {
     const normalisedUserMessage = normaliseText(userMessage[0].text);
+
+
     return null; // Placeholder implementation, to be replaced with actual logic for finding a matching response
 }
