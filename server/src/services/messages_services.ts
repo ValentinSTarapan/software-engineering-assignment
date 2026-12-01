@@ -1,7 +1,7 @@
 /**
  * @file messages_services.ts
  * @author Sorin Tarapan
- * ai: 5%
+ * ai: 25%
  */
 
 import { replyWaitTime, type MessageType } from 'group-4-shared';
