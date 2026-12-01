@@ -5,8 +5,10 @@
  */
 
 import { replyWaitTime, type MessageType } from 'group-4-shared';
-import { readFileContent } from '../helpers/files.ts';
 import { fileURLToPath } from 'node:url';
+
+//Helpers
+import { readFileContent } from '../helpers/files.ts';
 import { generateFallbackMessage } from '../helpers/fallback_message.ts';
 
 const RESPONSES_FILE_PATH = fileURLToPath(new URL('../data/responses.json', import.meta.url));
@@ -23,6 +25,11 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
     
     await responseWait(replyWaitTime); //Timer to simulate a delay in response
 
+    // Convert the user message to lowercase for case-insensitive matching
+    userMessage.forEach((msg) => {
+        msg.text = msg.text.toLowerCase();
+    });
+
     // Read the responses from the JSON file and throw an error if the file does not exist or cannot be read + default response in case of an error
     const responses : string | Error = await readFileContent(RESPONSES_FILE_PATH);
     if (responses instanceof Error) {
@@ -37,12 +44,8 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
         return generateFallbackMessage();
     }
 
-
-    return [{
-        id: Date.now(),
-        text: 'Hello friend',
-        sender: 'freddie',
-    }];
+    
+    return generateFallbackMessage(); // Default response if no matching response is found
 
 }
 
