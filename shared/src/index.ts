@@ -18,6 +18,7 @@ export const MessageTypeSender = {
 export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageTypeSender];
 
 export const PORT = 5172;
+export const replyWaitTime = 3000;
 
 const isLocal =
 	typeof window !== 'undefined' &&
