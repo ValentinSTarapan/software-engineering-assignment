@@ -1,0 +1,14 @@
+{
+  "topics":  {
+     "greeting": ["hi", "hey"],
+     "question": ["how are you?"] 
+    },
+
+  "answer":  {
+     "greeting": {
+         "text": "Hello there...",
+         "mediaType": "sound",
+         "media": "Pretend this is a link/path to something that makes a sound" 
+        } 
+    }
+}
