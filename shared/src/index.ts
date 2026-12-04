@@ -1,7 +1,7 @@
 /**
-- @file index.ts
-- @author Toby Gore + Sorin Tarapan
-- AI: 0%
+ * @file index.ts
+ * @author Toby Gore + Sorin Tarapan
+ * AI: 0%
  */
 
 export interface MessageType {
