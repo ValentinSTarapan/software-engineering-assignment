@@ -29,33 +29,16 @@ export function ChatWindow(): ReactElement {
 	];
 	const [messages, setMessages] = useState<MessageType[]>(testData);
 
-	/**
-	 * Append a new message to the messages state.
- 	 * @author Toby Gore
-	 * @param {MessageType} newMessage 
-	 */
 	function appendMessage(newMessage: MessageType): void {
 		setMessages((prevMessages) => [...prevMessages, newMessage]);
 	}
 
-	/**
-	 * Remove the last message from the messages state.
- 	 * @author Toby Gore
-	 * @returns {MessageType | null} The removed message, or null if no messages exist.
-	 */
 	function popMessage(): MessageType | null {
 		const message = messages[messages.length - 1];
 		setMessages((prevMessages) => prevMessages.slice(0, prevMessages.length - 1));
 		return message;
 	}
 
-	/**
-	 * Message Validation
-	 *
-	 * @async
-	 * @param {SyntheticEvent<HTMLFormElement>} event 
-	 * @returns {Promise<void>} 
-	 */
 	async function sendMessage(event: SyntheticEvent<HTMLFormElement>): Promise<void> {
 		event.preventDefault();
 

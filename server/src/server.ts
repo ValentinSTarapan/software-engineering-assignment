@@ -1,10 +1,12 @@
 /**
- * File: server.ts
- * Author: Toby
- * AI: n/a
+ * @file: server.ts
+ * @author: Toby
+ * AI: 0%
  */
 
 import express, { type Express, type Request, type Response } from 'express';
+import * as path from 'path';
+// import { appRouter } from './routes/router.ts';
 import { PORT, type MessageType } from 'group-4-shared';
 import cors from 'cors';
 
