@@ -30,3 +30,28 @@ export class APIRoutes {
 	static readonly SEND_MESSAGE = '/api/messages/send';
 	static readonly ROOT = '/';
 }
+
+export interface FreddieMessage {
+	"id": string,
+	"text": string,
+	"mediaType": string | null,
+	"media": string | null,
+	"nextId": string | null,
+	"weight": number | null
+}
+
+
+export interface FreddieMessageResponse {
+	"topics": {
+		"greeting": string[], // "hello"
+		"question": string[] //"how is your family" 
+	},
+
+	"answer": {
+		"greeting": FreddieMessage[], // "Freddie: hello darling, how are you?"
+		"question": FreddieMessage[] // "Freddie: Answers the question"
+	}
+}
+
+
+// JSON DB HERE
