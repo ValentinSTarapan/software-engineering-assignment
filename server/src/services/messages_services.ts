@@ -39,20 +39,7 @@ const RESPONSES_FILE_PATH = fileURLToPath(new URL('../../data/responses.json', i
  */
 export async function generateResponseMessage(userMessage: Array<MessageType>): Promise<Array<MessageType>> {
     
-    await responseWait(replyWaitTime);
-
     const responses : FreddieMessageResponse['topics'] = freddieDataBase.topics;
-
-    // const parsedResponses : unknown = parseResponseTree(responses);
-    // if (parsedResponses instanceof Error) {
-    //     console.error(parsedResponses.message);
-    //     return generateFallbackMessage();
-    // }
-
-    // if (!isResponseTree(parsedResponses)) {
-    //     console.error(`File: "${RESPONSES_FILE_PATH}" contains invalid response tree structure`);
-    //     return generateFallbackMessage();
-    // }
 
     const matchingTopic : keyof FreddieMessageResponse['answer'] | Error =
         await findMatchingTopic<keyof FreddieMessageResponse['answer']>(userMessage, responses);
@@ -61,6 +48,7 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
         return generateFallbackMessage();
     }
 
+    await responseWait(replyWaitTime);
     
     return [{
         id: Date.now(),
