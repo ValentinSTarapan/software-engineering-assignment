@@ -36,5 +36,5 @@ npm run client:dev
 
 ### Run the server in a second terminal
 ```sh
-npm run serer:build && npm run server:start
+npm run server:build && npm run server:start
 ```
