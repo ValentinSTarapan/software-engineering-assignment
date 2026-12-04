@@ -1,6 +1,6 @@
 /**
 - @file ChatWindow.tsx
-- @author Toby Gore
+- @author Toby Gore + Ben Garratt
 - AI: 1% (template text was taken from the generated prototype designs)
  */
 
@@ -11,6 +11,13 @@ import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
 import { type MessageType, SERVER_URL } from '../../../../shared/src/index';
 
+/**
+ * Return the chat window component, which contains the message view and input box.
+ * @export
+ * @author Toby Gore
+ * @function ChatWindow
+ * @returns {ReactElement} 
+ */
 export function ChatWindow(): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
 	const testData: MessageType[] = [

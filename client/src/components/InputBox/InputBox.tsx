@@ -1,6 +1,6 @@
 /** 
 - @file: InputBox.tsx
-- @author: toby gore
+- @author: toby gore + ben garratt
 - AI: 0%
  */
 
@@ -13,6 +13,15 @@ interface InputBoxProps {
 	isDisabled: boolean;
 }
 
+/**
+ * Display input box
+ * @author Toby Gore
+ * @export
+ * @param {InputBoxProps} param0 
+ * @param {SubmitEventHandler<HTMLFormElement>} param0.sendMessage 
+ * @param {boolean} param0.isDisabled 
+ * @returns {ReactElement} 
+ */
 export function InputBox({ sendMessage, isDisabled }: InputBoxProps): ReactElement {
 	return (
 		<form
