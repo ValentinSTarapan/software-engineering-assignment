@@ -1,4 +1,3 @@
-
 /**
  * Display the chatbot conversation and handle sending messages.
  * @file ChatWindow.tsx
@@ -6,24 +5,14 @@
  * @AI: 5% - JSDocs and Pep 8 formatting.
  */
 
-import {
-  type SyntheticEvent,
-  type ReactElement,
-  useState,
-  type Dispatch,
-  type SetStateAction,
-} from "react";
+import { type SyntheticEvent, type ReactElement, useState, type Dispatch, type SetStateAction } from 'react';
 
-import "./ChatWindow.scss";
+import './ChatWindow.scss';
 
-import { MessageView } from "../MessageView/MessageView";
-import { InputBox } from "../InputBox/InputBox";
+import { MessageView } from '../MessageView/MessageView';
+import { InputBox } from '../InputBox/InputBox';
 
-import {
-  APIRoutes,
-  type MessageType,
-  SERVER_URL,
-} from "../../../../shared/src/index";
+import { APIRoutes, type MessageType, SERVER_URL } from '../../../../shared/src/index';
 
 /**
  * Properties required by the ChatWindow component.
@@ -33,8 +22,8 @@ import {
  * @property {Dispatch<SetStateAction<MessageType[]>>} setMessages - Updates the conversation messages.
  */
 interface ChatWindowProps {
-  messages: MessageType[];
-  setMessages: Dispatch<SetStateAction<MessageType[]>>;
+	messages: MessageType[];
+	setMessages: Dispatch<SetStateAction<MessageType[]>>;
 }
 
 /**
@@ -46,114 +35,120 @@ interface ChatWindowProps {
  * @returns {ReactElement} The chatbot conversation interface.
  * @export
  */
-export function ChatWindow({
-  messages,
-  setMessages,
-}: ChatWindowProps): ReactElement {
-  const [isDisabled, setIsDisabled] = useState<boolean>(false);
+export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactElement {
+	const [isDisabled, setIsDisabled] = useState<boolean>(false);
 
-  /**
-   * Append a new message to the current conversation.
-   * @author Toby Gore
-   * @param {MessageType} newMessage - The message to append.
-   * @returns {void}
-   */
-  function appendMessage(newMessage: MessageType): void {
-    setMessages((prevMessages) => [...prevMessages, newMessage]);
-  }
+	/**
+	 * Append a new message to the current conversation.
+	 * @author Toby Gore
+	 * @param {MessageType} newMessage - The message to append.
+	 * @returns {void}
+	 */
+	function appendMessage(newMessage: MessageType): void {
+		setMessages((prevMessages) => [...prevMessages, newMessage]);
+	}
 
-  /**
-   * Send a user message to the chatbot server and process its response.
-   * Handles temporary typing indicators and errors during communication.
-   * @author Toby Gore + Ben Garratt
-   * @param {SyntheticEvent<HTMLFormElement>} event - The form submission event.
-   * @returns {Promise<void>} Resolves when the message request has completed.
-   */
-  async function sendMessage(
-    event: SyntheticEvent<HTMLFormElement>,
-  ): Promise<void> {
-    event.preventDefault();
+	/**
+	 * Pops the newest message from the current conversation.
+	 * @author Toby Gore
+	 * @returns {MessageType} - The most recent (now removed) message.
+	 */
+	function popMessage(): MessageType {
+		let lastMessage: MessageType = { id: 0, sender: 'freddie', text: '' };
+		if (messages.length >= 1) {
+			lastMessage = messages[messages.length - 1];
+		}
+		setMessages((prevMessages) => [...prevMessages.slice(0, -1)]);
+		return lastMessage;
+	}
 
-    const formData = new FormData(event.currentTarget);
-    const messageText: string = (formData.get("message") ?? "")
-      .toString()
-      .trim();
+	/**
+	 * Send a user message to the chatbot server and process its response.
+	 * Handles temporary typing indicators and errors during communication.
+	 * @author Toby Gore + Ben Garratt
+	 * @param {SyntheticEvent<HTMLFormElement>} event - The form submission event.
+	 * @returns {Promise<void>} Resolves when the message request has completed.
+	 */
+	async function sendMessage(event: SyntheticEvent<HTMLFormElement>): Promise<void> {
+		event.preventDefault();
 
-    if (messageText === "") {
-      console.warn("Empty message, will not send");
-      return;
-    }
+		const formData = new FormData(event.currentTarget);
+		const messageText: string = (formData.get('message') ?? '').toString().trim();
 
-    if (isDisabled) {
-      console.warn("Disabled message, will not send");
-      return;
-    }
+		if (messageText === '') {
+			console.warn('Empty message, will not send');
+			return;
+		}
 
-    console.info(`Message: ${messageText}`);
+		if (isDisabled) {
+			console.warn('Disabled message, will not send');
+			return;
+		}
 
-    setIsDisabled(true);
+		console.info(`Message: ${messageText}`);
 
-    const newMessage: MessageType = {
-      id: Date.now(),
-      text: messageText,
-      sender: "user",
-    };
+		setIsDisabled(true);
 
-    appendMessage(newMessage);
+		const newMessage: MessageType = {
+			id: Date.now(),
+			text: messageText,
+			sender: 'user',
+		};
 
-    event.currentTarget.reset();
+		appendMessage(newMessage);
 
-    appendMessage({
-      id: newMessage.id + 1,
-      text: "",
-      sender: "freddie-typing",
-    });
+		event.currentTarget.reset();
 
-    try {
-      const response = await fetch(`${SERVER_URL}${APIRoutes.SEND_MESSAGE}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(newMessage),
-      });
+		appendMessage({
+			id: newMessage.id + 1,
+			text: '',
+			sender: 'freddie-typing',
+		});
 
-      if (!response.ok) {
-        throw new Error("Server returned an error");
-      }
+		try {
+			const response = await fetch(`${SERVER_URL}${APIRoutes.SEND_MESSAGE}`, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(newMessage),
+			});
 
-      const rawMessages = await response.text();
-      const responseMessages: MessageType[] = JSON.parse(rawMessages);
+			if (!response.ok) {
+				throw new Error('Server returned an error');
+			}
 
-      // Remove the typing indicator and append Freddie's response
-      setMessages((prevMessages) => [
-        ...prevMessages.slice(0, -1),
-        ...responseMessages,
-      ]);
-    } catch (error) {
-      console.error("Failed to send message:", error);
+			const rawMessages = await response.text();
+			const responseMessages: MessageType[] = JSON.parse(rawMessages);
 
-      // Remove the typing indicator and show an error message
-      setMessages((prevMessages) => [
-        ...prevMessages.slice(0, -1),
-        {
-          id: Date.now(),
-          text: "Sorry darling, I'm unable to respond at the moment.",
-          sender: "freddie",
-        },
-      ]);
-    } finally {
-      setIsDisabled(false);
-    }
-  }
+			popMessage();
+			for (const message of responseMessages) {
+				appendMessage(message);
+			}
+		} catch (error) {
+			console.error('Failed to send message:', error);
 
-  return (
-    <section id="chat-window">
-      <div id="conversation-window">
-        <MessageView messages={messages} />
+			popMessage();
+			appendMessage({
+				id: Date.now(),
+				text: "Sorry darling, I'm unable to respond at the moment.",
+				sender: 'freddie',
+			});
+		} finally {
+			setIsDisabled(false);
+		}
+	}
 
-        <InputBox sendMessage={sendMessage} isDisabled={isDisabled} />
-      </div>
-    </section>
-  );
+	return (
+		<section id="chat-window">
+			<div id="conversation-window">
+				<MessageView messages={messages} />
+
+				<InputBox
+					sendMessage={sendMessage}
+					isDisabled={isDisabled}
+				/>
+			</div>
+		</section>
+	);
 }
