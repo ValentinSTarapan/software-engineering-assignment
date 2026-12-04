@@ -1,12 +1,24 @@
 /**
  * @file json_validation.ts
  * @author Sorin Tarapan
- * ai: 0%
+ * ai: 20% (Assisted) - JSDoc comments drafted with Claude and reviewed by the author; no AI-written logic
  */
 
 import type { ResponseTreeType } from "../types/tree_types.ts";
 
-
+/**
+ * Parses the raw text of the responses file as JSON.
+ *
+ * Side Effects:
+ * - None
+ *
+ * How to use:
+ * const parsed = parseResponseTree(fileText);
+ * if (parsed instanceof Error) { ... }
+ *
+ * @param jsonText - Raw JSON text to parse.
+ * @returns The parsed value, or an `Error` if the text is not valid JSON.
+ */
 export function parseResponseTree(jsonText: string): unknown {
     try {
         return JSON.parse(jsonText) as unknown;
@@ -15,6 +27,19 @@ export function parseResponseTree(jsonText: string): unknown {
     }
 }
 
+/**
+ * Type guard that checks whether a value has the top-level shape of a response tree.
+ * Only the presence of the `topics` and `answer` keys is checked, not their contents.
+ *
+ * Side Effects:
+ * - None
+ *
+ * How to use:
+ * if (isResponseTree(parsed)) { const topics = parsed.topics; }
+ *
+ * @param value - The value to check.
+ * @returns `true` if the value is an object with `topics` and `answer` properties.
+ */
 export function isResponseTree(value: unknown): value is ResponseTreeType {
     return typeof value === 'object'
         && value !== null
@@ -22,6 +47,20 @@ export function isResponseTree(value: unknown): value is ResponseTreeType {
         && 'answer' in value;
 }
 
+/**
+ * Normalises text so that messages can be compared reliably: lowercases it,
+ * removes punctuation and symbols (keeping letters and numbers from any language),
+ * collapses repeated whitespace into single spaces and trims both ends.
+ *
+ * Side Effects:
+ * - None
+ *
+ * How to use:
+ * normaliseText('  Hello,   Freddie! '); // returns 'hello freddie'
+ *
+ * @param text - The text to normalise.
+ * @returns The normalised text.
+ */
 export function normaliseText(text: string): string {
     return text
     .toLowerCase()
