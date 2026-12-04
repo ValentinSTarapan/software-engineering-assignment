@@ -6,11 +6,10 @@
 
 import { replyWaitTime, type MessageType, freddieDataBase, type FreddieMessageResponse, type FreddieMessage } from 'group-4-shared';
 import { fileURLToPath } from 'node:url';
-import { type ResponseTreeType } from '../types/tree_types.ts';
 
-import { readFileContent } from '../helpers/files.ts';
+//HELPERS
 import { generateFallbackMessage } from '../helpers/fallback_message.ts';
-import { normaliseText , parseResponseTree, isResponseTree} from '../helpers/json_validation.ts';
+import { normaliseText } from '../helpers/json_validation.ts';
 
 /**
  * Absolute path to the JSON file holding Freddie's response tree
