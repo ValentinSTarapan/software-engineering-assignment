@@ -59,5 +59,31 @@ export interface FreddieMessageResponse {
 	}
 }
 
-
-// JSON DB HERE
+export const freddieDataBase: FreddieMessageResponse = {
+	"topics": {
+		"greeting": ["hello", "hi", "hey"],
+		"question": ["how is your family", "how are you"]
+	},
+	"answer": {
+		"greeting": [
+			{
+			"id": "greeting_1",
+         	"text": "Hello there...",
+         	"mediaType": "sound",
+         	"media": "Pretend this is a link/path to something that makes a sound",
+         	"nextId": "question_1",
+			"weight": 1
+			}
+		],
+		"question": [
+			{
+         "id": "question_1",
+         "text": "I'm doing well, thank you for asking!",
+         "mediaType": "image",
+         "media": "Pretend this is a link/path to an image",
+		 "nextId": null,
+		 "weight": 1
+			}
+		]
+        }
+	}

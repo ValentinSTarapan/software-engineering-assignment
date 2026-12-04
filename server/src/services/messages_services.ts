@@ -4,7 +4,7 @@
  * ai: 25% (Majorly assisted) - JSDoc comments drafted with Claude and reviewed by the author; no AI-written logic
  */
 
-import { replyWaitTime, type FreddieMessageResponse, type MessageType } from 'group-4-shared';
+import { replyWaitTime, type MessageType, freddieDataBase, type FreddieMessageResponse, type FreddieMessage } from 'group-4-shared';
 import { fileURLToPath } from 'node:url';
 import { type ResponseTreeType } from '../types/tree_types.ts';
 
@@ -41,24 +41,21 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
     
     await responseWait(replyWaitTime);
 
-    const responses : string | Error = await readFileContent(RESPONSES_FILE_PATH);
-    if (responses instanceof Error) {
-        console.error(responses.message);
-        return generateFallbackMessage();
-    }
+    const responses : FreddieMessageResponse['topics'] = freddieDataBase.topics;
 
-    const parsedResponses : unknown = parseResponseTree(responses);
-    if (parsedResponses instanceof Error) {
-        console.error(parsedResponses.message);
-        return generateFallbackMessage();
-    }
+    // const parsedResponses : unknown = parseResponseTree(responses);
+    // if (parsedResponses instanceof Error) {
+    //     console.error(parsedResponses.message);
+    //     return generateFallbackMessage();
+    // }
 
-    if (!isResponseTree(parsedResponses)) {
-        console.error(`File: "${RESPONSES_FILE_PATH}" contains invalid response tree structure`);
-        return generateFallbackMessage();
-    }
+    // if (!isResponseTree(parsedResponses)) {
+    //     console.error(`File: "${RESPONSES_FILE_PATH}" contains invalid response tree structure`);
+    //     return generateFallbackMessage();
+    // }
 
-    const matchingTopic : string | Error = await findMatchingTopic(userMessage, parsedResponses.topics);
+    const matchingTopic : keyof FreddieMessageResponse['answer'] | Error =
+        await findMatchingTopic<keyof FreddieMessageResponse['answer']>(userMessage, responses);
     if (matchingTopic instanceof Error) {
         console.error(matchingTopic.message);
         return generateFallbackMessage();
@@ -67,7 +64,7 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
     
     return [{
         id: Date.now(),
-        text: parsedResponses.answer[matchingTopic].text,
+        text: freddieDataBase.answer[matchingTopic][0].text,
         sender: 'freddie',
     }];
 }
@@ -103,17 +100,19 @@ function responseWait(milliseconds: number): Promise<void> {
  * @param topic - Map of topic keys to their trigger phrases.
  * @returns The matching topic key, or an `Error` if no topic matches.
  */
-async function findMatchingTopic(
+async function findMatchingTopic<Topic extends string>(
     userMessage: Array<MessageType>,
-    topic: ResponseTreeType['topics']
-): Promise<string | Error> {
+    topic: Readonly<Record<Topic, ReadonlyArray<string>>>
+): Promise<Topic | Error> {
     const normalisedUserMessage = normaliseText(userMessage[0].text);
-    for (const [topicKey, topicValues] of Object.entries(topic)) {
-        if (topicValues.some(value => normaliseText(value) === normalisedUserMessage)) {
+
+    for (const topicKey of Object.keys(topic) as Topic[]) {
+        if (topic[topicKey].some(
+            value => normaliseText(value) === normalisedUserMessage
+        )) {
             return topicKey;
         }
     }
 
-
-    return Error(`No matching response found for message: "${userMessage[0].text}"`);
+    return new Error(`No matching response found for message: "${userMessage[0].text}"`);
 }
