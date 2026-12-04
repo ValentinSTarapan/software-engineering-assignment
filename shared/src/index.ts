@@ -10,6 +10,12 @@ export interface MessageType {
 	sender: 'user' | 'freddie' | 'freddie-typing';
 }
 
+export interface ServerFreddieMessage {
+	id: number;
+	text: string;
+	sender: 'freddie';
+}
+
 export const MessageTypeSender = {
 	User: 'user',
 	Freddie: 'freddie',
