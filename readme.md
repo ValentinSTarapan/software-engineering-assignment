@@ -13,7 +13,7 @@
 From the root directory of the project, run:
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 ```
 
 This installs the dependencies for the root project and all configured npm workspaces (`shared`, `client` and `server`).
