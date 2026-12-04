@@ -9,6 +9,7 @@ import "./FreddieTabWindow.scss";
 
 import { DownloadChatButton } from "../DownloadChatButton/DownloadChatButton";
 import { UploadChatButton } from "../UploadChatButton/UploadChatButton";
+import { ServerStatus } from "../ServerStatus/ServerStatus";
 
 import { type MessageType } from "../../../../shared/src/index";
 
@@ -59,6 +60,8 @@ export function FreddieTabWindow({
         <DownloadChatButton messages={messages} />
         <UploadChatButton onUpload={onUpload} />
       </div>
+
+      <ServerStatus />
 
       <img id="freddie-pic" src={freddieHero} alt={heroAltText} />
     </section>
