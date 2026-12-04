@@ -1,6 +1,4 @@
-
 /**
- * Display Freddie's information and the chat upload and download buttons.
  * @file FreddieTabWindow.tsx
  * @author Toby Gore + Ben Garratt
  * @AI: 5% - JSDocs and Pep 8 formatting.
@@ -17,25 +15,32 @@ import { type MessageType } from "../../../../shared/src/index";
 import freddieHero from "../../assets/freddie_hero.jpg";
 
 /**
- * Properties required by the FreddieTabWindow component.
- * @author Toby Gore + Ben Garratt
- * @interface FreddieTabWindowProps
- * @property {MessageType[]} messages - The current conversation messages.
+ * Props for the FreddieTabWindow component.
  */
 interface FreddieTabWindowProps {
+  /**
+   * The current chat messages displayed in the application.
+   */
   messages: MessageType[];
+
+  /**
+   * Callback used to replace the current chat with uploaded messages.
+   * @param {MessageType[]} messages - The uploaded chat messages.
+   * @returns {void}
+   */
+  onUpload: (messages: MessageType[]) => void;
 }
 
 /**
- * Display Freddie's profile information and chat management buttons.
- * @author Toby Gore + Ben Garratt
- * @param {FreddieTabWindowProps} props - The properties passed to the component.
- * @param {MessageType[]} props.messages - The current conversation messages.
- * @returns {ReactElement} Freddie's profile tab and its buttons.
- * @export
+ * Displays Freddie Mercury's profile information and the chat
+ * download and upload buttons.
+ *
+ * @param {FreddieTabWindowProps} props - The component properties.
+ * @returns {ReactElement} The Freddie profile window.
  */
 export function FreddieTabWindow({
   messages,
+  onUpload,
 }: FreddieTabWindowProps): ReactElement {
   const name: string = "Freddie Mercury";
   const born: string = "1946";
@@ -52,7 +57,7 @@ export function FreddieTabWindow({
 
       <div className="buttons">
         <DownloadChatButton messages={messages} />
-        <UploadChatButton />
+        <UploadChatButton onUpload={onUpload} />
       </div>
 
       <img id="freddie-pic" src={freddieHero} alt={heroAltText} />
