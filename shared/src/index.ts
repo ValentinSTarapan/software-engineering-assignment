@@ -1,7 +1,7 @@
 /**
  * @file index.ts
  * @author Toby Gore + Sorin Tarapan
- * AI: 0%
+ * AI: 10% (Assisted) - JSDoc comments on the Freddie database types drafted with Claude and reviewed by the authors; no AI-written logic
  */
 
 export interface MessageType {
@@ -10,6 +10,13 @@ export interface MessageType {
 	sender: 'user' | 'freddie' | 'freddie-typing';
 }
 
+/**
+ * A message sent from the server on Freddie's behalf.
+ *
+ * @property id - Unique identifier for the message.
+ * @property text - The message content.
+ * @property sender - Always 'freddie'.
+ */
 export interface ServerFreddieMessage {
 	id: number;
 	text: string;
@@ -37,6 +44,16 @@ export class APIRoutes {
 	static readonly ROOT = '/';
 }
 
+/**
+ * A single answer Freddie can give, as stored in `freddieDataBase`.
+ *
+ * @property id - Unique identifier for the answer, e.g. 'greeting_1'.
+ * @property text - The reply text shown to the user.
+ * @property mediaType - The kind of media attached to the answer, e.g. 'sound' or 'image', or null for none.
+ * @property media - Location of the attached media, or null for none.
+ * @property nextId - The `id` of the answer that follows this one, or null if nothing follows.
+ * @property weight - Relative weight when choosing between answers for the same topic, or null.
+ */
 export interface FreddieMessage {
 	"id": string,
 	"text": string,
@@ -47,6 +64,13 @@ export interface FreddieMessage {
 }
 
 
+/**
+ * Shape of Freddie's conversation database: the trigger phrases for each
+ * topic and the answers Freddie can give for it.
+ *
+ * @property topics - Maps each topic key to the phrases that select it.
+ * @property answer - Maps each topic key to the answers Freddie can give for it.
+ */
 export interface FreddieMessageResponse {
 	"topics": {
 		"greeting": string[], // "hello"
@@ -59,6 +83,13 @@ export interface FreddieMessageResponse {
 	}
 }
 
+/**
+ * Freddie's conversation database, holding the trigger phrases and answers
+ * for every topic. Replaces the old server/data/responses.json file.
+ *
+ * How to use:
+ * const greetingAnswers = freddieDataBase.answer.greeting;
+ */
 export const freddieDataBase: FreddieMessageResponse = {
 	"topics": {
 		"greeting": ["hello", "hi", "hey"],

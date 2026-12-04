@@ -4,31 +4,23 @@
  * ai: 25% (Majorly assisted) - JSDoc comments drafted with Claude and reviewed by the author; no AI-written logic
  */
 
-import { replyWaitTime, type MessageType, freddieDataBase, type FreddieMessageResponse, type FreddieMessage } from 'group-4-shared';
-import { fileURLToPath } from 'node:url';
+import { replyWaitTime, type MessageType, freddieDataBase, type FreddieMessageResponse } from 'group-4-shared';
 
 //HELPERS
 import { generateFallbackMessage } from '../helpers/fallback_message.ts';
 import { normaliseText } from '../helpers/json_validation.ts';
 
 /**
- * Absolute path to the JSON file holding Freddie's response tree
- * (server/data/responses.json), resolved relative to this module.
- */
-const RESPONSES_FILE_PATH = fileURLToPath(new URL('../../data/responses.json', import.meta.url));
-
-/**
  * Generates Freddie's reply to a user message by matching it against the
- * topics in the response tree file.
+ * topics in the shared Freddie database (`freddieDataBase`).
  *
- * The reply is delayed by `replyWaitTime` to simulate Freddie typing. If the
- * responses file cannot be read, is not valid JSON, has an invalid structure,
- * or no topic matches, a fallback message is returned instead.
+ * If a topic matches, the reply is delayed by `replyWaitTime` to simulate
+ * Freddie typing, then the first answer for that topic is returned. If no
+ * topic matches, a fallback message is returned straight away.
  *
  * Side Effects:
- * - Waits `replyWaitTime` milliseconds before responding
- * - Reads server/data/responses.json from the filesystem
- * - Logs errors to the console with `console.error`
+ * - Waits `replyWaitTime` milliseconds before responding when a topic matches
+ * - Logs an error to the console with `console.error` when no topic matches
  *
  * How to use:
  * const reply = await generateResponseMessage([{ id: Date.now(), text: 'Hello', sender: 'user' }]);
@@ -80,9 +72,10 @@ function responseWait(milliseconds: number): Promise<void> {
  * - None
  *
  * How to use:
- * const topic = await findMatchingTopic(userMessage, responseTree.topics);
+ * const topic = await findMatchingTopic<keyof FreddieMessageResponse['answer']>(userMessage, freddieDataBase.topics);
  * if (topic instanceof Error) { ... }
  *
+ * @typeParam Topic - Union of the topic keys in `topic`, so the result can be used to look up answers.
  * @param userMessage - Array whose first element is the message sent by the user.
  * @param topic - Map of topic keys to their trigger phrases.
  * @returns The matching topic key, or an `Error` if no topic matches.
