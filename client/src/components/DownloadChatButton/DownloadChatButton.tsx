@@ -38,7 +38,6 @@ export function DownloadChatButton({
    * @returns {void}
    */
   function downloadChat(): void {
-    // Exclude temporary typing indicators
     const chatHistory = messages.filter(
       (message) => message.sender !== "freddie-typing",
     );
