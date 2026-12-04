@@ -11,6 +11,7 @@ import { type ResponseTreeType } from '../types/tree_types.ts';
 //Helpers
 import { readFileContent } from '../helpers/files.ts';
 import { generateFallbackMessage } from '../helpers/fallback_message.ts';
+import { parseResponseTree, isResponseTree, normaliseText } from '../helpers/json_validation.ts';
 
 const RESPONSES_FILE_PATH = fileURLToPath(new URL('../../data/responses.json', import.meta.url));
 
@@ -19,7 +20,7 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
     
     await responseWait(replyWaitTime); //Timer to simulate a delay in response
 
-    // Convert the user message to lowercase for case-insensitive matching
+    // Normalise the user message matching
     userMessage[0].text = normaliseText(userMessage[0].text);
 
     // Read the responses from the JSON file and throw an error if the file does not exist or cannot be read + default response in case of an error
@@ -36,10 +37,10 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
         return generateFallbackMessage();
     }
 
-    if (!isResponseTree(parsedResponses)) {
-        console.error(`File: "${RESPONSES_FILE_PATH}" contains invalid response tree structure`);
-        return generateFallbackMessage();
-    }
+    // if (!isResponseTree(parsedResponses)) {
+    //     console.error(`File: "${RESPONSES_FILE_PATH}" contains invalid response tree structure`);
+    //     return generateFallbackMessage();
+    // }
     
     const matchingTopic : string | Error = await findMatchingTopic(userMessage, parsedResponses.topics);
     if (matchingTopic instanceof Error) {
@@ -57,29 +58,6 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
 
 function responseWait(milliseconds: number): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, milliseconds));
-}
-
-function isResponseTree(value: unknown): value is ResponseTreeType {
-    return typeof value === 'object'
-        && value !== null
-        && 'topics' in value
-        && 'answer' in value;
-}
-
-function parseResponseTree(jsonText: string): unknown {
-    try {
-        return JSON.parse(jsonText) as unknown;
-    } catch (_) {
-        return Error(`File: "${RESPONSES_FILE_PATH}" contains invalid JSON`);
-    }
-}
-
-function normaliseText(text: string): string {
-    return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim();
 }
 
 async function findMatchingTopic(
