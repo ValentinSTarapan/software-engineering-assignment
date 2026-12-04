@@ -1,7 +1,7 @@
 /**
  * @file FreddieTabWindow.tsx
  * @author Toby Gore + Ben Garratt
- * @AI: 5% - JSDocs and Pep 8 formatting.
+ * @AI: 2% - JSDocs
  */
 
 import { type ReactElement } from "react";

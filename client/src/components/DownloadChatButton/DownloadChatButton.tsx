@@ -2,7 +2,7 @@
  * Display a button that downloads the current chat history as a JSON file.
  * @file DownloadChatButton.tsx
  * @author Toby Gore + Ben Garratt
- * @AI: 5% - JSDocs and Pep 8 formatting.
+ * @AI: 2% - JSDocs
  */
 
 import { type ReactElement } from "react";
@@ -43,23 +43,15 @@ export function DownloadChatButton({
       (message) => message.sender !== "freddie-typing",
     );
 
-    // Convert the conversation into JSON
     const json = JSON.stringify(chatHistory, null, 2);
-
-    // Create the downloadable JSON file
     const file = new Blob([json], { type: "application/json" });
     const url = URL.createObjectURL(file);
-
-    // Create and trigger the download link
     const link = document.createElement("a");
     link.href = url;
     link.download = "chat-history.json";
-
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-
-    // Release the temporary URL
     URL.revokeObjectURL(url);
   }
 

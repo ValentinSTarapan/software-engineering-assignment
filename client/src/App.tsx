@@ -1,7 +1,7 @@
 /**
  * @file App.tsx
  * @author Toby Gore + Ben Garratt
- * @AI: 5% - JSDocs and Pep 8 formatting.
+ * @AI: 2% - JSDocs
  */
 
 import { useState, type ReactElement } from "react";
@@ -41,10 +41,7 @@ export default function App(): ReactElement {
 
   return (
     <main id="app">
-      <FreddieTabWindow
-        messages={messages}
-        onUpload={uploadMessages}
-      />
+      <FreddieTabWindow messages={messages} onUpload={uploadMessages} />
 
       <ChatWindow messages={messages} setMessages={setMessages} />
     </main>
