@@ -1,5 +1,5 @@
 /**
- * @file conversation_data_types.ts
+ * @file greetings.ts
  * @author Dan Ball
  * AI: 1% - 20% (Assisted) - file skeleton and outline comment by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
  */
