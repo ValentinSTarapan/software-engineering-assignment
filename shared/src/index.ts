@@ -4,11 +4,7 @@
 - AI: 0%
  */
 
-export interface MessageType {
-	id: number;
-	text: string;
-	sender: 'user' | 'freddie' | 'freddie-typing';
-}
+export * from './chat_types.js'
 
 export const MessageTypeSender = {
 	User: 'user',
