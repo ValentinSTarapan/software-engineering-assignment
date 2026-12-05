@@ -4,7 +4,8 @@
 - AI: 0%
  */
 
-export * from './chat_types.js'
+export * from './chat_types.js';
+export * from './conversation_data_types.js';
 
 export const MessageTypeSender = {
 	User: 'user',

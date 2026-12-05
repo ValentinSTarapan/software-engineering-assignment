@@ -26,9 +26,9 @@
     readonly seenTopicIds: ReadonlyArray<string>;
 }
  export interface ChatResponseInterface{
-    readonly messages: ReadonlyArray<MessageType>
+    readonly messages: ReadonlyArray<MessageType>;
 }
 export interface ChatFileInterface {
      readonly version: 1;
-     readonly messages: ReadonlyArray<MessageType>
+     readonly messages: ReadonlyArray<MessageType>;
 }
