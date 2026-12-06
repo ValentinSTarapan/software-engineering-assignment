@@ -20,3 +20,6 @@ function findDuplicateTopicIds(topicFiles: ReadonlyArray<TopicFileInterface>):Re
     const uniqueRepeatIds:ReadonlySet<string> = new Set(repeatIds)
     return Array.from(uniqueRepeatIds);
 }
+function createMergedTopics(topicFiles: ReadonlyArray<TopicFileInterface>):TopicFileInterface{
+    return Object.assign({}, ...topicFiles)
+}
