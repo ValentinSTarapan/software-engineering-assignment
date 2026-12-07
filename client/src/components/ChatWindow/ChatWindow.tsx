@@ -11,12 +11,14 @@ import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
 import { type MessageType, SERVER_URL } from '../../../../shared/src/index';
 
+import background from '../../assets/chat_bg.png';
+
 /**
  * Return the chat window component, which contains the message view and input box.
  * @export
  * @author Toby Gore
  * @function ChatWindow
- * @returns {ReactElement} 
+ * @returns {ReactElement}
  */
 export function ChatWindow(): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);

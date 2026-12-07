@@ -23,6 +23,7 @@
 
 	* {
 		margin: $padding;
+		@include fancy-text();
 	}
 
 	hr {
@@ -32,9 +33,12 @@
 
 	.title {
 		margin: 0.6rem;
+		font-size: 2.2rem;
+		font-weight: 700;
 	}
 	.sub-title {
 		margin: 0.3rem;
+		font-size: 1.6rem;
 	}
 
 	.buttons {
@@ -70,6 +74,9 @@
 		margin-top: auto;
 		max-width: 90%;
 		transform: scaleX(-1);
+		border-radius: 1rem;
+		padding: 5px;
+		border: $cream-vintage solid 1px;
 	}
 }
 
