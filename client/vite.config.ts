@@ -17,4 +17,9 @@ export default defineConfig({
 			'@scss': path.resolve(__dirname, './src/scss'),
 		},
 	},
+	server: {
+		host: true,
+		port: 5173,
+		allowedHosts: true,
+	},
 });
