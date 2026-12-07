@@ -1,7 +1,7 @@
 /**
  * @file json_validation.ts
  * @author Sorin Tarapan
- * ai: 20% (Assisted) - JSDoc comments drafted with Claude and reviewed by the author; no AI-written logic
+ * @AI: 20% - JSDocs drafted with Claude and reviewed by the author; no AI-written logic
  */
 
 import type { ResponseTreeType } from "group-4-shared";
@@ -16,8 +16,10 @@ import type { ResponseTreeType } from "group-4-shared";
  * const parsed = parseResponseTree(fileText);
  * if (parsed instanceof Error) { ... }
  *
- * @param jsonText - Raw JSON text to parse.
- * @returns The parsed value, or an `Error` if the text is not valid JSON.
+ * @author Sorin Tarapan
+ * @param {string} jsonText - Raw JSON text to parse.
+ * @returns {unknown} The parsed value, or an `Error` if the text is not valid JSON.
+ * @export
  */
 export function parseResponseTree(jsonText: string): unknown {
     try {
@@ -37,8 +39,10 @@ export function parseResponseTree(jsonText: string): unknown {
  * How to use:
  * if (isResponseTree(parsed)) { const topics = parsed.topics; }
  *
- * @param value - The value to check.
- * @returns `true` if the value is an object with `topics` and `answer` properties.
+ * @author Sorin Tarapan
+ * @param {unknown} value - The value to check.
+ * @returns {value is ResponseTreeType} True if the value is an object with `topics` and `answer` properties.
+ * @export
  */
 export function isResponseTree(value: unknown): value is ResponseTreeType {
     return typeof value === 'object'
@@ -58,8 +62,10 @@ export function isResponseTree(value: unknown): value is ResponseTreeType {
  * How to use:
  * normaliseText('  Hello,   Freddie! '); // returns 'hello freddie'
  *
- * @param text - The text to normalise.
- * @returns The normalised text.
+ * @author Sorin Tarapan
+ * @param {string} text - The text to normalise.
+ * @returns {string} The normalised text.
+ * @export
  */
 export function normaliseText(text: string): string {
     return text
