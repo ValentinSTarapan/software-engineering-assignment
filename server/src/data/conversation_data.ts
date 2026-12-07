@@ -7,6 +7,7 @@
 import {
     type ConversationDataInterface,
     ErrorRecord,
+    findRepeatedValues,
     type MetaFileInterface,
     type TopicFileInterface
 } from "group-4-shared";
@@ -23,10 +24,7 @@ import {GREETINGS_TOPICS} from "./topics/greetings.ts";
 export const TOPIC_FILES: readonly TopicFileInterface[] = [GREETINGS_TOPICS];
 
 function findDuplicateTopicIds(topicFiles: ReadonlyArray<TopicFileInterface>):ReadonlyArray<string>{
-    const allIds:ReadonlyArray<string> = topicFiles.flatMap(topicFile => Object.keys(topicFile))
-    const repeatIds:ReadonlyArray<string> = allIds.filter((topicId,index) => index !== allIds.indexOf(topicId))
-    const uniqueRepeatIds:ReadonlySet<string> = new Set(repeatIds)
-    return Array.from(uniqueRepeatIds);
+    return findRepeatedValues(topicFiles.flatMap(f => Object.keys(f)));
 }
 function createMergedTopics(topicFiles: ReadonlyArray<TopicFileInterface>):TopicFileInterface{
     return Object.assign({}, ...topicFiles)
