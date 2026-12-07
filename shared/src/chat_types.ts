@@ -17,7 +17,7 @@
  * How to use:
  * const message: MessageType = {id: Date.now(), text: 'Middle', sender: 'user'};
  */
- export interface MessageType {
+export interface MessageType {
     readonly id: number;
     readonly text: string;
     readonly sender: 'user' | 'freddie' | 'freddie-typing' | 'info';
@@ -35,7 +35,7 @@
  * How to use:
  * const request: ChatRequestInterface = {message, lastTopicId: 'wembley_1986', recentReplyIds: [...], seenTopicIds: [...]};
  */
- export interface ChatRequestInterface{
+export interface ChatRequestInterface {
     readonly message: MessageType;
     readonly lastTopicId: string | null;
     readonly recentReplyIds: ReadonlyArray<string>;
@@ -50,7 +50,7 @@
  * How to use:
  * const response: ChatResponseInterface = {messages: [freddieMessage]};
  */
- export interface ChatResponseInterface{
+export interface ChatResponseInterface {
     readonly messages: ReadonlyArray<MessageType>;
 }
 
@@ -63,6 +63,6 @@
  * const file: ChatFileInterface = {version: 1, messages: chatHistory};
  */
 export interface ChatFileInterface {
-     readonly version: 1;
-     readonly messages: ReadonlyArray<MessageType>;
+    readonly version: 1;
+    readonly messages: ReadonlyArray<MessageType>;
 }

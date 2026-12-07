@@ -19,6 +19,4 @@ export class ErrorRecord {
     constructor(message: string) {
         this.message = message;
     }
-
-
 }

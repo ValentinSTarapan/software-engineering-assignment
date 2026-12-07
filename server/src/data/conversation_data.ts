@@ -15,6 +15,7 @@ import {
 } from "group-4-shared";
 import {GREETINGS_TOPICS} from "./topics/greetings.ts";
 import {REDIRECT_TOPICS} from "./topics/redirects.ts";
+
 /**
  * Every topic file Freddie uses. A new topic file needs one import above and one entry here.
  *
@@ -33,8 +34,8 @@ export const TOPIC_FILES: readonly TopicFileInterface[] = [GREETINGS_TOPICS, RED
  * How to use:
  * const duplicateIds = findDuplicateTopicIds(topicFiles);
  */
-function findDuplicateTopicIds(topicFiles: ReadonlyArray<TopicFileInterface>):ReadonlyArray<string>{
-    return findRepeatedValues(topicFiles.flatMap(f => Object.keys(f)));
+function findDuplicateTopicIds(topicFiles: ReadonlyArray<TopicFileInterface>): ReadonlyArray<string> {
+    return findRepeatedValues(topicFiles.flatMap(topicFile => Object.keys(topicFile)));
 }
 
 /**
@@ -46,8 +47,8 @@ function findDuplicateTopicIds(topicFiles: ReadonlyArray<TopicFileInterface>):Re
  * How to use:
  * const topics = createMergedTopics(topicFiles);
  */
-function createMergedTopics(topicFiles: ReadonlyArray<TopicFileInterface>):TopicFileInterface{
-    return Object.assign({}, ...topicFiles)
+function createMergedTopics(topicFiles: ReadonlyArray<TopicFileInterface>): TopicFileInterface {
+    return Object.assign({}, ...topicFiles);
 }
 
 /**
@@ -61,10 +62,10 @@ function createMergedTopics(topicFiles: ReadonlyArray<TopicFileInterface>):Topic
  * const data = await createConversationData(CONVERSATION_META, TOPIC_FILES);
  * if (data instanceof ErrorRecord) { ... }
  */
-export async function createConversationData(meta:MetaFileInterface, topicFiles: ReadonlyArray<TopicFileInterface>):Promise<ConversationDataInterface | ErrorRecord>{
-    const dupesFound = findDuplicateTopicIds(topicFiles);
-    if (dupesFound.length > 0){
-        return new ErrorRecord(`Duplicates detected. ${dupesFound.join(', ')}`);
+export async function createConversationData(meta: MetaFileInterface, topicFiles: ReadonlyArray<TopicFileInterface>): Promise<ConversationDataInterface | ErrorRecord> {
+    const duplicateIds = findDuplicateTopicIds(topicFiles);
+    if (duplicateIds.length > 0) {
+        return new ErrorRecord(`Duplicates detected. ${duplicateIds.join(', ')}`);
     }
-    return {...meta,topics:createMergedTopics(topicFiles)};
+    return {...meta, topics: createMergedTopics(topicFiles)};
 }

@@ -1,16 +1,23 @@
 /**
  * @file text_normaliser.ts
  * @author Dan Ball
- * AI: 1% - 20% (Assisted) - file skeleton and outline comment by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
+ * AI: 1% - 20% (Assisted) - file skeleton, JSDoc and formatting by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
+ *
+ * Puts text into one standard form so messages and keywords can be compared fairly.
+ *
+ * Requirements: R-CON-7
  */
 
 /**
- * Outline (replace with real JSDoc once written):
- * Normalises text for matching: lower case, punctuation removed, spaces tidied. Applied to user messages and to keywords at load.
+ * Normalises text for matching: lower case, apostrophes removed (so "don't" becomes "dont"), every
+ * other run of punctuation or spaces turned into a single space, and the ends trimmed.
  *
- * Requirements: R-CON-7
- * Plan: https://claude.ai/artifact/97eSTghc7cGGuaBVichvhX
+ * Side Effects: None.
+ *
+ * How to use:
+ * normaliseText("Don't stop me NOW!");
+ * returns 'dont stop me now'
  */
-export function normaliseText(text: string):string{
-    return text.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g, " ").trim();
+export function normaliseText(text: string): string {
+    return text.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }

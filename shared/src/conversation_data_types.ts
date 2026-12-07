@@ -17,7 +17,10 @@
  * How to use:
  * const media: MediaInterface = {type: 'sound', src: '/audio/hello.mp3'};
  */
-export interface MediaInterface{readonly type: 'sound' | 'image'; readonly src: string}
+export interface MediaInterface {
+    readonly type: 'sound' | 'image';
+    readonly src: string;
+}
 
 /**
  * How carefully a topic must be handled, from sensitive_topics.md. Safety and redirect topics are
@@ -39,7 +42,7 @@ export type HandlingLevelType = 'open' | 'careful' | 'redirect' | 'safety';
  * How to use:
  * const reply: ReplyInterface = {id: 'hello.1', parts: ['Hello darling!', 'Ask me anything.']};
  */
-export interface ReplyInterface{
+export interface ReplyInterface {
     readonly id: string;
     readonly parts: ReadonlyArray<string>;
     readonly song?: string;
@@ -55,7 +58,7 @@ export interface ReplyInterface{
  * How to use:
  * const option: AnswerOptionInterface = {label: 'Radio Ga Ga', keywords: ['gaga'], next: 'gaga'};
  */
-export interface AnswerOptionInterface{
+export interface AnswerOptionInterface {
     readonly label: string;
     readonly keywords?: ReadonlyArray<string>;
     readonly next: string;
@@ -95,7 +98,7 @@ export interface ConversationDataInterface {
     readonly version: 1;
     readonly starters: ReadonlyArray<string>;
     readonly fallbacks: ReadonlyArray<ReplyInterface>;
-    readonly topics: Readonly<Record<string, TopicInterface>>
+    readonly topics: Readonly<Record<string, TopicInterface>>;
 }
 
 /**
