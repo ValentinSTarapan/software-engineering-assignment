@@ -203,26 +203,54 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 <!--
   Explain how the team planned and managed work, made design decisions, and distributed practical contributions across the software lifecycle.
 -->
+
+- Decisions were made during regular in-person meetings, distributing tasks based on individual member strengths, preferences, and technical proficiencies.
+- Structured team syncs were held weekly on Fridays to review progress, align on objectives, and delegate upcoming tasks.
+
 <!--
   Describe your GitHub workflow with specific evidence (commits, branches, pull requests, issues, review and merging). Explain how this supported collaboration and code quality.
 -->
+
+- A robust branching strategy was employed, requiring all feature work to be developed on dedicated branches branched off from core integration lines.
+- The `main` branch was kept strictly read-only, with rare exceptions limited to direct configuration or documentation updates where necessary.
+- Completed features underwent a mandatory Pull Request (PR) review process, ensuring code was peer-reviewed, discussed, and refined before merging.
+- Once merged, feature branches were locked to preserve historical integrity.
+- Standardized branch naming conventions were adopted to streamline terminal navigation and workflow efficiency.
+- Task tracking was managed collaboratively; while formal GitHub Issues were used selectively, team communication channels were actively utilized for daily coordination and blocker resolution.
+
 <!--
   Explain how work was tracked, reviewed and integrated; note relevant iterations, milestones and changes of direction.
 -->
+
+- Work progress was continuously tracked and reviewed during weekly team meetings, ensuring transparent updates across all workstreams.
+- Milestones were achieved incrementally each time a verified feature branch was successfully integrated into the main codebase.
+- Iterative changes in project direction were accommodated dynamically through agile task re-allocation and dedicated feature branching.
+
 <!--
   Discuss significant coordination or implementation challenges, the decisions taken, and the outcomes. Where useful, point to repository history rather than reproducing large amounts of it.
 -->
+
+- Primary coordination challenges involved managing distributed participation during specific phases; this was successfully mitigated by establishing hybrid attendance via remote calls and assigning clear fallback responsibilities to maintain momentum.
+
 <!--
   Evaluate how well the final experience meets its intended purpose, functional requirements and quality goals. Support your judgement with evidence from testing, feedback or the demonstration.
 -->
+
+- The application successfully delivers a fully interactive conversational experience featuring Freddie Mercury, responding dynamically through synchronized multi-modal outputs including text, audio, and visual assets.
+- The user interface implements a cohesive, accessible color scheme aligned with the thematic identity of the project.
+
 <!--
   Reflect critically on what went well and what did not, including technical design, interaction quality, teamwork and project management.
 -->
+
+- Team collaboration was a strong asset, with challenges resolved promptly through effective communication.
+- Design execution proceeded smoothly; the front-end specialist efficiently implemented UI components, supported by comprehensive wireframing.
+
 <!--
   Identify your most important lessons about software engineering and explain specific improvements you would make with more time.
 -->
 
-- Probably best done later in the project
+- With the benefit of hindsight, adopting a more rigorous, hierarchical branch-naming convention earlier in the project would have improved long-term repository maintainability and reduced version control clutter.
 
 ## AI use acknowledgement
 
