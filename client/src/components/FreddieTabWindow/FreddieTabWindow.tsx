@@ -28,6 +28,7 @@ export function FreddieTabWindow(): ReactElement {
 			<h2 className="sub-title">
 				{born} - {death}
 			</h2>
+			<hr />
 			<div className="buttons">
 				<DownloadChatButton />
 				<UploadChatButton />
