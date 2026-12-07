@@ -1,17 +1,18 @@
 /**
  * @file tree_types.ts
  * @author Sorin Tarapan
- * ai: 20% (Assisted) - JSDoc comments drafted with Claude and reviewed by the author; no AI-written logic
+ * @AI: 20% - JSDocs drafted with Claude and reviewed by the author; no AI-written logic
  * 
  * IMPORTANT: THIS FILE IS TEMPORARY AND WILL BE REMOVED IN THE FUTURE. IT IS ONLY USED FOR TYPE CHECKING DURING DEVELOPMENT.
  */
 
 /**
  * A single answer Freddie can give for a topic.
- *
- * @property text - The reply text shown to the user.
- * @property mediaType - The kind of media attached to the reply, or 'none'.
- * @property media - Location of the attached media; unused when mediaType is 'none'.
+ * @author Sorin Tarapan
+ * @interface AnswerType
+ * @property {string} text - The reply text shown to the user.
+ * @property {'sound' | 'image' | 'none'} mediaType - The kind of media attached to the reply, or 'none'.
+ * @property {string} media - Location of the attached media; unused when mediaType is 'none'.
  */
 export interface AnswerType { 
     readonly text: string;
@@ -20,9 +21,10 @@ export interface AnswerType {
 
 /**
  * Shape of the responses file (server/data/responses.json).
- *
- * @property topics - Maps each topic key to the trigger phrases that select it.
- * @property answer - Maps each topic key to the answer Freddie gives for it.
+ * @author Sorin Tarapan
+ * @interface ResponseTreeType
+ * @property {Readonly<Record<string, ReadonlyArray<string>>>} topics - Maps each topic key to the trigger phrases that select it.
+ * @property {Readonly<Record<string, AnswerType>>} answer - Maps each topic key to the answer Freddie gives for it.
  */
 export interface ResponseTreeType {
   readonly topics: Readonly<Record<string, ReadonlyArray<string>>>;

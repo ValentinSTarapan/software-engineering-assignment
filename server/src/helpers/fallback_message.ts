@@ -1,7 +1,7 @@
 /**
  * @file fallback_message.ts
  * @author Sorin Tarapan
- * ai: 20% (Assisted) - JSDoc comments drafted with Claude and reviewed by the author; no AI-written logic
+ * @AI: 20% - JSDocs drafted with Claude and reviewed by the author; no AI-written logic
  */
 
 import { type MessageType } from 'group-4-shared';
@@ -15,7 +15,9 @@ import { type MessageType } from 'group-4-shared';
  * How to use:
  * return generateFallbackMessage();
  *
- * @returns An array containing a single Freddie fallback message.
+ * @author Sorin Tarapan
+ * @returns {Array<MessageType>} An array containing a single Freddie fallback message.
+ * @export
  */
 export function generateFallbackMessage(): Array<MessageType> {
     return [{

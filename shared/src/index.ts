@@ -1,7 +1,7 @@
 /**
  * @file index.ts
  * @author Toby Gore + Sorin Tarapan
- * AI: 10% (Assisted) - JSDoc comments on the Freddie database types drafted with Claude and reviewed by the authors; no AI-written logic
+ * @AI: 10% - JSDocs on the Freddie database types drafted with Claude and reviewed by the authors; no AI-written logic
  */
 
 export interface MessageType {
@@ -12,10 +12,10 @@ export interface MessageType {
 
 /**
  * A message sent from the server on Freddie's behalf.
- *
- * @property id - Unique identifier for the message.
- * @property text - The message content.
- * @property sender - Always 'freddie'.
+ * @interface ServerFreddieMessage
+ * @property {number} id - Unique identifier for the message.
+ * @property {string} text - The message content.
+ * @property {'freddie'} sender - Always 'freddie'.
  */
 export interface ServerFreddieMessage {
 	id: number;
@@ -46,13 +46,13 @@ export class APIRoutes {
 
 /**
  * A single answer Freddie can give, as stored in `freddieDataBase`.
- *
- * @property id - Unique identifier for the answer, e.g. 'greeting_1'.
- * @property text - The reply text shown to the user.
- * @property mediaType - The kind of media attached to the answer, e.g. 'sound' or 'image', or null for none.
- * @property media - Location of the attached media, or null for none.
- * @property nextId - The `id` of the answer that follows this one, or null if nothing follows.
- * @property weight - Relative weight when choosing between answers for the same topic, or null.
+ * @interface FreddieMessage
+ * @property {string} id - Unique identifier for the answer, e.g. 'greeting_1'.
+ * @property {string} text - The reply text shown to the user.
+ * @property {string | null} mediaType - The kind of media attached to the answer, e.g. 'sound' or 'image', or null for none.
+ * @property {string | null} media - Location of the attached media, or null for none.
+ * @property {string | null} nextId - The `id` of the answer that follows this one, or null if nothing follows.
+ * @property {number | null} weight - Relative weight when choosing between answers for the same topic, or null.
  */
 export interface FreddieMessage {
 	"id": string,
@@ -67,9 +67,9 @@ export interface FreddieMessage {
 /**
  * Shape of Freddie's conversation database: the trigger phrases for each
  * topic and the answers Freddie can give for it.
- *
- * @property topics - Maps each topic key to the phrases that select it.
- * @property answer - Maps each topic key to the answers Freddie can give for it.
+ * @interface FreddieMessageResponse
+ * @property {{ greeting: string[], question: string[] }} topics - Maps each topic key to the phrases that select it.
+ * @property {{ greeting: FreddieMessage[], question: FreddieMessage[] }} answer - Maps each topic key to the answers Freddie can give for it.
  */
 export interface FreddieMessageResponse {
 	"topics": {
@@ -89,6 +89,9 @@ export interface FreddieMessageResponse {
  *
  * How to use:
  * const greetingAnswers = freddieDataBase.answer.greeting;
+ *
+ * @constant {FreddieMessageResponse} freddieDataBase
+ * @export
  */
 export const freddieDataBase: FreddieMessageResponse = {
 	"topics": {

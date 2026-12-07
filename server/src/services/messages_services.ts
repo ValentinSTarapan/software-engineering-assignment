@@ -1,7 +1,7 @@
 /**
  * @file messages_services.ts
  * @author Sorin Tarapan
- * ai: 25% (Majorly assisted) - JSDoc comments drafted with Claude and reviewed by the author; no AI-written logic
+ * @AI: 25% - JSDocs drafted with Claude and reviewed by the author; no AI-written logic
  */
 
 import { replyWaitTime, type MessageType, freddieDataBase, type FreddieMessageResponse } from 'group-4-shared';
@@ -25,8 +25,10 @@ import { normaliseText } from '../helpers/json_validation.ts';
  * How to use:
  * const reply = await generateResponseMessage([{ id: Date.now(), text: 'Hello', sender: 'user' }]);
  *
- * @param userMessage - Array whose first element is the message sent by the user.
- * @returns A promise resolving to an array containing a single Freddie message.
+ * @author Sorin Tarapan
+ * @param {Array<MessageType>} userMessage - Array whose first element is the message sent by the user.
+ * @returns {Promise<Array<MessageType>>} Resolves to an array containing a single Freddie message.
+ * @export
  */
 export async function generateResponseMessage(userMessage: Array<MessageType>): Promise<Array<MessageType>> {
     
@@ -57,8 +59,9 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
  * How to use:
  * await responseWait(3000);
  *
- * @param milliseconds - How long to wait before the promise resolves.
- * @returns A promise that resolves once the delay has passed.
+ * @author Sorin Tarapan
+ * @param {number} milliseconds - How long to wait before the promise resolves.
+ * @returns {Promise<void>} Resolves once the delay has passed.
  */
 function responseWait(milliseconds: number): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, milliseconds));
@@ -75,10 +78,11 @@ function responseWait(milliseconds: number): Promise<void> {
  * const topic = await findMatchingTopic<keyof FreddieMessageResponse['answer']>(userMessage, freddieDataBase.topics);
  * if (topic instanceof Error) { ... }
  *
- * @typeParam Topic - Union of the topic keys in `topic`, so the result can be used to look up answers.
- * @param userMessage - Array whose first element is the message sent by the user.
- * @param topic - Map of topic keys to their trigger phrases.
- * @returns The matching topic key, or an `Error` if no topic matches.
+ * @author Sorin Tarapan
+ * @template {string} Topic - Union of the topic keys in `topic`, so the result can be used to look up answers.
+ * @param {Array<MessageType>} userMessage - Array whose first element is the message sent by the user.
+ * @param {Readonly<Record<Topic, ReadonlyArray<string>>>} topic - Map of topic keys to their trigger phrases.
+ * @returns {Promise<Topic | Error>} Resolves to the matching topic key, or an `Error` if no topic matches.
  */
 async function findMatchingTopic<Topic extends string>(
     userMessage: Array<MessageType>,
