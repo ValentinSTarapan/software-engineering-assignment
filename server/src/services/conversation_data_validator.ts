@@ -1,13 +1,45 @@
-/**
- * @file conversation_data_validator.ts
- * @author Dan Ball
- * AI: 1% - 20% (Assisted) - file skeleton and outline comment by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
- */
+import {type ConversationDataInterface, ErrorRecord, findRepeatedValues, type ReplyInterface} from "group-4-shared";
 
-/**
- * Outline (replace with real JSDoc once written):
- * Checks TypeScript cannot express (field shapes are already type-checked). From plan section 04: unique ids, every reference exists, 2-4 options, max three sentences, no shared keywords, prompts match their own topic. Runs at startup and in tests. On failure, log what failed and fall back to fallbacks only.
- *
- * Requirements: R-CON-2, R-SEC-4
- * Plan: https://claude.ai/artifact/97eSTghc7cGGuaBVichvhX
- */
+export async function validateConversationData(data: ConversationDataInterface): Promise<ConversationDataInterface| ErrorRecord>{
+    const problems: ReadonlyArray<string> = [
+        ...checkTopicReplies(data),
+        ...checkFallbackReplies(data),
+    ];
+    if (problems.length > 0){
+        return new ErrorRecord(`Conversation data failed validation. ${problems.join('; ')}`);
+    }
+    return data;
+}
+function checkTopicReplies(data:ConversationDataInterface): ReadonlyArray<string>{
+    return Object.entries(data.topics).flatMap(([topicId,topic]) => {
+        return checkReplyList(topic.replies,topicId);
+    })
+}
+function checkFallbackReplies(data:ConversationDataInterface): ReadonlyArray<string>{
+    return checkReplyList(data.fallbacks,'fallback');
+}
+function findDuplicateReplyIds(replies: ReadonlyArray<ReplyInterface>, prefix:string): ReadonlyArray<string>{
+    const duplicates = findRepeatedValues(replies.map(reply => reply.id));
+    return duplicates.map(replyId => `${prefix}: reply id '${replyId}' is used more than once`);
+}
+function checkReplyList(replies: ReadonlyArray<ReplyInterface>, prefix:string): ReadonlyArray<string>{
+    if (replies.length === 0) return [`${prefix}: has no replies`]
+
+    return [
+        ...findDuplicateReplyIds(replies,prefix),
+        ...replies.flatMap(reply => [...checkReplyId(reply.id,prefix), ...checkReplyParts(reply)]),
+    ];
+}
+function checkReplyId(replyId:string,prefix:string):ReadonlyArray<string>{
+    const pattern = new RegExp(`^${prefix}\\.\\d+$`);
+    return (pattern.test(replyId) ? [] : [`reply '${replyId}': id should look like '${prefix}.<number>'` ])
+}
+function checkReplyParts(reply:ReplyInterface):ReadonlyArray<string>{
+    if (reply.parts.length === 0){
+        return [`${reply.id} has no parts`];
+    }
+    if (reply.parts.some(part => part.trim().length === 0)){
+        return [`${reply.id} has an empty part.`]
+    }
+    return [];
+}
