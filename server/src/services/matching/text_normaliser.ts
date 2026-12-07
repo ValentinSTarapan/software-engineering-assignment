@@ -11,3 +11,6 @@
  * Requirements: R-CON-7
  * Plan: https://claude.ai/artifact/97eSTghc7cGGuaBVichvhX
  */
+export function normaliseText(text: string):string{
+    return text.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g, " ").trim();
+}
