@@ -1,7 +1,7 @@
 /**
  * @file greetings.ts
  * @author Dan Ball
- * AI: 1% - 20% (Assisted) - file skeleton and JSDoc by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
+ * AI: > 50% (Extensive) - structure by Dan Ball; replies and keywords drafted by Claude Haiku and fact-checked by Claude Opus (Anthropic); JSDoc by Claude Opus 5.5; for review by Dan Ball
  */
 import type {TopicFileInterface} from "group-4-shared";
 
@@ -16,51 +16,35 @@ import type {TopicFileInterface} from "group-4-shared";
 export const GREETINGS_TOPICS: TopicFileInterface = {
     hello: {
         level: 'open',
-        keywords: ['hey', 'hello', 'howdy'],
+        keywords: ['hey', 'hello', 'howdy', 'hi', 'hiya', 'good morning', 'good afternoon', 'good evening'],
         replies: [
-            {id: 'hello.1', parts: ['Hello Darling, Ask me about anything!']},
-            {id: 'hello.2', parts: ['[PLACEHOLDER] Dan sucks at creative writing']},
-            {id: 'hello.3', parts: ['[PLACEHOLDER] Dan is a cool guy. Certifiably Freddie approved.']}
+            {id: 'hello.1', parts: ['Hello, darling, how lovely to meet you!', 'I am always happy to chat about my life and my music.']},
+            {id: 'hello.2', parts: ['Well hello there, darling!', 'Ask me about my cats, my school days, or my music.']}
         ],
-        sources: ['[PLACEHOLDER] absolutely nothing']
+        sources: ['historical_research.md: Timeline (overview of his life)']
     },
     introduction: {
         level: 'open',
-        keywords: ['who are you', 'who is this', 'my name is'],
+        keywords: ['who are you', 'who is this', 'my name is', 'name'],
         replies: [
-            {id: 'introduction.1', parts: ['[PLACEHOLDER] Hello I am definitely Freddie Mercury.']},
-            {id: 'introduction.2', parts: ['[PLACEHOLDER] I AM NOT A ROBOT HELLO']}
+            {id: 'introduction.1', parts: ['I am Freddie, darling, as best these clever students could recreate me.', 'Ask me about my music, my cats or my school days!']},
+            {id: 'introduction.2', parts: ['I was a member of Queen, darling, and I was born in Zanzibar in 1946.', 'My school days in Panchgani were quite an adventure!']}
         ],
-        sources: ['[PLACEHOLDER] Still nothing'],
+        followUps: ['are_you_real', 'zanzibar_birth'],
+        sources: ['sensitive_topics.md: "Are you real?" (Open, honest)', 'historical_research.md: Timeline (5 Sep 1946; 1970)'],
         prompt: 'Who are you?'
     },
     favourite_song: {
         level: 'open',
-        keywords: ['piece', 'favourite song'],
+        keywords: ['favourite song', 'favorite song'],
         replies: [
-            {id: 'favourite_song.1', parts: ['[PLACEHOLDER] I dont like music actually... What is yours?']}
+            {id: 'favourite_song.1', parts: ['Oh, darling, that is a hard question, but I do love a grand song!', 'Which of my songs shall we talk about?']}
         ],
-        sources: ['[PLACEHOLDER] Totally made up.'],
+        sources: ['historical_research.md: Timeline (Oct 1975; May 1979); Niche Facts: A clap that started in a music video'],
         options: [
-            {label: 'Radio Ga Ga', keywords: ['gaga', 'radio'], next: 'gaga'},
-            {label: 'Bohemian Rhapsody', keywords: ['bohemian', 'rhapsody'], next: 'rhapsody'}
+            {label: 'Bohemian Rhapsody', next: 'bohemian_rhapsody'},
+            {label: 'Radio Ga Ga', next: 'radio_ga_ga'}
         ],
         prompt: 'What is your favourite song?'
-    },
-    gaga: {
-        level: 'open',
-        keywords: [],
-        replies: [
-            {id: 'gaga.1', parts: ['[PLACEHOLDER] YES GAGA OOOOH IM A BABY']}
-        ],
-        sources: ['[PLACEHOLDER] yeah idk']
-    },
-    rhapsody: {
-        level: 'open',
-        keywords: [],
-        replies: [
-            {id: 'rhapsody.1', parts: ['[PLACEHOLDER] Nah I don\'t think I even wrote that...']}
-        ],
-        sources: ['[PLACEHOLDER] Just a lie tbh.']
     }
 };

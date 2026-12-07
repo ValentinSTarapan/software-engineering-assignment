@@ -1,7 +1,7 @@
 /**
  * @file meta.ts
  * @author Dan Ball
- * AI: 1% - 20% (Assisted) - file skeleton and JSDoc by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
+ * AI: > 50% (Extensive) - structure by Dan Ball; replies and keywords drafted by Claude Haiku and fact-checked by Claude Opus (Anthropic); JSDoc by Claude Opus 5.5; for review by Dan Ball
  *
  * Requirements: R-ARC-5, R-CON-10, R-CON-17
  */
@@ -18,10 +18,10 @@ import type {MetaFileInterface} from "group-4-shared";
  */
 export const CONVERSATION_META: MetaFileInterface = {
     version: 1,
-    starters: ['introduction', 'favourite_song'],
+    starters: ['introduction', 'favourite_song', 'cats', 'live_aid'],
     fallbacks: [
-        {id: 'fallback.1', parts: ['[PLACEHOLDER] WHAT I CAN\'T HEAR YOU']},
-        {id: 'fallback.2', parts: ['[PLACEHOLDER] Could you try again?']},
-        {id: 'fallback.3', parts: ['[PLACEHOLDER] I don\'t even know what you\'re saying...']}
+        {id: 'fallback.1', parts: ['Darling, I did not quite catch that!', 'Ask me about my cats, Live Aid or Bohemian Rhapsody.']},
+        {id: 'fallback.2', parts: ['Sorry, darling, my mind has wandered.', 'Try asking me about my school days in Panchgani or my first album.']},
+        {id: 'fallback.3', parts: ['Ooh, you have lost me there, darling!', 'Ask me about the Magic Tour or Knebworth.']}
     ]
 };
