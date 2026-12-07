@@ -4,7 +4,7 @@
  * @AI: 20% - JSDocs drafted with Claude and reviewed by the author; no AI-written logic
  */
 
-import type { ResponseTreeType } from "../types/tree_types.ts";
+import type { ResponseTreeType } from "group-4-shared";
 
 /**
  * Parses the raw text of the responses file as JSON.
