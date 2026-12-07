@@ -135,7 +135,7 @@ export const freddieDataBase: FreddieMessageResponse = {
          "id": "question_1",
          "text": "I'm doing well, thank you for asking!",
          "mediaType": "image",
-         "media": "Pretend this is a link/path to an image",
+         "media": null,
 		 "nextId": null,
 		 "weight": 1
 			}
