@@ -10,9 +10,9 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
         level:'open',
         keywords:['hey','hello','howdy'],
         replies:[
-            {id: 'hello.1', text: 'Hello Darling, Ask me about anything!'},
-            {id: 'hello.2', text: '[PLACEHOLDER] Dan sucks at creative writing'},
-            {id: 'hello.3', text: '[PLACEHOLDER] Dan is a cool guy. Certifiably Freddie approved.'}
+            {id: 'hello.1', parts: ['Hello Darling, Ask me about anything!']},
+            {id: 'hello.2', parts: ['[PLACEHOLDER] Dan sucks at creative writing']},
+            {id: 'hello.3', parts: ['[PLACEHOLDER] Dan is a cool guy. Certifiably Freddie approved.']}
         ],
         sources: ['[PLACEHOLDER] absolutely nothing']
     },
@@ -20,8 +20,8 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
         level:'open',
         keywords:['who are you','who is this','my name is'],
         replies:[
-            {id: 'introduction.1', text: '[PLACEHOLDER] Hello I am definitely Freddie Mercury.'},
-            {id: 'introduction.2', text: '[PLACEHOLDER] I AM NOT A ROBOT HELLO'}
+            {id: 'introduction.1', parts: ['[PLACEHOLDER] Hello I am definitely Freddie Mercury.']},
+            {id: 'introduction.2', parts: ['[PLACEHOLDER] I AM NOT A ROBOT HELLO']}
         ],
         sources:['[PLACEHOLDER] Still nothing'],
         prompt:'Who are you?'
@@ -31,7 +31,7 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
         level:'open',
         keywords:['piece','favourite song'],
         replies:[
-            {id: 'favourite_song.1', text:'[PLACEHOLDER] I dont like music actually... What is yours?'}
+            {id: 'favourite_song.1', parts:['[PLACEHOLDER] I dont like music actually... What is yours?']}
         ],
         sources:['[PLACEHOLDER] Totally made up.'],
         options:[
@@ -44,7 +44,7 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
         level:'open',
         keywords:[],
         replies:[
-            {id: 'gaga.1', text:'[PLACEHOLDER] YES GAGA OOOOH IM A BABY'}
+            {id: 'gaga.1', parts:['[PLACEHOLDER] YES GAGA OOOOH IM A BABY']}
         ],
         sources:['[PLACEHOLDER] yeah idk'],
     },
@@ -52,7 +52,7 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
         level: 'open',
         keywords:[],
         replies:[
-            {id:'rhapsody.1', text:'[PLACEHOLDER] Nah I don\'t think I even wrote that...'}
+            {id:'rhapsody.1', parts:['[PLACEHOLDER] Nah I don\'t think I even wrote that...']}
         ],
         sources:['[PLACEHOLDER] Just a lie tbh.']
     }

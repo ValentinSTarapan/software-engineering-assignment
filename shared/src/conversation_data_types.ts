@@ -15,7 +15,7 @@ export interface MediaInterface{readonly type: 'sound' | 'image'; readonly src: 
 export type HandlingLevelType = 'open' | 'careful' | 'redirect' | 'safety';
 export interface ReplyInterface{
     readonly id: string;
-    readonly text: string;
+    readonly parts: string[];
     readonly song?: string;
     readonly media?: MediaInterface;
 }
