@@ -30,6 +30,8 @@ import { normaliseText } from '../helpers/json_validation.ts';
  */
 export async function generateResponseMessage(userMessage: Array<MessageType>): Promise<Array<MessageType>> {
     
+    await responseWait(replyWaitTime);
+
     const responses : FreddieMessageResponse['topics'] = freddieDataBase.topics;
 
     const matchingTopic : keyof FreddieMessageResponse['answer'] | Error =
@@ -38,8 +40,6 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
         console.error(matchingTopic.message);
         return generateFallbackMessage();
     }
-
-    await responseWait(replyWaitTime);
     
     return [{
         id: Date.now(),
