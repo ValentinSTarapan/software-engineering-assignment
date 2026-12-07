@@ -8,6 +8,7 @@ export * from './chat_types.js';
 export * from './conversation_data_types.js';
 export * from './error_record.js';
 export * from './helpers/list_helpers.js';
+export * from './helpers/topic_helpers.js';
 export const MessageTypeSender = {
 	User: 'user',
 	Freddie: 'freddie',
