@@ -27,4 +27,4 @@
     - 028-design-specs (Dan)
         - 029-requirements-rewrite (merged)
     - 017-project-document 
-        - 020-project-document-updates (Toby)
+        - 020-project-document-updates (deleted)
