@@ -9,7 +9,7 @@
  * Requirements: R-CON-2, R-SEC-4
  */
 
-import {type ConversationDataInterface, ErrorRecord, findRepeatedValues, type ReplyInterface, type TopicInterface} from "group-4-shared";
+import {type ConversationDataInterface, ErrorRecord, findRepeatedValues, type ReplyInterface, topicExists, type TopicInterface} from "group-4-shared";
 
 /**
  * Runs every check on the conversation data. Returns the data unchanged if it passes, or one
@@ -125,19 +125,6 @@ function checkReplyParts(reply: ReplyInterface): ReadonlyArray<string> {
         return [`${reply.id} has an empty part.`];
     }
     return [];
-}
-
-/**
- * Says whether a topic with this id exists. Uses Object.hasOwn so inherited names like toString
- * don't count as topics.
- *
- * Side Effects: None.
- *
- * How to use:
- * if (topicExists('hello', data)) { ... }
- */
-function topicExists(topicId: string, data: ConversationDataInterface): boolean {
-    return Object.hasOwn(data.topics, topicId);
 }
 
 /**
