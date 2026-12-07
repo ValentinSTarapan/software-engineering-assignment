@@ -20,6 +20,7 @@ import {MUSIC_TOPICS} from "./topics/music.ts";
 import {PERFORMANCE_TOPICS} from "./topics/performances.ts";
 import {PERSONAL_TOPICS} from "./topics/personal.ts";
 import {CAREFUL_TOPICS} from "./topics/careful.ts";
+import {SMALL_TALK_TOPICS} from "./topics/small_talk.ts";
 
 /**
  * Every topic file Freddie uses. A new topic file needs one import above and one entry here.
@@ -36,7 +37,8 @@ export const TOPIC_FILES: readonly TopicFileInterface[] = [
     MUSIC_TOPICS,
     PERFORMANCE_TOPICS,
     PERSONAL_TOPICS,
-    CAREFUL_TOPICS
+    CAREFUL_TOPICS,
+    SMALL_TALK_TOPICS
 ];
 
 /**
