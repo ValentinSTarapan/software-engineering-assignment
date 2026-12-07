@@ -7,7 +7,7 @@
 export interface MessageType {
 	id: number;
 	text: string;
-	sender: 'user' | 'freddie' | 'freddie-typing' | 'freddie-media-audio' | 'freddie-media-image' | 'freddie-media-link';
+	sender: 'user' | 'freddie' | 'freddie-typing' | 'freddie-media-audio' | 'freddie-media-image' | 'freddie-media-link' | 'freddie-media-src';
 }
 
 /**
