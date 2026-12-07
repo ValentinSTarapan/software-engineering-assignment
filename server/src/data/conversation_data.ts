@@ -15,6 +15,11 @@ import {
 } from "group-4-shared";
 import {GREETINGS_TOPICS} from "./topics/greetings.ts";
 import {REDIRECT_TOPICS} from "./topics/redirects.ts";
+import {EARLY_LIFE_TOPICS} from "./topics/early_life.ts";
+import {MUSIC_TOPICS} from "./topics/music.ts";
+import {PERFORMANCE_TOPICS} from "./topics/performances.ts";
+import {PERSONAL_TOPICS} from "./topics/personal.ts";
+import {CAREFUL_TOPICS} from "./topics/careful.ts";
 
 /**
  * Every topic file Freddie uses. A new topic file needs one import above and one entry here.
@@ -24,7 +29,15 @@ import {REDIRECT_TOPICS} from "./topics/redirects.ts";
  * How to use:
  * const data = await createConversationData(CONVERSATION_META, TOPIC_FILES);
  */
-export const TOPIC_FILES: readonly TopicFileInterface[] = [GREETINGS_TOPICS, REDIRECT_TOPICS];
+export const TOPIC_FILES: readonly TopicFileInterface[] = [
+    GREETINGS_TOPICS,
+    REDIRECT_TOPICS,
+    EARLY_LIFE_TOPICS,
+    MUSIC_TOPICS,
+    PERFORMANCE_TOPICS,
+    PERSONAL_TOPICS,
+    CAREFUL_TOPICS
+];
 
 /**
  * Finds topic ids that appear in more than one topic file.
