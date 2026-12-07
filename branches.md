@@ -16,7 +16,7 @@
         - 015-routes-dev (merged)
         - 016-services-dev (merged)
         - 023-message-logging (merged)
-            - 025-json-tree-to-response (Sorin)
+            - 025-json-tree-to-response (merged)
         - 026-download-button (merged)
         - 027-upload-button (merged)
     - 018-updating-requirements (merged)
