@@ -1,9 +1,11 @@
-import {type ConversationDataInterface, ErrorRecord, findRepeatedValues, type ReplyInterface} from "group-4-shared";
+import {type ConversationDataInterface, ErrorRecord, findRepeatedValues, type ReplyInterface, type TopicInterface} from "group-4-shared";
 
 export async function validateConversationData(data: ConversationDataInterface): Promise<ConversationDataInterface| ErrorRecord>{
     const problems: ReadonlyArray<string> = [
         ...checkTopicReplies(data),
         ...checkFallbackReplies(data),
+        ...checkStarterTargets(data),
+        ...checkTopicReferences(data),
     ];
     if (problems.length > 0){
         return new ErrorRecord(`Conversation data failed validation. ${problems.join('; ')}`);
@@ -42,4 +44,25 @@ function checkReplyParts(reply:ReplyInterface):ReadonlyArray<string>{
         return [`${reply.id} has an empty part.`]
     }
     return [];
+}
+function topicExists(topicId:string, data:ConversationDataInterface): boolean{
+    return Object.hasOwn(data.topics, topicId);
+}
+function checkStarterTargets(data:ConversationDataInterface): ReadonlyArray<string>{
+    return data.starters.flatMap(starterId =>
+        topicExists(starterId,data) ? [] : [`starter '${starterId}': no topic with that id`]);
+}
+function checkTopicReferences(data:ConversationDataInterface): ReadonlyArray<string>{
+    return Object.entries(data.topics).flatMap(([topicId,topic]) => [
+        ...checkOptionTargets(topicId,topic,data),
+        ...checkFollowUpTargets(topicId,topic,data),
+    ]);
+}
+function checkOptionTargets(topicId:string, topic:TopicInterface, data:ConversationDataInterface): ReadonlyArray<string>{
+    return (topic.options ?? []).flatMap(option =>
+        topicExists(option.next,data) ? [] : [`${topicId}: option '${option.label}' points to missing topic '${option.next}'`]);
+}
+function checkFollowUpTargets(topicId:string, topic:TopicInterface, data:ConversationDataInterface): ReadonlyArray<string>{
+    return (topic.followUps ?? []).flatMap(followUpId =>
+        topicExists(followUpId,data) ? [] : [`${topicId}: follow-up '${followUpId}' points to missing topic`]);
 }
