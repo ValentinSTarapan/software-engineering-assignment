@@ -1,15 +1,21 @@
 /**
  * @file chat_types.ts
  * @author Dan Ball
- * AI: 1%  - file skeleton and outline comment by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
+ * AI: 1% - 20% (Assisted) - file skeleton and JSDoc by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
+ *
+ * Types sent between the client and server, and the format of a downloaded chat file.
+ *
+ * Requirements: R-ARC-3, R-ARC-4, R-CON-12, R-SAV-2
  */
 
 /**
- * Outline (replace with real JSDoc once written):
- * MessageType, ChatRequestInterface, ChatResponseInterface and ChatFileInterface (plan section 05). Re- from index.ts.
+ * One message in the chat. Freddie's messages carry the topicId and replyId that produced them, so
+ * the chat history holds the conversation state. options are button labels shown under the message.
  *
- * Requirements: R-ARC-3, R-ARC-4, R-CON-12, R-SAV-2
- * Plan: https://claude.ai/artifact/97eSTghc7cGGuaBVichvhX
+ * Side Effects: None. Type only.
+ *
+ * How to use:
+ * const message: MessageType = {id: Date.now(), text: 'Middle', sender: 'user'};
  */
  export interface MessageType {
     readonly id: number;
@@ -19,15 +25,43 @@
     readonly replyId?: string;
     readonly options?: ReadonlyArray<string>;
 }
+
+/**
+ * What the client posts to the server. The server keeps no state, so the client works out
+ * lastTopicId, recentReplyIds and seenTopicIds from the chat history and sends them each time.
+ *
+ * Side Effects: None. Type only.
+ *
+ * How to use:
+ * const request: ChatRequestInterface = {message, lastTopicId: 'wembley_1986', recentReplyIds: [...], seenTopicIds: [...]};
+ */
  export interface ChatRequestInterface{
     readonly message: MessageType;
     readonly lastTopicId: string | null;
     readonly recentReplyIds: ReadonlyArray<string>;
     readonly seenTopicIds: ReadonlyArray<string>;
 }
+
+/**
+ * What the server sends back: one or more messages, shown by the client one after another.
+ *
+ * Side Effects: None. Type only.
+ *
+ * How to use:
+ * const response: ChatResponseInterface = {messages: [freddieMessage]};
+ */
  export interface ChatResponseInterface{
     readonly messages: ReadonlyArray<MessageType>;
 }
+
+/**
+ * The format of a downloaded chat. The version number lets later formats be told apart on upload.
+ *
+ * Side Effects: None. Type only.
+ *
+ * How to use:
+ * const file: ChatFileInterface = {version: 1, messages: chatHistory};
+ */
 export interface ChatFileInterface {
      readonly version: 1;
      readonly messages: ReadonlyArray<MessageType>;

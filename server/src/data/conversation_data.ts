@@ -1,7 +1,9 @@
 /**
  * @file conversation_data.ts
  * @author Dan Ball
- * AI: 1% - 20% (Assisted) - file skeleton and outline comment by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
+ * AI: 1% - 20% (Assisted) - file skeleton and JSDoc by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
+ *
+ * Requirements: R-ARC-5, R-SEC-4
  */
 
 import {
@@ -11,24 +13,53 @@ import {
     type MetaFileInterface,
     type TopicFileInterface
 } from "group-4-shared";
-import {CONVERSATION_META} from "./meta.ts";
 import {GREETINGS_TOPICS} from "./topics/greetings.ts";
 /**
- * Outline (replace with real JSDoc once written):
- * Imports meta.ts and every topics/*.ts file and combines them into one ConversationDataInterface.
- * Must check for duplicate topic ids explicitly: spreading two objects with the same key silently keeps only the last one.
+ * Every topic file Freddie uses. A new topic file needs one import above and one entry here.
  *
- * Requirements: R-ARC-5, R-SEC-4
- * Plan: https://claude.ai/artifact/97eSTghc7cGGuaBVichvhX
+ * Side Effects: None.
+ *
+ * How to use:
+ * const data = await createConversationData(CONVERSATION_META, TOPIC_FILES);
  */
 export const TOPIC_FILES: readonly TopicFileInterface[] = [GREETINGS_TOPICS];
 
+/**
+ * Finds topic ids that appear in more than one topic file.
+ *
+ * Side Effects: None.
+ *
+ * How to use:
+ * const duplicateIds = findDuplicateTopicIds(topicFiles);
+ */
 function findDuplicateTopicIds(topicFiles: ReadonlyArray<TopicFileInterface>):ReadonlyArray<string>{
     return findRepeatedValues(topicFiles.flatMap(f => Object.keys(f)));
 }
+
+/**
+ * Combines the topic files into one record of topics. If two files share an id, the later file
+ * silently wins, so findDuplicateTopicIds must run first.
+ *
+ * Side Effects: None.
+ *
+ * How to use:
+ * const topics = createMergedTopics(topicFiles);
+ */
 function createMergedTopics(topicFiles: ReadonlyArray<TopicFileInterface>):TopicFileInterface{
     return Object.assign({}, ...topicFiles)
 }
+
+/**
+ * Builds the full conversation data from the meta file and the topic files. Returns an ErrorRecord
+ * naming the clashing ids if any topic id appears in more than one file. Takes the files as
+ * arguments so tests can pass in made-up data.
+ *
+ * Side Effects: None.
+ *
+ * How to use:
+ * const data = await createConversationData(CONVERSATION_META, TOPIC_FILES);
+ * if (data instanceof ErrorRecord) { ... }
+ */
 export async function createConversationData(meta:MetaFileInterface, topicFiles: ReadonlyArray<TopicFileInterface>):Promise<ConversationDataInterface | ErrorRecord>{
     const dupesFound = findDuplicateTopicIds(topicFiles);
     if (dupesFound.length > 0){

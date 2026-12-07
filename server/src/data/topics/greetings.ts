@@ -1,10 +1,18 @@
 /**
  * @file greetings.ts
  * @author Dan Ball
- * AI: 1% - 20% (Assisted) - file skeleton and outline comment by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
+ * AI: 1% - 20% (Assisted) - file skeleton and JSDoc by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
  */
 import type {TopicFileInterface} from "group-4-shared";
 
+/**
+ * Greeting and opening topics: saying hello, introductions, and Freddie's favourite song question.
+ *
+ * Side Effects: None.
+ *
+ * How to use:
+ * Listed in TOPIC_FILES in conversation_data.ts, which merges it with the other topic files.
+ */
 export const GREETINGS_TOPICS: TopicFileInterface = {
     hello: {
         level:'open',
