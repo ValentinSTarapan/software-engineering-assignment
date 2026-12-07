@@ -6,6 +6,8 @@ export async function validateConversationData(data: ConversationDataInterface):
         ...checkFallbackReplies(data),
         ...checkStarterTargets(data),
         ...checkTopicReferences(data),
+        ...checkOptionCounts(data),
+        ...findSharedKeywords(data,)
     ];
     if (problems.length > 0){
         return new ErrorRecord(`Conversation data failed validation. ${problems.join('; ')}`);
@@ -50,7 +52,7 @@ function topicExists(topicId:string, data:ConversationDataInterface): boolean{
 }
 function checkStarterTargets(data:ConversationDataInterface): ReadonlyArray<string>{
     return data.starters.flatMap(starterId =>
-        topicExists(starterId,data) ? [] : [`starter '${starterId}': no topic with that id`]);
+        topicExists(starterId,data) ? [] : [`starter ${starterId}: no topic with that id`]);
 }
 function checkTopicReferences(data:ConversationDataInterface): ReadonlyArray<string>{
     return Object.entries(data.topics).flatMap(([topicId,topic]) => [
@@ -60,9 +62,33 @@ function checkTopicReferences(data:ConversationDataInterface): ReadonlyArray<str
 }
 function checkOptionTargets(topicId:string, topic:TopicInterface, data:ConversationDataInterface): ReadonlyArray<string>{
     return (topic.options ?? []).flatMap(option =>
-        topicExists(option.next,data) ? [] : [`${topicId}: option '${option.label}' points to missing topic '${option.next}'`]);
+        topicExists(option.next,data) ? [] : [`${topicId}: option ${option.label} points to missing topic ${option.next}`]);
 }
 function checkFollowUpTargets(topicId:string, topic:TopicInterface, data:ConversationDataInterface): ReadonlyArray<string>{
     return (topic.followUps ?? []).flatMap(followUpId =>
-        topicExists(followUpId,data) ? [] : [`${topicId}: follow-up '${followUpId}' points to missing topic`]);
+        topicExists(followUpId,data) ? [] : [`${topicId}: follow-up ${followUpId} points to missing topic`]);
+}
+function checkOptionCounts(data:ConversationDataInterface):ReadonlyArray<string>{
+    return Object.entries(data.topics).flatMap(([topicId, topic] )=>
+    {
+        const count = topic.options?.length;
+        if (count === undefined) return [];
+        if (count >= 2 && count <= 4) return [];
+        return [`topic ${topicId} has ${count} options. Needs 2-4 options.`];
+    });
+
+}
+function findSharedKeywords(data:ConversationDataInterface): ReadonlyArray<string>{
+    const topicKeywords = Object.entries(data.topics).map(([topicId, topic]) => ({
+        topicId,
+        keywords: Array.from(new Set(topic.keywords.map(keyword => keyword.trim().toLowerCase())))
+    }));
+    const sharedKeywords = findRepeatedValues(topicKeywords.flatMap(entry => entry.keywords));
+
+    return sharedKeywords.map(keyword => {
+        const owners = topicKeywords
+            .filter(entry => entry.keywords.includes(keyword))
+            .map(entry => entry.topicId);
+        return `keyword '${keyword}' is shared by topics: ${owners.join(', ')}`;
+    });
 }
