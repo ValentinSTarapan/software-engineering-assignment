@@ -25,6 +25,6 @@
         - 022-freddies-lines (Toby)
             - 024-jsdocs (merged)
         - 028-design-specs (Dan)
-        - 029-requirements-rewrite (Dan)
+            - 029-requirements-rewrite (merged)
     - 017-project-document 
         - 020-project-document-updates (Toby)
