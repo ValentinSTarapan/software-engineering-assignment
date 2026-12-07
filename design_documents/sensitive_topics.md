@@ -1,4 +1,4 @@
-> File: sensitive-topics.md
+> File: sensitive_topics.md
 >
 > Author: Dan Ball
 >

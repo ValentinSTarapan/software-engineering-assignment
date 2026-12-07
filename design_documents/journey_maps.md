@@ -1,4 +1,4 @@
-> File: journey-maps.md
+> File: journey_maps.md
 >
 > Author: Dan Ball
 >
