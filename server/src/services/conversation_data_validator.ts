@@ -7,7 +7,9 @@ export async function validateConversationData(data: ConversationDataInterface):
         ...checkStarterTargets(data),
         ...checkTopicReferences(data),
         ...checkOptionCounts(data),
-        ...findSharedKeywords(data,)
+        ...findSharedKeywords(data,),
+        ...checkStarterPrompts(data),
+        ...checkFollowUpPrompts(data),
     ];
     if (problems.length > 0){
         return new ErrorRecord(`Conversation data failed validation. ${problems.join('; ')}`);
@@ -91,4 +93,17 @@ function findSharedKeywords(data:ConversationDataInterface): ReadonlyArray<strin
             .map(entry => entry.topicId);
         return `keyword '${keyword}' is shared by topics: ${owners.join(', ')}`;
     });
+}function checkTargetHasPrompt(targetId:string, source:string, data:ConversationDataInterface): ReadonlyArray<string>{
+    if (!topicExists(targetId,data)) return [];
+    const prompt = data.topics[targetId]?.prompt;
+    if (prompt !== undefined && prompt.trim().length > 0) return [];
+    return [`${source} points to topic ${targetId}, which has no prompt`];
+}
+function checkStarterPrompts(data:ConversationDataInterface): ReadonlyArray<string>{
+    return data.starters.flatMap(starterId => checkTargetHasPrompt(starterId,'starter',data));
+}
+function checkFollowUpPrompts(data:ConversationDataInterface): ReadonlyArray<string>{
+    return Object.entries(data.topics).flatMap(([topicId,topic]) =>
+        (topic.followUps ?? []).flatMap(followUpId =>
+            checkTargetHasPrompt(followUpId,`topic '${topicId}' follow-up`,data)));
 }
