@@ -6,7 +6,7 @@
 >
 > AI details:
 > Converted from the module's `Software_Engineering_Project_Report_Template_2026-27.docx` into Markdown by Claude (Anthropic) via Claude Code. The template wording is the module's; the report content will be written by the team.
-> Google's Gemini was used to convert `> ` comments to `<!-- -->`
+> Google's Gemini was used to convert `> ` comments to `<!-- -->`, & for proof reading
 > Created an APA references list for all tools used in the creation of the project, arranged in alphabetical order
 
 > How to use this file
@@ -119,6 +119,8 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 
 ## System architecture and data flow
 
+**Toby & Sorin, add here**
+
 <!--
   Include an architecture diagram showing the client, server, data/logic and their responsibilities. Explain the data flow and how the frontend and backend communicate.
 -->
@@ -131,6 +133,8 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 
 ## Conversational interaction design
 
+**Sorin & Toby**
+
 <!--
   Explain how the historical figure's conversational content is represented (for example JSON structure, dialogue nodes, conditions or state transitions).
 -->
@@ -142,6 +146,8 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 -->
 
 ## User experience and interface design
+
+**Dan**
 
 <!--
   Include a wireframe, user journey or annotated design visual and explain the reasoning behind your interaction and presentation choices.
@@ -168,6 +174,8 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 
 ## Frontend, backend and integration
 
+**Team**
+
 <!--
   Describe the implemented React frontend and Express backend, including key components, routes/endpoints, state and data flow. Show how the two parts are meaningfully integrated.
 -->
@@ -182,6 +190,8 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 -->
 
 ## Testing, software quality, security and robustness
+
+**Ben**
 
 <!--
   Summarise your testing approach and concrete evidence/results: relevant functional tests, conversational paths, frontend–backend integration, usability/accessibility and responsive behaviour.
@@ -204,55 +214,57 @@ AI tools may be used but must be acknowledged. The core conversational functiona
   Explain how the team planned and managed work, made design decisions, and distributed practical contributions across the software lifecycle.
 -->
 
-- Decisions were made during regular in-person meetings, distributing tasks based on individual member strengths, preferences, and technical proficiencies.
-- Structured team syncs were held weekly on Fridays to review progress, align on objectives, and delegate upcoming tasks.
+- Decisions were made during in-person meetings to distribute tasks among members based on individual preferences and strengths.
+- In-person meetings were hosted every Friday to review progress and coordinate workloads.
 
 <!--
   Describe your GitHub workflow with specific evidence (commits, branches, pull requests, issues, review and merging). Explain how this supported collaboration and code quality.
 -->
 
-- A robust branching strategy was employed, requiring all feature work to be developed on dedicated branches branched off from core integration lines.
-- The `main` branch was kept strictly read-only, with rare exceptions limited to direct configuration or documentation updates where necessary.
-- Completed features underwent a mandatory Pull Request (PR) review process, ensuring code was peer-reviewed, discussed, and refined before merging.
-- Once merged, feature branches were locked to preserve historical integrity.
-- Standardized branch naming conventions were adopted to streamline terminal navigation and workflow efficiency.
-- Task tracking was managed collaboratively; while formal GitHub Issues were used selectively, team communication channels were actively utilized for daily coordination and blocker resolution.
+- Feature branches were created individually off development or base branches.
+- The `main` branch was kept read-only, with rare exceptions made for direct Markdown documentation commits when strictly necessary.
+- Completed branches went through a pull request (PR) process where code reviews, comments, and iterative refinements took place.
+- Once merged, branches were locked to preserve history.
+- All branches utilised a shorthand numeric prefix (e.g., `000`) to streamline terminal navigation and tab completion.
+- While formal GitHub Issues were used sparingly as high-level TODOs, auxiliary communication channels (such as WhatsApp) were heavily relied upon for day-to-day task synchronisation and coordination.
 
 <!--
   Explain how work was tracked, reviewed and integrated; note relevant iterations, milestones and changes of direction.
 -->
 
-- Work progress was continuously tracked and reviewed during weekly team meetings, ensuring transparent updates across all workstreams.
-- Milestones were achieved incrementally each time a verified feature branch was successfully integrated into the main codebase.
-- Iterative changes in project direction were accommodated dynamically through agile task re-allocation and dedicated feature branching.
+- Work tracking was anchored to weekly in-person meetings where status updates and blockers were addressed.
+- Project milestones aligned naturally with successful feature branch integrations into `main`.
+- Changes in direction were managed dynamically by spinning off dedicated branches to iterate on new requirements.
 
 <!--
   Discuss significant coordination or implementation challenges, the decisions taken, and the outcomes. Where useful, point to repository history rather than reproducing large amounts of it.
 -->
 
-- Primary coordination challenges involved managing distributed participation during specific phases; this was successfully mitigated by establishing hybrid attendance via remote calls and assigning clear fallback responsibilities to maintain momentum.
+- The primary challenge involved occasional low participation during group syncs; this was mitigated by having members join remotely via voice call or by reallocating responsibilities to maintain momentum.
 
 <!--
   Evaluate how well the final experience meets its intended purpose, functional requirements and quality goals. Support your judgement with evidence from testing, feedback or the demonstration.
 -->
 
-- The application successfully delivers a fully interactive conversational experience featuring Freddie Mercury, responding dynamically through synchronized multi-modal outputs including text, audio, and visual assets.
-- The user interface implements a cohesive, accessible color scheme aligned with the thematic identity of the project.
+- The application successfully enables users to converse with Freddie Mercury, who responds dynamically through integrated images, audio, and text output.
+- The interface is presented within a thoughtfully designed, context-appropriate colour scheme.
 
 <!--
   Reflect critically on what went well and what did not, including technical design, interaction quality, teamwork and project management.
 -->
 
-- Team collaboration was a strong asset, with challenges resolved promptly through effective communication.
-- Design execution proceeded smoothly; the front-end specialist efficiently implemented UI components, supported by comprehensive wireframing.
+- Teamwork proved effective overall; communication friction points were successfully resolved through the strategies outlined above.
+- Design execution went exceptionally well: Toby, acting as the frontend specialist, streamlined implementation, while Dan produced robust initial wireframes.
 
 <!--
   Identify your most important lessons about software engineering and explain specific improvements you would make with more time.
 -->
 
-- With the benefit of hindsight, adopting a more rigorous, hierarchical branch-naming convention earlier in the project would have improved long-term repository maintainability and reduced version control clutter.
+- In hindsight, we would have adopted a more structured branch naming convention to maintain a tidier repository history—for instance, categorising branches by system tier (e.g., client vs. server) and feature ID.
 
 ## AI use acknowledgement
+
+**Team**
 
 <!--
   State whether and how AI tools were used in design, coding, testing, writing or optional features. Acknowledge material AI use as required by the brief, while making clear that the core conversational logic was implemented by the team.
