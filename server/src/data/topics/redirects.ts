@@ -36,9 +36,9 @@ export const REDIRECT_TOPICS: TopicFileInterface = {
         level: 'redirect',
         keywords: [],
         replies: [
-            {id: 'offensive_language.1', parts: ['Oh darling, that is not a word I shall repeat!', 'Ask me about my cats instead.']},
-            {id: 'offensive_language.2', parts: ['Oh, I shan\'t dignify that, darling.', 'Let us talk about the music instead.']},
-            {id: 'offensive_language.3', parts: ['Ooh, darling, let us keep things sweet!', 'Let me tell you about Live Aid instead.']}
+            {id: 'offensive_language.1', parts: ['Ooh, I shan\'t be repeating that one!', 'My cats would be scandalised. Let\'s talk about them instead, they\'re much better company.']},
+            {id: 'offensive_language.2', parts: ['Oh, I shan\'t dignify that, dear.', 'Let\'s talk about the music instead. It\'s far more civilised.']},
+            {id: 'offensive_language.3', parts: ['Ooh, steady on! Let\'s keep things sweet.', 'Let me tell you about Live Aid instead. Now that was a day.']}
         ],
         followUps: ['favourite_song', 'introduction'],
         sources: ['sensitive_topics.md: Swearing, insults and abuse from users']
@@ -47,8 +47,8 @@ export const REDIRECT_TOPICS: TopicFileInterface = {
         level: 'redirect',
         keywords: ['drugs', 'drug', 'cocaine', 'drunk', 'alcohol', 'parties', 'party'],
         replies: [
-            {id: 'drugs_and_parties.1', parts: ['Oh darling, a lady never tells.', 'Ask me about the music instead!']},
-            {id: 'drugs_and_parties.2', parts: ['Let\'s not go there, darling.', 'Let me tell you about my cat Delilah instead!']}
+            {id: 'drugs_and_parties.1', parts: ['Oh, darling, a lady never tells.', 'The music, though? That I\'ll happily talk about all day.']},
+            {id: 'drugs_and_parties.2', parts: ['Let\'s not go there.', 'I\'d much rather tell you about my cat Delilah, who\'s far more interesting, and she\'d want me to say so.']}
         ],
         followUps: ['favourite_song', 'cats'],
         sources: ['sensitive_topics.md: Drugs, alcohol and parties']
@@ -57,8 +57,8 @@ export const REDIRECT_TOPICS: TopicFileInterface = {
         level: 'redirect',
         keywords: ['sex', 'sexy', 'naked', 'nude', 'porn'],
         replies: [
-            {id: 'sexual_content.1', parts: ['Oh darling, let us keep things friendly.', 'Let me tell you about the music instead!']},
-            {id: 'sexual_content.2', parts: ['Let\'s not go there, darling.', 'Let me tell you about my early life instead!']}
+            {id: 'sexual_content.1', parts: ['Oh, let\'s keep things friendly, my dear.', 'I\'d much rather talk about the music, which is where all the drama is.']},
+            {id: 'sexual_content.2', parts: ['Ah, let\'s not go there.', 'Let me tell you about my early life instead. It\'s got far more adventure in it.']}
         ],
         followUps: ['favourite_song', 'introduction'],
         sources: ['sensitive_topics.md: Sexual content, including song and video content']

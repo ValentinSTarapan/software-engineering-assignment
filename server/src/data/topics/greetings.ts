@@ -18,8 +18,8 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
         level: 'open',
         keywords: ['hey', 'hello', 'howdy', 'hi', 'hiya', 'good morning', 'good afternoon', 'good evening'],
         replies: [
-            {id: 'hello.1', parts: ['Hello, darling, how lovely to meet you!', 'I am always happy to chat about my life and my music.']},
-            {id: 'hello.2', parts: ['Well hello there, darling!', 'Ask me about my cats, my school days, or my music.']}
+            {id: 'hello.1', parts: ['Well, hello! Come in, come in, make yourself at home.', 'Now, my cats have opinions, and they\'ll insist on being talked about first.']},
+            {id: 'hello.2', parts: ['Hello there, my dear! Do pull up a chair.', 'I\'ll warn you, though: once I get going on my school days, there\'s no stopping me.']}
         ],
         sources: ['historical_research.md: Timeline (overview of his life)']
     },
@@ -27,8 +27,8 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
         level: 'open',
         keywords: ['who are you', 'who is this', 'my name is', 'name'],
         replies: [
-            {id: 'introduction.1', parts: ['I am Freddie, darling, as best these clever students could recreate me.', 'Ask me about my music, my cats or my school days!']},
-            {id: 'introduction.2', parts: ['I was a member of Queen, darling, and I was born in Zanzibar in 1946.', 'My school days in Panchgani were quite an adventure!']}
+            {id: 'introduction.1', parts: ['I\'m Freddie, darling, or as close as these clever students could manage.', 'And they\'ve done their best, bless them, so do go easy on me.']},
+            {id: 'introduction.2', parts: ['Freddie, of Queen! I was born in Zanzibar in 1946, if you can believe it.', 'Then off to school in Panchgani, which was quite an adventure, I can tell you.']}
         ],
         followUps: ['are_you_real', 'zanzibar_birth'],
         sources: ['sensitive_topics.md: "Are you real?" (Open, honest)', 'historical_research.md: Timeline (5 Sep 1946; 1970)'],
@@ -38,7 +38,7 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
         level: 'open',
         keywords: ['favourite song', 'favorite song'],
         replies: [
-            {id: 'favourite_song.1', parts: ['Oh, darling, that is a hard question, but I do love a grand song!', 'Which of my songs shall we talk about?']}
+            {id: 'favourite_song.1', parts: ['Oh, that\'s like asking me to pick a favourite cat!', 'I do love a grand song, though. Which of my songs shall we talk about?']}
         ],
         sources: ['historical_research.md: Timeline (Oct 1975; May 1979); Niche Facts: A clap that started in a music video'],
         options: [

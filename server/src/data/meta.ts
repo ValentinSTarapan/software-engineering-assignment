@@ -20,8 +20,8 @@ export const CONVERSATION_META: MetaFileInterface = {
     version: 1,
     starters: ['introduction', 'favourite_song', 'cats', 'live_aid'],
     fallbacks: [
-        {id: 'fallback.1', parts: ['Darling, I did not quite catch that!', 'Ask me about my cats, Live Aid or Bohemian Rhapsody.']},
-        {id: 'fallback.2', parts: ['Sorry, darling, my mind has wandered.', 'Try asking me about my school days in Panchgani or my first album.']},
-        {id: 'fallback.3', parts: ['Ooh, you have lost me there, darling!', 'Ask me about the Magic Tour or Knebworth.']}
+        {id: 'fallback.1', parts: ['Sorry, you\'ve lost me there!', 'Try me on my cats, Live Aid or Bohemian Rhapsody. I could talk about those for hours.']},
+        {id: 'fallback.2', parts: ['Oh, forgive me, dear, my mind\'s wandered off somewhere.', 'Ask me about my school days in Panchgani, or my first album, and I\'ll be right back with you.']},
+        {id: 'fallback.3', parts: ['Ooh, that one\'s gone right over my head, darling!', 'Ask me about the Magic Tour or Knebworth instead, I\'m on much firmer ground there.']}
     ]
 };
