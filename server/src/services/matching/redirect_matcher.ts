@@ -11,7 +11,7 @@
 import type {ConversationDataInterface, TopicInterface} from "group-4-shared";
 import {OFFENSIVE_WORDS} from "../../data/safety.ts";
 import {OFFENSIVE_TOPIC_ID} from "../../data/topics/redirects.ts";
-import {containsPhrase} from "./phrase_helpers.ts";
+import {containsPhrase} from "../../helpers/phrase_helpers.ts";
 
 /**
  * Returns the offensive-language topic id if the message contains an offensive word, otherwise the

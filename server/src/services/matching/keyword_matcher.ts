@@ -7,8 +7,8 @@
  *
  * Requirements: R-CON-8, R-CON-9
  */
-import {containsPhrase, isCloseMatch} from "./phrase_helpers.ts";
-import {normaliseText} from "./text_normaliser.ts";
+import {containsPhrase, isCloseMatch} from "../../helpers/phrase_helpers.ts";
+import {normaliseText} from "../../helpers/text_normaliser.ts";
 import type {ConversationDataInterface, TopicInterface} from "group-4-shared";
 
 /**

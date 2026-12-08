@@ -8,7 +8,7 @@
  * Requirements: R-CON-24
  */
 import {SAFETY_PHRASES} from "../../data/safety.ts";
-import {containsPhrase} from "./phrase_helpers.ts";
+import {containsPhrase} from "../../helpers/phrase_helpers.ts";
 
 /**
  * Checks whether the message contains any of the safety phrases as whole words. Song lyrics are

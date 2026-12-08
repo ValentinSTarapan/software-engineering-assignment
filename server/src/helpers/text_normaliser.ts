@@ -1,6 +1,6 @@
 /**
  * @file text_normaliser.ts
- * @author Dan Ball
+ * @author Dan Ball + Sorin Tarapan
  * AI: 1% - 20% (Assisted) - file skeleton, JSDoc and formatting by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
  *
  * Puts text into one standard form so messages and keywords can be compared fairly.
@@ -19,5 +19,9 @@
  * returns 'dont stop me now'
  */
 export function normaliseText(text: string): string {
-    return text.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }

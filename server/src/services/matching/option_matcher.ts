@@ -9,7 +9,7 @@
  */
 
 import {type AnswerOptionInterface, type ConversationDataInterface, topicExists} from "group-4-shared";
-import {containsPhrase} from "./phrase_helpers.ts";
+import {containsPhrase} from "../../helpers/phrase_helpers.ts";
 
 /**
  * Checks whether the message contains the option's label or any of its extra keywords.
