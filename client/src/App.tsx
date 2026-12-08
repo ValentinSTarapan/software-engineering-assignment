@@ -9,6 +9,12 @@ import { ChatWindow } from './components/ChatWindow/ChatWindow';
 import { FreddieTabWindow } from './components/FreddieTabWindow/FreddieTabWindow';
 import './App.scss';
 
+/**
+	 * Main app container 
+ *
+ * @export
+ * @returns {ReactElement} 
+ */
 export default function App(): ReactElement {
 	const [] = useState(0);
 

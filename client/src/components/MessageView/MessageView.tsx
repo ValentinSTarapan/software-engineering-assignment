@@ -1,6 +1,6 @@
 /**
 - @file: MessageView.tsx
-- @author: toby gore
+- @author: toby gore + ben garratt
 - AI: 0%
  */
 
@@ -13,6 +13,14 @@ interface MessageViewProps {
 	messages: MessageType[];
 }
 
+/**
+ * Show message
+ * @author Toby Gore
+ * @export
+ * @param {MessageViewProps} param0 
+ * @param {{}} param0.messages 
+ * @returns {ReactElement} 
+ */
 export function MessageView({ messages }: MessageViewProps): ReactElement {
 	return (
 		<div id="message-view">

@@ -104,7 +104,9 @@
 4. The system **must** have a preset list of possible responses in character.
 5. The system **must** have a number of conversation trees.
 6. The system **must** receive a frontend response from backend.
-6. The system **should** display response 1 character at a time rather than waiting for full response to generate and then upload at once.
+7. The system **must** automaticly scroll as text is generated
+8. The system **should** display response 1 character at a time rather than waiting for full response to generate and then upload at once.
+9. The system **should** display timestamps for when messages are sent.
 
 ## 3b. Security
 
