@@ -19,6 +19,7 @@
             - 025-json-tree-to-response (merged)
         - 026-download-button (merged)
         - 027-upload-button (merged)
+        - 030-health-check (merged)
     - 018-updating-requirements (merged)
     - 019-Frontend-Accessibility-Fixes (merged)
     - 021-client-v1.2 (**Toby**)
