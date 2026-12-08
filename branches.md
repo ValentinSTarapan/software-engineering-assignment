@@ -4,7 +4,7 @@
         - 003-user-stories (merged)
         - 006-personas-and-journeys (merged)
     - 004-frontend-layout (merged)
-    - 005-tests (merged - Ben)
+    - 005-tests (Ben)
     - 007-file-name-fix (merged)
     - 008-prototype-v1 (merged)
     - 009-client-development (merged)
@@ -21,10 +21,10 @@
         - 027-upload-button (merged)
     - 018-updating-requirements (merged)
     - 019-Frontend-Accessibility-Fixes (merged)
-    - 021-client-v1.2
-        - 022-freddies-lines (Toby)
+    - 021-client-v1.2 (Toby)
+        - 022-freddies-lines (Toby -- waiting)
             - 024-jsdocs (merged)
-    - 028-design-specs (Dan)
+    - 028-design-specs (merged)
         - 029-requirements-rewrite (merged)
     - 017-project-document 
         - 020-project-document-updates (deleted)
