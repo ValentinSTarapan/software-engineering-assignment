@@ -24,7 +24,11 @@
 		border-radius: 0.65rem;
 		border-bottom-left-radius: 0.15rem;
 		color: $deep-burgundy;
-		background: linear-gradient(135deg, rgba($deep-burgundy, 0.09), rgba($secondary, 0.08));
+		background: linear-gradient(
+			135deg,
+			color.mix($cream-vintage, $deep-burgundy, 91%),
+			color.mix($cream-vintage, $secondary, 92%)
+		);
 		border: 1px solid rgba($deep-burgundy, 0.28);
 		box-shadow: 0 4px 14px rgba($deep-burgundy, 0.08);
 		overflow: hidden;
@@ -101,7 +105,7 @@
 				font-size: 0.95rem;
 				font-weight: 700;
 				color: $deep-burgundy;
-				background-color: rgba($deep-burgundy, 0.08);
+				background-color: color.mix($cream-vintage, $deep-burgundy, 92%);
 				transition:
 					transform 0.2s ease,
 					background-color 0.2s ease,
@@ -123,7 +127,7 @@
 			padding: 0.3rem 0.7rem;
 			border-radius: 999px;
 			border: 1px solid rgba($deep-burgundy, 0.25);
-			background-color: rgba($white, 0.75);
+			background-color: $white;
 			color: $deep-burgundy;
 			font-size: 0.75rem;
 			font-weight: 600;
@@ -134,7 +138,7 @@
 				color 0.2s ease;
 
 			&:hover {
-				background-color: rgba($secondary, 0.14);
+				background-color: color.mix($cream-vintage, $secondary, 86%);
 				border-color: rgba($secondary, 0.5);
 				color: $secondary;
 			}

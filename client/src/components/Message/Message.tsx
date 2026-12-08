@@ -29,9 +29,6 @@ export function Message({ message }: MessageProps): ReactElement {
 			return (
 				<div className={`message ${message.sender}`}>
 					<div className="aud-bubble">
-						<div className="aud-header">
-							<span className="aud-badge">Voice Note</span>
-						</div>
 						<audio
 							src={message['media-src'] ?? ''}
 							autoPlay
