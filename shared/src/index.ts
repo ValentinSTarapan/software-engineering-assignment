@@ -4,6 +4,17 @@
  * @AI: 10% - JSDocs on the Freddie database types drafted with Claude and reviewed by the authors; no AI-written logic
  */
 
+export const MessageTypeSender = {
+	User: 'user',
+	Freddie: 'freddie',
+	FreddieTyping: 'freddie-typing',
+	FreddieMediaAudio: 'freddie-media-audio',
+	FreddieMediaImage: 'freddie-media-image',
+	FreddieMediaLink: 'freddie-media-link',
+} as const;
+
+export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageTypeSender];
+
 /**
  * A message sent from the server on Freddie's behalf.
  * @interface ServerFreddieMessage
@@ -15,13 +26,7 @@
 export interface MessageType {
 	id: number;
 	text: string;
-	sender:
-		| 'user'
-		| 'freddie'
-		| 'freddie-typing'
-		| 'freddie-media-audio'
-		| 'freddie-media-image'
-		| 'freddie-media-link';
+	sender: MessageTypeSender;
 	'media-src'?: string;
 }
 
@@ -37,17 +42,6 @@ export interface ServerFreddieMessage {
 	text: string;
 	sender: 'freddie';
 }
-
-export const MessageTypeSender = {
-	User: 'user',
-	Freddie: 'freddie',
-	FreddieTyping: 'freddie-typing',
-	FreddieMediaAudio: 'freddie-media-audio',
-	FreddieMediaImage: 'freddie-media-image',
-	FreddieMediaLink: 'freddie-media-link',
-} as const;
-
-export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageTypeSender];
 
 export const PORT = 5172;
 export const replyWaitTime = 2500;

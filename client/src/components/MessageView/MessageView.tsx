@@ -21,11 +21,10 @@ export function MessageView({ messages, containerRef, bottomRef }: MessageViewPr
 			id="message-view"
 			ref={containerRef}
 		>
-			{messages.map(({ id, text, sender }) => (
+			{messages.map((message) => (
 				<Message
-					key={id}
-					message={text}
-					sentByWho={sender}
+					key={message.id}
+					message={message}
 				/>
 			))}
 			<div

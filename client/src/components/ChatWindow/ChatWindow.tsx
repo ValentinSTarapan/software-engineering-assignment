@@ -20,7 +20,7 @@ import './ChatWindow.scss';
 import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
 
-import { APIRoutes, type MessageType, SERVER_URL } from '../../../../shared/src/index';
+import { MessageTypeSender, APIRoutes, type MessageType, SERVER_URL } from '../../../../shared/src/index';
 
 /**
  * Properties required by the ChatWindow component.
@@ -88,7 +88,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 	 * @returns {MessageType} - The most recent (now removed) message.
 	 */
 	function popMessage(): MessageType {
-		let lastMessage: MessageType = { id: 0, sender: 'freddie', text: '' };
+		let lastMessage: MessageType = { id: 0, sender: MessageTypeSender.Freddie, text: '' };
 		setMessages((prevMessages) => {
 			if (prevMessages.length >= 1) {
 				lastMessage = prevMessages[prevMessages.length - 1];
@@ -128,7 +128,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 		const newMessage: MessageType = {
 			id: Date.now(),
 			text: messageText,
-			sender: 'user',
+			sender: MessageTypeSender.User,
 		};
 
 		appendMessage(newMessage);
@@ -138,7 +138,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 		appendMessage({
 			id: newMessage.id + 1,
 			text: '',
-			sender: 'freddie-typing',
+			sender: MessageTypeSender.FreddieTyping,
 		});
 
 		try {
@@ -168,7 +168,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 			appendMessage({
 				id: Date.now(),
 				text: "Sorry darling, I'm unable to respond at the moment.",
-				sender: 'freddie',
+				sender: MessageTypeSender.Freddie,
 			});
 		} finally {
 			setIsDisabled(false);
