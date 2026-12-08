@@ -1,23 +1,22 @@
 /**
- * File: server.ts
- * Author: Toby
- * AI: n/a
+ * @file server.ts
+ * @author Toby Gore
+ * @ai: 0%
  */
 
 import express, { type Express, type Request, type Response } from 'express';
-import * as path from 'path';
-import { appRouter } from './routes/router.ts';
+import { APIRoutes, PORT, type MessageType } from 'group-4-shared';
+import cors from 'cors';
+import { MESSAGES_ROUTER } from './routes/messages_routes.ts';
+import { HEALTH_ROUTER } from './routes/health_router.ts';
 
 export const APP: Express = express();
-export const PORT = 3000;
-export const ROOT_DIR = path.resolve('./');
-export const CLIENT_ROOT_DIR = path.join(ROOT_DIR, 'client');
-export const CLIENT_ASSETS_ROOT_DIR = path.join(CLIENT_ROOT_DIR, 'assets');
-export const CLIENT_DIST_ROOT_DIR = path.join(CLIENT_ROOT_DIR, 'dist');
-export const CLIENT_CSS_ROOT_DIR = path.join(CLIENT_DIST_ROOT_DIR, 'css');
-export const CLIENT_JAVASCRIPT_ROOT_DIR = path.join(CLIENT_DIST_ROOT_DIR, 'js');
 
-APP.get('/', appRouter);
+APP.use(cors());
+APP.use(express.json());
+
+APP.use(APIRoutes.SEND_MESSAGE, MESSAGES_ROUTER);
+APP.use(APIRoutes.HEALTH, HEALTH_ROUTER);
 
 APP.listen(PORT, () => {
 	console.log(`App listening on port http://localhost:${PORT}/`);

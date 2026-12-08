@@ -1,6 +1,6 @@
 /** 
  * file: FreddieTabWindow.scss
- * author: Toby Gore
+ * author: Toby Gore, Ben Garratt
  * AI: 0%
  */
 
@@ -16,6 +16,7 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	justify-content: center;
 	gap: 1rem;
 
 	color: $cream-vintage;
@@ -31,8 +32,65 @@
 		margin: 0.3rem;
 	}
 
+	.buttons {
+		display: inline-flex;
+		flex-direction: column;
+		gap: $padding * 0.26;
+		margin: 0;
+
+		button {
+			background: $cream-vintage;
+			border: 1px solid rgba($deep-burgundy, 0.4);
+			border-radius: 0.4rem;
+			color: $deep-burgundy;
+			cursor: pointer;
+			height: fit-content;
+			margin: 1rem;
+
+			align-items: center;
+
+			scale: 1.3;
+
+			&:hover {
+				background-color: color.adjust($cream-vintage, $lightness: 85%);
+			}
+
+			* {
+				margin: auto;
+			}
+		}
+	}
+
 	#freddie-pic {
 		margin-top: auto;
 		max-width: 90%;
+		transform: scaleX(-1);
+	}
+}
+
+@media only screen and (max-width: 900px) {
+	#freddie-tab-window {
+		flex-direction: row-reverse;
+
+		#freddie-pic {
+			max-width: none;
+			max-height: 15rem;
+		}
+	}
+}
+
+@media only screen and (max-width: 720px) {
+	#freddie-tab-window {
+		width: 100%;
+
+		.buttons {
+			button {
+				scale: 1;
+			}
+		}
+
+		#freddie-pic {
+			display: none;
+		}
 	}
 }
