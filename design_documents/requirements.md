@@ -93,7 +93,7 @@
 2. The system **must** give previous conversations a fitting title.
 3. The system **must** allow deletion of prior conversations.
 4. The system **should** allow references between past and current conversations.
-
+ 
 # 3 Architecture
 
 ## 3a. Requests

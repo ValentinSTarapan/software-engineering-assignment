@@ -1,6 +1,6 @@
 /** 
 - file: InputBox.scss
-- author: toby gore
+- author: toby gore + Ben Garratt
 - AI: 0%
  */
 
@@ -20,12 +20,18 @@
 
 	#message {
 		flex: 1;
+		box-sizing: border-box;
 		background-color: rgba($white, 0.6);
 		border: 1px solid rgba($deep-burgundy, 0.35);
 		border-radius: 0.5rem;
 		color: $deep-burgundy;
 		padding: $padding * 0.85 $padding;
 		font-size: 1rem;
+		line-height: 1.4;
+		min-height: 2.75rem;
+		max-height: 8rem;
+		resize: none;
+		overflow-y: auto;
 		outline: none;
 		transition:
 			border-color 0.2s ease,
