@@ -18,6 +18,7 @@ export function InputBox({ sendMessage, isDisabled }: InputBoxProps): ReactEleme
 		<form
 			id="input-box"
 			onSubmit={sendMessage}
+			autoComplete="off"
 		>
 			<label
 				htmlFor="message"
@@ -30,6 +31,9 @@ export function InputBox({ sendMessage, isDisabled }: InputBoxProps): ReactEleme
 				name="message"
 				id="message"
 				placeholder="Have a natter with Freddie"
+				autoComplete="off"
+				autoCorrect="on"
+				spellCheck={true}
 			/>
 			<button
 				type="submit"
