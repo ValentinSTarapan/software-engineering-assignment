@@ -1,35 +1,14 @@
 /**
  * @file messages_routes.ts
- * @author Toby Gore
- * AI: 0%
+ * @author Sorin Tarapan
+ * AI: 100%
  */
 
-import { type Express } from 'express';
+import { Router } from 'express';
+import { logUserMessage } from '../middleware/messages_middleware.ts';
+import { handleUserMessage } from '../controllers/messages_controller.ts';
+import { APIRoutes } from 'group-4-shared';
 
-export function setRoutes(app: Express): void {
-	app.get('/api/messages/get', (req, res) => {
-		res.send('works');
-	});
+export const MESSAGES_ROUTER: Router = Router();
 
-	app.get('/api/messages/get/:id', (req, res) => {
-		const { id } = req.params;
-		res.send(`Get messages ${id}`);
-	});
-
-	app.get('/api/messages/download', (req, res) => {
-		res.send('Download chat');
-	});
-
-	app.get('/api/messages/upload/:chat', (req, res) => {
-		const { chat } = req.params;
-		res.send(`Upload chat, ${chat}`);
-	});
-
-	app.put('/api/messages/send/:id/:body', (req, res) => {
-		res.send('Send messages route');
-	});
-
-	app.delete('/api/messages/delete/:id', (req, res) => {
-		res.send('Delete messages route');
-	});
-}
+MESSAGES_ROUTER.post(`${APIRoutes.ROOT}`, logUserMessage, handleUserMessage);
