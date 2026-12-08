@@ -30,11 +30,11 @@ export function InputBox({ sendMessage, isDisabled }: InputBoxProps): ReactEleme
 				name="message"
 				id="message"
 				placeholder="Have a natter with Freddie"
-				disabled={isDisabled}
 			/>
 			<button
 				type="submit"
 				id="send-message"
+				disabled={isDisabled}
 			>
 				<img
 					src={sendIcon}
