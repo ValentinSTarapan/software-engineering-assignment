@@ -4,10 +4,25 @@
  * @AI: 10% - JSDocs on the Freddie database types drafted with Claude and reviewed by the authors; no AI-written logic
  */
 
+/**
+ * A message sent from the server on Freddie's behalf.
+ * @interface ServerFreddieMessage
+ * @property {number} id - Unique identifier for the message.
+ * @property {string} text - The message content.
+ * @property {'user' | 'freddie' | 'freddie-typing' | 'freddie-media-audio' | 'freddie-media-image' | 'freddie-media-link'} sender - Always the send of, user, freddie, or one his states or media elements.
+ * @property {string} 'media-src' - The servers path, or external link to a file, only applicable when dealing with freddie's media messages.
+ */
 export interface MessageType {
 	id: number;
 	text: string;
-	sender: 'user' | 'freddie' | 'freddie-typing' | 'freddie-media-audio' | 'freddie-media-image' | 'freddie-media-link' | 'freddie-media-src';
+	sender:
+		| 'user'
+		| 'freddie'
+		| 'freddie-typing'
+		| 'freddie-media-audio'
+		| 'freddie-media-image'
+		| 'freddie-media-link';
+	'media-src'?: string;
 }
 
 /**
@@ -26,12 +41,16 @@ export interface ServerFreddieMessage {
 export const MessageTypeSender = {
 	User: 'user',
 	Freddie: 'freddie',
+	FreddieTyping: 'freddie-typing',
+	FreddieMediaAudio: 'freddie-media-audio',
+	FreddieMediaImage: 'freddie-media-image',
+	FreddieMediaLink: 'freddie-media-link',
 } as const;
 
 export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageTypeSender];
 
 export const PORT = 5172;
-export const replyWaitTime = 3000;
+export const replyWaitTime = 2500;
 
 const isLocal =
 	typeof window !== 'undefined' &&
@@ -56,14 +75,13 @@ export class APIRoutes {
  * @property {number | null} weight - Relative weight when choosing between answers for the same topic, or null.
  */
 export interface FreddieMessage {
-	"id": string,
-	"text": string,
-	"mediaType": string | null,
-	"media": string | null,
-	"nextId": string | null,
-	"weight": number | null
+	id: string;
+	text: string;
+	mediaType: string | null;
+	media: string | null;
+	nextId: string | null;
+	weight: number | null;
 }
-
 
 /**
  * Shape of Freddie's conversation database: the trigger phrases for each
@@ -73,15 +91,15 @@ export interface FreddieMessage {
  * @property {{ greeting: FreddieMessage[], question: FreddieMessage[] }} answer - Maps each topic key to the answers Freddie can give for it.
  */
 export interface FreddieMessageResponse {
-	"topics": {
-		"greeting": string[], // "hello"
-		"question": string[] //"how is your family" 
-	},
+	topics: {
+		greeting: string[]; // "hello"
+		question: string[]; //"how is your family"
+	};
 
-	"answer": {
-		"greeting": FreddieMessage[], // "Freddie: hello darling, how are you?"
-		"question": FreddieMessage[] // "Freddie: Answers the question"
-	}
+	answer: {
+		greeting: FreddieMessage[]; // "Freddie: hello darling, how are you?"
+		question: FreddieMessage[]; // "Freddie: Answers the question"
+	};
 }
 
 /**
@@ -91,10 +109,11 @@ export interface FreddieMessageResponse {
  * @property mediaType - The kind of media attached to the reply, or 'none'.
  * @property media - Location of the attached media; unused when mediaType is 'none'.
  */
-export interface AnswerType { 
-    readonly text: string;
-    readonly mediaType: 'sound' | 'image' | 'none';
-    readonly media: string }
+export interface AnswerType {
+	readonly text: string;
+	readonly mediaType: 'sound' | 'image' | 'none';
+	readonly media: string;
+}
 
 /**
  * Shape of the responses file (server/data/responses.json).
@@ -103,10 +122,9 @@ export interface AnswerType {
  * @property answer - Maps each topic key to the answer Freddie gives for it.
  */
 export interface ResponseTreeType {
-  readonly topics: Readonly<Record<string, ReadonlyArray<string>>>;
-  readonly answer: Readonly<Record<string, AnswerType>>;
+	readonly topics: Readonly<Record<string, ReadonlyArray<string>>>;
+	readonly answer: Readonly<Record<string, AnswerType>>;
 }
-
 
 /**
  * Freddie's conversation database, holding the trigger phrases and answers
@@ -119,30 +137,30 @@ export interface ResponseTreeType {
  * @export
  */
 export const freddieDataBase: FreddieMessageResponse = {
-	"topics": {
-		"greeting": ["hello", "hi", "hey"],
-		"question": ["how is your family", "how are you"]
+	topics: {
+		greeting: ['hello', 'hi', 'hey'],
+		question: ['how is your family', 'how are you'],
 	},
-	"answer": {
-		"greeting": [
+	answer: {
+		greeting: [
 			{
-			"id": "greeting_1",
-         	"text": "Hello there...",
-         	"mediaType": "sound",
-         	"media": "Pretend this is a link/path to something that makes a sound",
-         	"nextId": "question_1",
-			"weight": 1
-			}
+				id: 'greeting_1',
+				text: 'Hello there...',
+				mediaType: 'sound',
+				media: 'Pretend this is a link/path to something that makes a sound',
+				nextId: 'question_1',
+				weight: 1,
+			},
 		],
-		"question": [
+		question: [
 			{
-         "id": "question_1",
-         "text": "I'm doing well, thank you for asking!",
-         "mediaType": "image",
-         "media": null,
-		 "nextId": null,
-		 "weight": 1
-			}
-		]
-        }
-	}
+				id: 'question_1',
+				text: "I'm doing well, thank you for asking!",
+				mediaType: 'image',
+				media: null,
+				nextId: null,
+				weight: 1,
+			},
+		],
+	},
+};

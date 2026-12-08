@@ -5,7 +5,15 @@
  * @AI: 5% - JSDocs and Pep 8 formatting.
  */
 
-import { type SyntheticEvent, type ReactElement, useState, type Dispatch, type SetStateAction } from 'react';
+import {
+	type SyntheticEvent,
+	type ReactElement,
+	useState,
+	useEffect,
+	useRef,
+	type Dispatch,
+	type SetStateAction,
+} from 'react';
 
 import './ChatWindow.scss';
 
@@ -37,6 +45,32 @@ interface ChatWindowProps {
  */
 export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
+	const messageViewRef = useRef<HTMLDivElement | null>(null);
+	const bottomRef = useRef<HTMLDivElement | null>(null);
+
+	useEffect(() => {
+		let raf1 = 0;
+		let raf2 = 0;
+
+		raf1 = requestAnimationFrame(() => {
+			raf2 = requestAnimationFrame(() => {
+				const container = messageViewRef.current;
+				if (!container) {
+					return;
+				}
+
+				container.scrollTo({
+					top: container.scrollHeight,
+					behavior: 'smooth',
+				});
+			});
+		});
+
+		return () => {
+			cancelAnimationFrame(raf1);
+			cancelAnimationFrame(raf2);
+		};
+	}, [messages]);
 
 	/**
 	 * Append a new message to the current conversation.
@@ -55,10 +89,12 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 	 */
 	function popMessage(): MessageType {
 		let lastMessage: MessageType = { id: 0, sender: 'freddie', text: '' };
-		if (messages.length >= 1) {
-			lastMessage = messages[messages.length - 1];
-		}
-		setMessages((prevMessages) => [...prevMessages.slice(0, -1)]);
+		setMessages((prevMessages) => {
+			if (prevMessages.length >= 1) {
+				lastMessage = prevMessages[prevMessages.length - 1];
+			}
+			return prevMessages.slice(0, -1);
+		});
 		return lastMessage;
 	}
 
@@ -142,7 +178,11 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 	return (
 		<section id="chat-window">
 			<div id="conversation-window">
-				<MessageView messages={messages} />
+				<MessageView
+					messages={messages}
+					containerRef={messageViewRef}
+					bottomRef={bottomRef}
+				/>
 
 				<InputBox
 					sendMessage={sendMessage}
