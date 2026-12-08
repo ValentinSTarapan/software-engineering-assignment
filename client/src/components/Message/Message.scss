@@ -8,12 +8,17 @@
 @use '@scss/variables' as *;
 @use '@scss/mixins' as *;
 
+// https://fonts.google.com/specimen/Dancing+Script?preview.script=Latn
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playwrite+AU+SA+Guides&display=swap');
+
 .message {
 	display: flex;
 	flex-direction: column;
 	gap: 0.4rem;
 	max-width: 80%;
 	width: fit-content;
+
+	font-size: 1.3rem;
 
 	.sender-info {
 		display: flex;
@@ -52,6 +57,8 @@
 			color: $white;
 			border-color: $secondary;
 			border-bottom-right-radius: 0;
+
+			@include fancy-text();
 		}
 	}
 
@@ -59,9 +66,15 @@
 		align-self: flex-start;
 		align-items: flex-start;
 
+		font-family: 'Dancing Script', cursive !important;
+		font-optical-sizing: auto !important;
+		font-weight: 400 !important;
+		font-style: normal !important;
+
+		background-color: $cream-vintage;
+
 		.bubble,
 		p {
-			background-color: rgba($deep-burgundy, 0.06);
 			color: $deep-burgundy;
 			border-bottom-left-radius: 0;
 		}
