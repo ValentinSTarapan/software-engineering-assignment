@@ -12,7 +12,12 @@ import {type AnswerOptionInterface, type ConversationDataInterface, topicExists}
 import {containsPhrase} from "../../helpers/phrase_helpers.ts";
 
 /**
- * Checks whether the message contains the option's label or any of its extra keywords.
+ * Checks whether `message` contains `option.label` or any keyword in `option.keywords` as a
+ * whole phrase.
+ *
+ * @param {string} message - User message text to check.
+ * @param {AnswerOptionInterface} option - Answer option with label, optional keywords, and target topic.
+ * @returns {boolean} `true` if the option's label or any of its keywords matches `message`.
  *
  * Side Effects: None.
  *
@@ -26,9 +31,14 @@ function optionMatches(message: string, option: AnswerOptionInterface): boolean 
 }
 
 /**
- * Matches the message against the options of the last topic and returns the chosen option's next
- * topic id. Returns undefined if there is no last topic, it has no options, or the message matches
- * none or several of them, so the message falls through to the later stages.
+ * Matches `message` against the options defined on `lastTopicId`. Returns the matched option's
+ * `next` topic id only when `lastTopicId` exists, has options, and **exactly one** option matches;
+ * otherwise returns `undefined` so the pipeline falls through to later stages.
+ *
+ * @param {string} message - User message text to evaluate.
+ * @param {ConversationDataInterface} data - Conversation data containing topics and options.
+ * @param {string | null} lastTopicId - Topic id of the previous Freddie message, or `null` if none.
+ * @returns {string | undefined} Target `next` topic id on a unique option match, or `undefined`.
  *
  * Side Effects: None.
  *

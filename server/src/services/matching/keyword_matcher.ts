@@ -12,13 +12,13 @@ import {normaliseText} from "../../helpers/text_normaliser.ts";
 import type {ConversationDataInterface, TopicInterface} from "group-4-shared";
 
 /**
- * The score for a keyword found only through typo tolerance. Half an exact one-word match, so a
- * correctly spelt keyword in another topic wins.
+ * Score awarded when a keyword matches only via one-character typo tolerance rather than an exact
+ * whole-word phrase match, so exact matches outrank typo matches.
  */
 const TYPO_MATCH_SCORE = 0.5;
 
 /**
- * One topic's score for a message, and whether the user has seen that topic already.
+ * Scoring summary for a single topic against a user message, including whether it was already seen.
  */
 interface TopicScoreInterface {
     readonly topicId: string;
@@ -27,7 +27,11 @@ interface TopicScoreInterface {
 }
 
 /**
- * Counts the words in a keyword after normalising it, so a multi-word keyword can be worth more.
+ * Normalises `word` and returns how many space-separated tokens it contains, giving longer phrases
+ * higher weight when matched as whole words.
+ *
+ * @param {string} word - Keyword or phrase whose normalized word count is measured.
+ * @returns {number} Number of words in the normalized string.
  *
  * Side Effects: None.
  *
@@ -40,7 +44,12 @@ function countWords(word: string): number {
 }
 
 /**
- * Checks whether any word in the message is a close match (one letter off) for the keyword.
+ * Normalises `message`, splits it on single spaces, and checks whether any token is within one
+ * edit (`isCloseMatch`) of `keyword`.
+ *
+ * @param {string} message - Raw or normalized user message text.
+ * @param {string} keyword - Candidate keyword to compare against individual message words.
+ * @returns {boolean} `true` if at least one word in `message` is a close match to `keyword`.
  *
  * Side Effects: None.
  *
@@ -53,8 +62,12 @@ function hasCloseWord(message: string, keyword: string): boolean {
 }
 
 /**
- * Scores one keyword against a message: its word count for an exact whole-word match,
- * TYPO_MATCH_SCORE for a close match, or 0.
+ * Computes the score for a single `keyword` against `message`: full normalized word count for an
+ * exact whole-word phrase match, `TYPO_MATCH_SCORE` for a single-word close match, or `0`.
+ *
+ * @param {string} message - User message text to evaluate.
+ * @param {string} keyword - Keyword or phrase to search for.
+ * @returns {number} Match score for this keyword (`0`, `0.5`, or the keyword's word count).
  *
  * Side Effects: None.
  *
@@ -69,7 +82,11 @@ export function scoreKeyword(message: string, keyword: string): number {
 }
 
 /**
- * Scores a topic against a message by adding up the scores of all its keywords.
+ * Sums `scoreKeyword` across all keywords defined on `topic`.
+ *
+ * @param {string} message - User message text to score against.
+ * @param {TopicInterface} topic - Topic whose `keywords` list is evaluated.
+ * @returns {number} Total keyword score for the topic.
  *
  * Side Effects: None.
  *
@@ -81,8 +98,13 @@ function scoreTopic(message: string, topic: TopicInterface): number {
 }
 
 /**
- * Checks whether one scored topic beats the current best: a higher score wins, and on a tie an
- * unseen topic beats a seen one. On a full tie the earlier topic in the data stays best.
+ * Compares a candidate scored topic against the current best: higher `score` wins; on equal
+ * scores, an unseen topic (`!entry.seen`) beats a seen one (`best.seen`); on a full tie, `false`
+ * keeps `best` (earlier in `data.topics` order).
+ *
+ * @param {TopicScoreInterface} entry - Candidate topic score entry.
+ * @param {TopicScoreInterface} best - Current highest-ranked topic score entry.
+ * @returns {boolean} `true` if `entry` should replace `best`.
  *
  * Side Effects: None.
  *
@@ -95,8 +117,13 @@ function isBetter(entry: TopicScoreInterface, best: TopicScoreInterface): boolea
 }
 
 /**
- * Finds the topic whose keywords best match the message. Returns undefined if no topic scores
- * above 0, so the message goes to a fallback.
+ * Finds the topic id with the highest positive keyword score for `message`, or `undefined` if no
+ * topic scores above `0`.
+ *
+ * @param {string} message - User message text to match.
+ * @param {ConversationDataInterface} data - Conversation data containing candidate topics.
+ * @param {ReadonlyArray<string>} seenTopicIds - Topic ids already visited in the conversation.
+ * @returns {string | undefined} Winning topic id, or `undefined` when nothing matches.
  *
  * Side Effects: None.
  *

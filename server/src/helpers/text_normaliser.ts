@@ -9,8 +9,13 @@
  */
 
 /**
- * Normalises text for matching: lower case, apostrophes removed (so "don't" becomes "dont"), every
- * other run of punctuation or spaces turned into a single space, and the ends trimmed.
+ * Normalizes `text` for fair comparison by converting to lowercase, stripping punctuation and
+ * symbols outside Unicode letters/numbers/whitespace (removing apostrophes such as `don't` ->
+ * `dont`), collapsing consecutive whitespace into a single space, and trimming leading/trailing
+ * spaces.
+ *
+ * @param {string} text - Raw input string to normalize.
+ * @returns {string} Normalized string suitable for phrase and keyword matching.
  *
  * Side Effects: None.
  *
@@ -19,9 +24,9 @@
  * returns 'dont stop me now'
  */
 export function normaliseText(text: string): string {
-    return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+	return text
+		.toLowerCase()
+		.replace(/[^\p{L}\p{N}\s]/gu, '')
+		.replace(/\s+/g, ' ')
+		.trim();
 }

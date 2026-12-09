@@ -18,10 +18,13 @@ import {createConversationData, TOPIC_FILES} from "../data/conversation_data.ts"
 import {CONVERSATION_META} from "../data/meta.ts";
 
 /**
- * Builds and validates the conversation data. If either step fails, logs the problem and returns
- * data with no topics, so Freddie runs on fallbacks only instead of crashing (R-SEC-4).
+ * Builds and validates the conversation data at startup. If building or validation returns an
+ * `ErrorRecord`, logs the error and falls back to metadata with an empty `topics` map so Freddie
+ * still responds using fallbacks instead of crashing (R-SEC-4).
  *
- * Side Effects: logs to the console (console.error) if the data fails to build or validate.
+ * @returns {Promise<ConversationDataInterface>} Ready conversation data or fallback-only data.
+ *
+ * Side Effects: Logs to `console.error` when conversation creation or validation fails.
  *
  * How to use:
  * const CONVERSATION_DATA: ConversationDataInterface = await loadConversationData();
@@ -41,17 +44,21 @@ async function loadConversationData(): Promise<ConversationDataInterface> {
 }
 
 /**
- * The conversation data, loaded once when the server starts.
+ * Conversation data initialized once at module load time for the lifetime of the server process.
  */
 const CONVERSATION_DATA: ConversationDataInterface = await loadConversationData();
 
 /**
- * Generates Freddie's reply to the first message in the list. The client does not send chat
- * context yet, so the request is built with no last topic and no recent replies or seen topics.
- * Waits one second before replying to simulate typing, except for the safety message.
+ * Generates Freddie's reply messages for the first message in `userMessage`. Currently constructs a
+ * `ChatRequestInterface` with empty history context (`lastTopicId: null`, `recentReplyIds: []`,
+ * `seenTopicIds: []`), matches the message, waits 1000ms for non-safety replies, and builds the
+ * response messages.
  *
- * Side Effects: waits 1 second (setTimeout) unless the message is a safety concern; random choice
- * and reads the clock (Date.now) through the reply builder.
+ * @param {Array<MessageType>} userMessage - Incoming message list whose first item is processed.
+ * @returns {Promise<Array<MessageType>>} Array of response `MessageType` objects to send back.
+ *
+ * Side Effects: Waits 1 second via `setTimeout` unless the match is `'safety'`; triggers random reply
+ * selection and `Date.now()` message IDs in `buildReply`.
  *
  * How to use:
  * const responseMessages: Array<MessageType> = await generateResponseMessage([userMessage]);
@@ -66,9 +73,12 @@ export async function generateResponseMessage(userMessage: Array<MessageType>): 
 }
 
 /**
- * Waits for the given number of milliseconds.
+ * Pauses execution for the specified duration in milliseconds.
  *
- * Side Effects: starts a timer (setTimeout).
+ * @param {number} milliseconds - Delay duration before resolving.
+ * @returns {Promise<void>} Resolves after the timer completes.
+ *
+ * Side Effects: Starts a `setTimeout` timer.
  *
  * How to use:
  * await responseWait(1000);

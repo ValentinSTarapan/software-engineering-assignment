@@ -15,8 +15,8 @@ import {findRedirectMatch} from "./redirect_matcher.ts";
 import {findBestTopic} from "./keyword_matcher.ts";
 
 /**
- * The result of matching a message: the safety message, a topic by id, or a fallback.
- * Server-side only; the reply builder turns it into messages.
+ * Discriminated union representing the outcome of running the matching pipeline on a message.
+ * Consumed server-side by `buildReply` to produce `MessageType` replies.
  */
 export type MatchResultType =
     | {readonly kind: 'safety'}
@@ -24,8 +24,12 @@ export type MatchResultType =
     | {readonly kind: 'fallback'};
 
 /**
- * Matches a message by running the stages in order: safety, current options, redirect, keywords.
- * The first stage that matches decides the result; if none do, the result is a fallback.
+ * Evaluates `request.message.text` through the pipeline in order: safety concern, active topic
+ * option match, redirect match, and best keyword match, returning `'fallback'` if none match.
+ *
+ * @param {ChatRequestInterface} request - Incoming chat request including message and context ids.
+ * @param {ConversationDataInterface} data - Conversation data containing topics and options.
+ * @returns {Promise<MatchResultType>} Resolved match result indicating safety, topic, or fallback.
  *
  * Side Effects: None.
  *

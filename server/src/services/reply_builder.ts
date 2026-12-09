@@ -21,11 +21,16 @@ import type {MatchResultType} from "./matching/match_pipeline.ts";
 import {SAFETY_MESSAGE} from "../data/safety.ts";
 
 /**
- * Builds the response for a match result: the safety message, one of the topic's replies, or a
- * fallback reply. A topic id missing from the data gets a fallback instead of crashing; matchers
- * only return real ids, so this is a safeguard.
+ * Converts a `MatchResultType` into a `ChatResponseInterface` containing safety, topic, or
+ * fallback messages. If a matched `topicId` is missing from `data.topics`, falls back to fallback
+ * replies rather than throwing.
  *
- * Side Effects: random choice, reads the clock (Date.now) for message IDs.
+ * @param {MatchResultType} result - Output produced by `matchMessage`.
+ * @param {ConversationDataInterface} data - Loaded conversation topics and fallback replies.
+ * @param {ChatRequestInterface} request - Request containing recent reply ids for variant selection.
+ * @returns {Promise<ChatResponseInterface>} Response payload containing generated messages.
+ *
+ * Side Effects: Uses `Math.random()` for reply selection and `Date.now()` for message IDs.
  *
  * How to use:
  * const result = await matchMessage(request, data);
@@ -51,9 +56,14 @@ export async function buildReply(
 }
 
 /**
- * Picks a fallback reply and turns it into messages with no topic.
+ * Selects a reply variant from `data.fallbacks` and formats its parts as Freddie messages with
+ * `topicId` set to `undefined`.
  *
- * Side Effects: random choice, reads the clock (Date.now) for message IDs.
+ * @param {ConversationDataInterface} data - Conversation data providing fallback replies.
+ * @param {ChatRequestInterface} request - Request carrying `recentReplyIds` to avoid repeats.
+ * @returns {ReadonlyArray<MessageType>} Generated fallback messages.
+ *
+ * Side Effects: Uses `Math.random()` for reply selection and `Date.now()` for message IDs.
  *
  * How to use:
  * return {messages: buildFallbackMessages(data, request)};
@@ -67,11 +77,14 @@ function buildFallbackMessages(
 }
 
 /**
- * Picks one reply variant, avoiding any in recentReplyIds. If every variant was used recently,
- * picks from the full list instead. The pick is random rather than "first unused", because the
- * client does not send recentReplyIds yet and "first" would give the same reply every time.
+ * Picks one reply variant at random from variants not listed in `recentReplyIds`. If all variants
+ * have already been used recently, falls back to choosing randomly across all `replies`.
  *
- * Side Effects: random choice.
+ * @param {ReadonlyArray<ReplyInterface>} replies - Candidate reply variants to choose from.
+ * @param {ReadonlyArray<string>} recentReplyIds - Reply ids used recently in the conversation.
+ * @returns {ReplyInterface} Selected reply variant.
+ *
+ * Side Effects: Calls `Math.random()` to pick an element.
  *
  * How to use:
  * const reply = pickReply(topic.replies, request.recentReplyIds);
@@ -86,10 +99,14 @@ function pickReply(
 }
 
 /**
- * Turns one reply into one Freddie message per part. Every bubble shares the topicId and the
- * reply's id as replyId. topicId is undefined for fallbacks.
+ * Maps each text part of a chosen `ReplyInterface` into its own `'freddie'` `MessageType` bubble,
+ * sharing the same `topicId` and `reply.id` (`replyId`).
  *
- * Side Effects: reads the clock (Date.now) for message IDs.
+ * @param {ReplyInterface} reply - Chosen reply variant containing text `parts` and `id`.
+ * @param {string | undefined} topicId - Matched topic id, or `undefined` when building a fallback.
+ * @returns {ReadonlyArray<MessageType>} Array of `'freddie'` message bubbles.
+ *
+ * Side Effects: Calls `Date.now()` when assigning message IDs.
  *
  * How to use:
  * const messages = createReplyMessages(reply, 'hello');
@@ -108,9 +125,11 @@ function createReplyMessages(
 }
 
 /**
- * Returns the fixed safety message as a single info message.
+ * Creates a single `'info'` message containing `SAFETY_MESSAGE`.
  *
- * Side Effects: reads the clock (Date.now) for the message ID.
+ * @returns {ReadonlyArray<MessageType>} Single-element array holding the safety message.
+ *
+ * Side Effects: Calls `Date.now()` for the message ID.
  *
  * How to use:
  * return {messages: createSafetyMessages()};

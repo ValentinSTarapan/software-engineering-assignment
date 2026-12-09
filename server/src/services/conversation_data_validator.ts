@@ -9,11 +9,21 @@
  * Requirements: R-CON-2, R-SEC-4
  */
 
-import {type ConversationDataInterface, ErrorRecord, findRepeatedValues, type ReplyInterface, topicExists, type TopicInterface} from "group-4-shared";
+import {
+	type ConversationDataInterface,
+	ErrorRecord,
+	findRepeatedValues,
+	type ReplyInterface,
+	topicExists,
+	type TopicInterface,
+} from 'group-4-shared';
 
 /**
- * Runs every check on the conversation data. Returns the data unchanged if it passes, or one
- * ErrorRecord listing every problem found, separated by semicolons.
+ * Runs every structural and reference check on the conversation data. Returns the original data
+ * unchanged when valid, or a single ErrorRecord joining every validation error with `; `.
+ *
+ * @param {ConversationDataInterface} data - Combined conversation metadata and topics to validate.
+ * @returns {Promise<ConversationDataInterface | ErrorRecord>} Validated data or an ErrorRecord with all failures.
  *
  * Side Effects: None.
  *
@@ -21,25 +31,31 @@ import {type ConversationDataInterface, ErrorRecord, findRepeatedValues, type Re
  * const result = await validateConversationData(data);
  * if (result instanceof ErrorRecord) { ... }
  */
-export async function validateConversationData(data: ConversationDataInterface): Promise<ConversationDataInterface | ErrorRecord> {
-    const problems: ReadonlyArray<string> = [
-        ...checkTopicReplies(data),
-        ...checkFallbackReplies(data),
-        ...checkStarterTargets(data),
-        ...checkTopicReferences(data),
-        ...checkOptionCounts(data),
-        ...findSharedKeywords(data),
-        ...checkStarterPrompts(data),
-        ...checkFollowUpPrompts(data),
-    ];
-    if (problems.length > 0) {
-        return new ErrorRecord(`Conversation data failed validation. ${problems.join('; ')}`);
-    }
-    return data;
+export async function validateConversationData(
+	data: ConversationDataInterface,
+): Promise<ConversationDataInterface | ErrorRecord> {
+	const problems: ReadonlyArray<string> = [
+		...checkTopicReplies(data),
+		...checkFallbackReplies(data),
+		...checkStarterTargets(data),
+		...checkTopicReferences(data),
+		...checkOptionCounts(data),
+		...findSharedKeywords(data),
+		...checkStarterPrompts(data),
+		...checkFollowUpPrompts(data),
+	];
+	if (problems.length > 0) {
+		return new ErrorRecord(`Conversation data failed validation. ${problems.join('; ')}`);
+	}
+	return data;
 }
 
 /**
- * Checks every topic's replies, using the topic's id as the expected reply id prefix.
+ * Validates the reply list of every topic in `data.topics`, requiring each reply id to use its
+ * own `topicId` prefix.
+ *
+ * @param {ConversationDataInterface} data - Conversation data containing topics to inspect.
+ * @returns {ReadonlyArray<string>} Validation error messages for topic replies.
  *
  * Side Effects: None.
  *
@@ -47,13 +63,17 @@ export async function validateConversationData(data: ConversationDataInterface):
  * const problems = checkTopicReplies(data);
  */
 function checkTopicReplies(data: ConversationDataInterface): ReadonlyArray<string> {
-    return Object.entries(data.topics).flatMap(([topicId, topic]) => {
-        return checkReplyList(topic.replies, topicId);
-    });
+	return Object.entries(data.topics).flatMap(([topicId, topic]) => {
+		return checkReplyList(topic.replies, topicId);
+	});
 }
 
 /**
- * Checks the fallback replies, which must have ids of the form fallback.number.
+ * Validates `data.fallbacks`, requiring every fallback reply id to follow the `fallback.<number>`
+ * format.
+ *
+ * @param {ConversationDataInterface} data - Conversation data containing fallback replies.
+ * @returns {ReadonlyArray<string>} Validation error messages for fallback replies.
  *
  * Side Effects: None.
  *
@@ -61,12 +81,16 @@ function checkTopicReplies(data: ConversationDataInterface): ReadonlyArray<strin
  * const problems = checkFallbackReplies(data);
  */
 function checkFallbackReplies(data: ConversationDataInterface): ReadonlyArray<string> {
-    return checkReplyList(data.fallbacks, 'fallback');
+	return checkReplyList(data.fallbacks, 'fallback');
 }
 
 /**
- * Finds reply ids used more than once within one list of replies. Together with the prefix check,
- * this makes every reply id unique across all the data.
+ * Finds reply ids that appear more than once within a single reply list. Combined with prefix
+ * checks, this keeps reply ids unique across the conversation dataset.
+ *
+ * @param {ReadonlyArray<ReplyInterface>} replies - Reply variants within a single topic or fallback list.
+ * @param {string} prefix - Expected id prefix (topic id or `'fallback'`) used in error messages.
+ * @returns {ReadonlyArray<string>} Error messages for duplicate reply ids in the list.
  *
  * Side Effects: None.
  *
@@ -74,13 +98,17 @@ function checkFallbackReplies(data: ConversationDataInterface): ReadonlyArray<st
  * const problems = findDuplicateReplyIds(topic.replies, 'hello');
  */
 function findDuplicateReplyIds(replies: ReadonlyArray<ReplyInterface>, prefix: string): ReadonlyArray<string> {
-    const duplicates = findRepeatedValues(replies.map(reply => reply.id));
-    return duplicates.map(replyId => `${prefix}: reply id '${replyId}' is used more than once`);
+	const duplicates = findRepeatedValues(replies.map((reply) => reply.id));
+	return duplicates.map((replyId) => `${prefix}: reply id '${replyId}' is used more than once`);
 }
 
 /**
- * Checks one list of replies: that it isn't empty, has no duplicate ids, and that every reply has a
- * correctly prefixed id and no empty parts.
+ * Validates a reply list: ensures it is non-empty, has no duplicate reply ids, and that every reply
+ * matches `<prefix>.<digits>` and contains non-empty text parts.
+ *
+ * @param {ReadonlyArray<ReplyInterface>} replies - Reply variants to check.
+ * @param {string} prefix - Expected id prefix for every reply in the list.
+ * @returns {ReadonlyArray<string>} All validation error messages found for the list.
  *
  * Side Effects: None.
  *
@@ -88,16 +116,20 @@ function findDuplicateReplyIds(replies: ReadonlyArray<ReplyInterface>, prefix: s
  * const problems = checkReplyList(topic.replies, 'hello');
  */
 function checkReplyList(replies: ReadonlyArray<ReplyInterface>, prefix: string): ReadonlyArray<string> {
-    if (replies.length === 0) return [`${prefix}: has no replies`];
+	if (replies.length === 0) return [`${prefix}: has no replies`];
 
-    return [
-        ...findDuplicateReplyIds(replies, prefix),
-        ...replies.flatMap(reply => [...checkReplyId(reply.id, prefix), ...checkReplyParts(reply)]),
-    ];
+	return [
+		...findDuplicateReplyIds(replies, prefix),
+		...replies.flatMap((reply) => [...checkReplyId(reply.id, prefix), ...checkReplyParts(reply)]),
+	];
 }
 
 /**
- * Checks a reply id is exactly the prefix, a dot, then a number, e.g. hello.1.
+ * Verifies that a reply id matches `^<prefix>\.\d+$` (for example `hello.1`).
+ *
+ * @param {string} replyId - Reply identifier to validate.
+ * @param {string} prefix - Expected prefix before the dot and numeric index.
+ * @returns {ReadonlyArray<string>} Error message if the format does not match, otherwise `[]`.
  *
  * Side Effects: None.
  *
@@ -105,12 +137,15 @@ function checkReplyList(replies: ReadonlyArray<ReplyInterface>, prefix: string):
  * const problems = checkReplyId('hello.1', 'hello');
  */
 function checkReplyId(replyId: string, prefix: string): ReadonlyArray<string> {
-    const pattern = new RegExp(`^${prefix}\\.\\d+$`);
-    return (pattern.test(replyId) ? [] : [`reply '${replyId}': id should look like '${prefix}.<number>'`]);
+	const pattern = new RegExp(`^${prefix}\\.\\d+$`);
+	return pattern.test(replyId) ? [] : [`reply '${replyId}': id should look like '${prefix}.<number>'`];
 }
 
 /**
- * Checks a reply has at least one part and that no part is blank.
+ * Verifies that a reply contains at least one bubble part and that no part is empty or whitespace-only.
+ *
+ * @param {ReplyInterface} reply - Reply object whose `parts` array is checked.
+ * @returns {ReadonlyArray<string>} Error messages for missing or blank reply parts.
  *
  * Side Effects: None.
  *
@@ -118,17 +153,20 @@ function checkReplyId(replyId: string, prefix: string): ReadonlyArray<string> {
  * const problems = checkReplyParts(reply);
  */
 function checkReplyParts(reply: ReplyInterface): ReadonlyArray<string> {
-    if (reply.parts.length === 0) {
-        return [`${reply.id} has no parts`];
-    }
-    if (reply.parts.some(part => part.trim().length === 0)) {
-        return [`${reply.id} has an empty part.`];
-    }
-    return [];
+	if (reply.parts.length === 0) {
+		return [`${reply.id} has no parts`];
+	}
+	if (reply.parts.some((part) => part.trim().length === 0)) {
+		return [`${reply.id} has an empty part.`];
+	}
+	return [];
 }
 
 /**
- * Checks every starter names a topic that exists.
+ * Verifies that every topic id listed in `data.starters` exists in `data.topics`.
+ *
+ * @param {ConversationDataInterface} data - Conversation data containing starters and topics.
+ * @returns {ReadonlyArray<string>} Error messages for starter ids pointing to missing topics.
  *
  * Side Effects: None.
  *
@@ -136,12 +174,17 @@ function checkReplyParts(reply: ReplyInterface): ReadonlyArray<string> {
  * const problems = checkStarterTargets(data);
  */
 function checkStarterTargets(data: ConversationDataInterface): ReadonlyArray<string> {
-    return data.starters.flatMap(starterId =>
-        topicExists(starterId, data) ? [] : [`starter ${starterId}: no topic with that id`]);
+	return data.starters.flatMap((starterId) =>
+		topicExists(starterId, data) ? [] : [`starter ${starterId}: no topic with that id`],
+	);
 }
 
 /**
- * Checks every topic's options and follow-ups point to topics that exist.
+ * Checks that all `options[].next` and `followUps` topic references across all topics point to
+ * existing entries in `data.topics`.
+ *
+ * @param {ConversationDataInterface} data - Conversation data containing all topics.
+ * @returns {ReadonlyArray<string>} Combined option and follow-up reference error messages.
  *
  * Side Effects: None.
  *
@@ -149,41 +192,66 @@ function checkStarterTargets(data: ConversationDataInterface): ReadonlyArray<str
  * const problems = checkTopicReferences(data);
  */
 function checkTopicReferences(data: ConversationDataInterface): ReadonlyArray<string> {
-    return Object.entries(data.topics).flatMap(([topicId, topic]) => [
-        ...checkOptionTargets(topicId, topic, data),
-        ...checkFollowUpTargets(topicId, topic, data),
-    ]);
+	return Object.entries(data.topics).flatMap(([topicId, topic]) => [
+		...checkOptionTargets(topicId, topic, data),
+		...checkFollowUpTargets(topicId, topic, data),
+	]);
 }
 
 /**
- * Checks each of a topic's options has a next topic that exists.
+ * Verifies that each option's `next` field on a topic references an existing topic id.
+ *
+ * @param {string} topicId - Id of the topic owning the options.
+ * @param {TopicInterface} topic - Topic definition whose `options` are inspected.
+ * @param {ConversationDataInterface} data - Full conversation data used to check target existence.
+ * @returns {ReadonlyArray<string>} Error messages for options targeting missing topics.
  *
  * Side Effects: None.
  *
  * How to use:
  * const problems = checkOptionTargets('favourite_song', topic, data);
  */
-function checkOptionTargets(topicId: string, topic: TopicInterface, data: ConversationDataInterface): ReadonlyArray<string> {
-    return (topic.options ?? []).flatMap(option =>
-        topicExists(option.next, data) ? [] : [`${topicId}: option ${option.label} points to missing topic ${option.next}`]);
+function checkOptionTargets(
+	topicId: string,
+	topic: TopicInterface,
+	data: ConversationDataInterface,
+): ReadonlyArray<string> {
+	return (topic.options ?? []).flatMap((option) =>
+		topicExists(option.next, data)
+			? []
+			: [`${topicId}: option ${option.label} points to missing topic ${option.next}`],
+	);
 }
 
 /**
- * Checks each of a topic's follow-ups names a topic that exists.
+ * Verifies that each follow-up topic id on a topic exists in `data.topics`.
+ *
+ * @param {string} topicId - Id of the topic owning the follow-ups.
+ * @param {TopicInterface} topic - Topic definition whose `followUps` are inspected.
+ * @param {ConversationDataInterface} data - Full conversation data used to check target existence.
+ * @returns {ReadonlyArray<string>} Error messages for follow-ups targeting missing topics.
  *
  * Side Effects: None.
  *
  * How to use:
  * const problems = checkFollowUpTargets('hello', topic, data);
  */
-function checkFollowUpTargets(topicId: string, topic: TopicInterface, data: ConversationDataInterface): ReadonlyArray<string> {
-    return (topic.followUps ?? []).flatMap(followUpId =>
-        topicExists(followUpId, data) ? [] : [`${topicId}: follow-up ${followUpId} points to missing topic`]);
+function checkFollowUpTargets(
+	topicId: string,
+	topic: TopicInterface,
+	data: ConversationDataInterface,
+): ReadonlyArray<string> {
+	return (topic.followUps ?? []).flatMap((followUpId) =>
+		topicExists(followUpId, data) ? [] : [`${topicId}: follow-up ${followUpId} points to missing topic`],
+	);
 }
 
 /**
- * Checks every topic that has options has between two and four of them. Topics without options
- * are fine.
+ * Checks that any topic defining `options` has between 2 and 4 options inclusive. Topics with
+ * `undefined` options pass without error.
+ *
+ * @param {ConversationDataInterface} data - Conversation data containing topics to check.
+ * @returns {ReadonlyArray<string>} Error messages for topics outside the 2–4 option range.
  *
  * Side Effects: None.
  *
@@ -191,17 +259,20 @@ function checkFollowUpTargets(topicId: string, topic: TopicInterface, data: Conv
  * const problems = checkOptionCounts(data);
  */
 function checkOptionCounts(data: ConversationDataInterface): ReadonlyArray<string> {
-    return Object.entries(data.topics).flatMap(([topicId, topic]) => {
-        const count = topic.options?.length;
-        if (count === undefined) return [];
-        if (count >= 2 && count <= 4) return [];
-        return [`topic ${topicId} has ${count} options. Needs 2-4 options.`];
-    });
+	return Object.entries(data.topics).flatMap(([topicId, topic]) => {
+		const count = topic.options?.length;
+		if (count === undefined) return [];
+		if (count >= 2 && count <= 4) return [];
+		return [`topic ${topicId} has ${count} options. Needs 2-4 options.`];
+	});
 }
 
 /**
- * Finds keywords that belong to more than one topic, ignoring case and surrounding spaces, and
- * names the topics that share each one.
+ * Detects keywords shared across multiple topics after trimming and lowercasing (deduplicated per
+ * topic first so a topic repeating its own keyword is not flagged as shared).
+ *
+ * @param {ConversationDataInterface} data - Conversation data containing topics and keywords.
+ * @returns {ReadonlyArray<string>} Error messages listing shared keywords and their owning topic ids.
  *
  * Side Effects: None.
  *
@@ -209,38 +280,48 @@ function checkOptionCounts(data: ConversationDataInterface): ReadonlyArray<strin
  * const problems = findSharedKeywords(data);
  */
 function findSharedKeywords(data: ConversationDataInterface): ReadonlyArray<string> {
-    const topicKeywords = Object.entries(data.topics).map(([topicId, topic]) => ({
-        topicId,
-        keywords: Array.from(new Set(topic.keywords.map(keyword => keyword.trim().toLowerCase())))
-    }));
-    const sharedKeywords = findRepeatedValues(topicKeywords.flatMap(entry => entry.keywords));
+	const topicKeywords = Object.entries(data.topics).map(([topicId, topic]) => ({
+		topicId,
+		keywords: Array.from(new Set(topic.keywords.map((keyword) => keyword.trim().toLowerCase()))),
+	}));
+	const sharedKeywords = findRepeatedValues(topicKeywords.flatMap((entry) => entry.keywords));
 
-    return sharedKeywords.map(keyword => {
-        const owners = topicKeywords
-            .filter(entry => entry.keywords.includes(keyword))
-            .map(entry => entry.topicId);
-        return `keyword '${keyword}' is shared by topics: ${owners.join(', ')}`;
-    });
+	return sharedKeywords.map((keyword) => {
+		const owners = topicKeywords.filter((entry) => entry.keywords.includes(keyword)).map((entry) => entry.topicId);
+		return `keyword '${keyword}' is shared by topics: ${owners.join(', ')}`;
+	});
 }
 
 /**
- * Checks that a topic shown as a button has a non-blank prompt for the button's text. Skips topics
- * that don't exist, since checkStarterTargets and checkFollowUpTargets already report those.
+ * Checks that an existing target topic defines a non-blank `prompt` for button display. Missing
+ * topics are skipped here because target existence is checked separately.
+ *
+ * @param {string} targetId - Topic id expected to have a prompt.
+ * @param {string} source - Label describing where the reference came from (starter or follow-up).
+ * @param {ConversationDataInterface} data - Conversation data containing target topics.
+ * @returns {ReadonlyArray<string>} Error message if the existing topic lacks a non-blank prompt.
  *
  * Side Effects: None.
  *
  * How to use:
  * const problems = checkTargetHasPrompt('introduction', 'starter', data);
  */
-function checkTargetHasPrompt(targetId: string, source: string, data: ConversationDataInterface): ReadonlyArray<string> {
-    if (!topicExists(targetId, data)) return [];
-    const prompt = data.topics[targetId]?.prompt;
-    if (prompt !== undefined && prompt.trim().length > 0) return [];
-    return [`${source} points to topic ${targetId}, which has no prompt`];
+function checkTargetHasPrompt(
+	targetId: string,
+	source: string,
+	data: ConversationDataInterface,
+): ReadonlyArray<string> {
+	if (!topicExists(targetId, data)) return [];
+	const prompt = data.topics[targetId]?.prompt;
+	if (prompt !== undefined && prompt.trim().length > 0) return [];
+	return [`${source} points to topic ${targetId}, which has no prompt`];
 }
 
 /**
- * Checks every starter topic has a prompt for its button.
+ * Checks that every existing starter topic has a non-blank `prompt`.
+ *
+ * @param {ConversationDataInterface} data - Conversation data containing starters and topics.
+ * @returns {ReadonlyArray<string>} Error messages for starters pointing to promptless topics.
  *
  * Side Effects: None.
  *
@@ -248,11 +329,14 @@ function checkTargetHasPrompt(targetId: string, source: string, data: Conversati
  * const problems = checkStarterPrompts(data);
  */
 function checkStarterPrompts(data: ConversationDataInterface): ReadonlyArray<string> {
-    return data.starters.flatMap(starterId => checkTargetHasPrompt(starterId, 'starter', data));
+	return data.starters.flatMap((starterId) => checkTargetHasPrompt(starterId, 'starter', data));
 }
 
 /**
- * Checks every follow-up target has a prompt for its button.
+ * Checks that every existing follow-up target topic has a non-blank `prompt`.
+ *
+ * @param {ConversationDataInterface} data - Conversation data containing topics and follow-ups.
+ * @returns {ReadonlyArray<string>} Error messages for follow-ups pointing to promptless topics.
  *
  * Side Effects: None.
  *
@@ -260,7 +344,9 @@ function checkStarterPrompts(data: ConversationDataInterface): ReadonlyArray<str
  * const problems = checkFollowUpPrompts(data);
  */
 function checkFollowUpPrompts(data: ConversationDataInterface): ReadonlyArray<string> {
-    return Object.entries(data.topics).flatMap(([topicId, topic]) =>
-        (topic.followUps ?? []).flatMap(followUpId =>
-            checkTargetHasPrompt(followUpId, `topic '${topicId}' follow-up`, data)));
+	return Object.entries(data.topics).flatMap(([topicId, topic]) =>
+		(topic.followUps ?? []).flatMap((followUpId) =>
+			checkTargetHasPrompt(followUpId, `topic '${topicId}' follow-up`, data),
+		),
+	);
 }

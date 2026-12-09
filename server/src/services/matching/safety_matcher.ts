@@ -11,8 +11,11 @@ import {SAFETY_PHRASES} from "../../data/safety.ts";
 import {containsPhrase} from "../../helpers/phrase_helpers.ts";
 
 /**
- * Checks whether the message contains any of the safety phrases as whole words. Song lyrics are
- * deliberately not excepted, and there is no typo tolerance, so a match is always a real phrase.
+ * Checks whether `message` contains any phrase from `SAFETY_PHRASES` as a whole phrase, with no
+ * typo tolerance and no song-lyric exceptions.
+ *
+ * @param {string} message - User message text to evaluate for safety concerns.
+ * @returns {boolean} `true` if a safety phrase is found in `message`.
  *
  * Side Effects: None.
  *

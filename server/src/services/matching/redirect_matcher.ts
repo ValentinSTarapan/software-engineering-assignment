@@ -18,6 +18,10 @@ import {containsPhrase} from "../../helpers/phrase_helpers.ts";
  * id of the first Redirect-level topic whose keywords appear in the message, or undefined if none
  * do. All matching is whole words, with no typo tolerance.
  *
+ * @param {string} message - User message text to check.
+ * @param {ConversationDataInterface} data - Conversation data containing topics to inspect.
+ * @returns {string | undefined} Redirect topic id if matched, or `undefined` otherwise.
+ *
  * Side Effects: None.
  *
  * How to use:
@@ -33,7 +37,10 @@ export function findRedirectMatch(message: string, data: ConversationDataInterfa
 }
 
 /**
- * Checks whether the message contains any word from the offensive word list.
+ * Checks whether `message` contains any whole-phrase match from `OFFENSIVE_WORDS`.
+ *
+ * @param {string} message - User message text to check.
+ * @returns {boolean} `true` if any offensive word appears in `message`.
  *
  * Side Effects: None.
  *
@@ -45,7 +52,12 @@ function containsOffensiveWord(message: string): boolean {
 }
 
 /**
- * Checks whether the topic is Redirect-level and one of its keywords appears in the message.
+ * Checks whether `topic` has `level === 'redirect'` and at least one of its keywords matches
+ * `message` as a whole phrase.
+ *
+ * @param {string} message - User message text to check.
+ * @param {TopicInterface} topic - Candidate topic definition.
+ * @returns {boolean} `true` if the topic is a redirect topic and matches `message`.
  *
  * Side Effects: None.
  *
