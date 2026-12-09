@@ -1,7 +1,7 @@
 /**
-- @file index.ts
-- @author Toby Gore + Sorin Tarapan
-- AI: 0%
+ * @file index.ts
+ * @author Toby Gore + Sorin Tarapan
+ * @AI: 10% - JSDocs on the Freddie database types drafted with Claude and reviewed by the authors; no AI-written logic
  */
 
 export * from './chat_types.js';
@@ -27,6 +27,7 @@ export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageT
  * Default port used for the local development server.
  */
 export const PORT = 5172;
+export const replyWaitTime = 3000;
 
 /**
  * True when running in a browser context on localhost or 127.0.0.1.
@@ -46,5 +47,6 @@ export const SERVER_URL = isLocal ? `http://localhost:${PORT}` : `https://server
  */
 export class APIRoutes {
 	static readonly SEND_MESSAGE = '/api/messages/send';
+	static readonly HEALTH = '/api/health/check';
 	static readonly ROOT = '/';
 }
