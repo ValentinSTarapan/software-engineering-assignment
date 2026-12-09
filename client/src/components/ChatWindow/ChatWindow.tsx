@@ -48,6 +48,10 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 	const messageViewRef = useRef<HTMLDivElement | null>(null);
 	const bottomRef = useRef<HTMLDivElement | null>(null);
 
+	/**
+	 * Smoothly scrolls the message container to the bottom after new messages render,
+	 * scheduling across two animation frames and cleaning up pending frames on update/unmount.
+	 */
 	useEffect(() => {
 		let raf1 = 0;
 		let raf2 = 0;

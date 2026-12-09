@@ -10,10 +10,23 @@ import { MessageTypeSender, type MessageType } from '../../../../shared/src/inde
 import placeholderImage from '../../assets/placeholder_img.png';
 import { LinkMessage } from '../LinkMessage/LinkMessage';
 
+/**
+ * Properties required by the Message component.
+ * @interface MessageProps
+ * @property {MessageType} message - The chat message data to display.
+ */
 interface MessageProps {
 	message: MessageType;
 }
 
+/**
+ * Render a single chat message based on its sender type (text bubble, audio player with optional
+ * transcript, image bubble, or link card).
+ * @param {MessageProps} props - The properties passed to the component.
+ * @param {MessageType} props.message - The chat message data to display.
+ * @returns {ReactElement} The rendered message element.
+ * @export
+ */
 export function Message({ message }: MessageProps): ReactElement {
 	switch (message.sender) {
 		case MessageTypeSender.Freddie:

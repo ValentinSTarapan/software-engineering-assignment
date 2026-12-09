@@ -9,12 +9,28 @@ import './MessageView.scss';
 import { Message } from '../Message/Message';
 import { type MessageType } from '../../../../shared/src/index';
 
+/**
+ * Properties required by the MessageView component.
+ * @interface MessageViewProps
+ * @property {MessageType[]} messages - Ordered list of chat messages to render.
+ * @property {RefObject<HTMLDivElement | null>} [containerRef] - Optional ref to the scrollable message container.
+ * @property {RefObject<HTMLDivElement | null>} [bottomRef] - Optional ref to an anchor element at the bottom of the list.
+ */
 interface MessageViewProps {
 	messages: MessageType[];
 	containerRef?: RefObject<HTMLDivElement | null>;
 	bottomRef?: RefObject<HTMLDivElement | null>;
 }
 
+/**
+ * Render the list of conversation messages inside the message view container.
+ * @param {MessageViewProps} props - The properties passed to the component.
+ * @param {MessageType[]} props.messages - Ordered list of chat messages to render.
+ * @param {RefObject<HTMLDivElement | null>} [props.containerRef] - Optional ref to the scrollable message container.
+ * @param {RefObject<HTMLDivElement | null>} [props.bottomRef] - Optional ref to an anchor element at the bottom of the list.
+ * @returns {ReactElement} The rendered message list container.
+ * @export
+ */
 export function MessageView({ messages, containerRef, bottomRef }: MessageViewProps): ReactElement {
 	return (
 		<div

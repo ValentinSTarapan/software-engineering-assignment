@@ -9,10 +9,22 @@ import { useState, type ReactElement } from 'react';
 import './LinkMessage.scss';
 import { type MessageType } from '../../../../shared/src/index';
 
+/**
+ * Properties required by the LinkMessage component.
+ * @interface MessageProps
+ * @property {MessageType} message - The message containing link text and optional URL (`media-src`).
+ */
 interface MessageProps {
 	message: MessageType;
 }
 
+/**
+ * Render a link card message with an external link header and an optional toggleable iframe preview.
+ * @param {MessageProps} props - The properties passed to the component.
+ * @param {MessageType} props.message - The message containing link text and optional URL (`media-src`).
+ * @returns {ReactElement} The rendered link message card.
+ * @export
+ */
 export function LinkMessage({ message }: MessageProps): ReactElement {
 	const [showEmbed, setShowEmbed] = useState<boolean>(false);
 	const url = message['media-src'] ?? '#';
