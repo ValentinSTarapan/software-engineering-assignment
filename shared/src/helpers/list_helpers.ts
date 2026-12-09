@@ -5,7 +5,11 @@
  */
 
 /**
- * Finds the values that appear more than once in a list. Each repeated value is listed once.
+ * Returns each string in `values` that occurs more than once, deduplicated so every repeated
+ * value appears once in the returned array.
+ *
+ * @param {ReadonlyArray<string>} values - Input list of strings to scan for duplicates.
+ * @returns {ReadonlyArray<string>} Unique list of strings that appeared at least twice.
  *
  * Side Effects: None.
  *
@@ -14,7 +18,7 @@
  * returns ['a']
  */
 export function findRepeatedValues(values: ReadonlyArray<string>): ReadonlyArray<string> {
-    const repeatValues: ReadonlyArray<string> = values.filter((value, index) => index !== values.indexOf(value));
-    const uniqueRepeatValues: ReadonlySet<string> = new Set(repeatValues);
-    return Array.from(uniqueRepeatValues);
+	const repeatValues: ReadonlyArray<string> = values.filter((value, index) => index !== values.indexOf(value));
+	const uniqueRepeatValues: ReadonlySet<string> = new Set(repeatValues);
+	return Array.from(uniqueRepeatValues);
 }

@@ -5,8 +5,8 @@
  */
 
 /**
- * A failure returned in place of a result, since the team's rules say functions return errors
- * rather than throw them. Callers check for it with instanceof.
+ * Represents a structured error result returned instead of throwing an exception, following the
+ * project's return-error convention so callers can check `result instanceof ErrorRecord`.
  *
  * Side Effects: None.
  *
@@ -15,8 +15,8 @@
  * if (result instanceof ErrorRecord) { ... }
  */
 export class ErrorRecord {
-    public readonly message: string;
-    constructor(message: string) {
-        this.message = message;
-    }
+	public readonly message: string;
+	constructor(message: string) {
+		this.message = message;
+	}
 }

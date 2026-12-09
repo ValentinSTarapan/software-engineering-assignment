@@ -10,7 +10,7 @@
  */
 
 /**
- * An optional sound or image attached to a reply.
+ * Optional sound or image asset associated with a reply variant.
  *
  * Side Effects: None. Type only.
  *
@@ -18,13 +18,13 @@
  * const media: MediaInterface = {type: 'sound', src: '/audio/hello.mp3'};
  */
 export interface MediaInterface {
-    readonly type: 'sound' | 'image';
-    readonly src: string;
+	readonly type: 'sound' | 'image';
+	readonly src: string;
 }
 
 /**
- * How carefully a topic must be handled, from sensitive_topics.md. Safety and redirect topics are
- * picked up by their own matching stages before ordinary keyword matching.
+ * Sensitivity/handling tier for a topic from `sensitive_topics.md`. Safety and redirect topics
+ * are handled in dedicated matcher stages ahead of standard keyword matching.
  *
  * Side Effects: None. Type only.
  *
@@ -34,8 +34,9 @@ export interface MediaInterface {
 export type HandlingLevelType = 'open' | 'careful' | 'redirect' | 'safety';
 
 /**
- * One variant of something Freddie can say. Each entry in parts is shown as a separate chat bubble,
- * in order. The id has the form topicId.number (or fallback.number) and is shared by all its bubbles.
+ * Single reply variant for a topic or fallback list. Each string in `parts` renders as an
+ * ordered chat bubble, and `id` (`<topicId>.<number>` or `fallback.<number>`) identifies the
+ * variant across all bubbles generated from it.
  *
  * Side Effects: None. Type only.
  *
@@ -43,15 +44,15 @@ export type HandlingLevelType = 'open' | 'careful' | 'redirect' | 'safety';
  * const reply: ReplyInterface = {id: 'hello.1', parts: ['Hello darling!', 'Ask me anything.']};
  */
 export interface ReplyInterface {
-    readonly id: string;
-    readonly parts: ReadonlyArray<string>;
-    readonly song?: string;
-    readonly media?: MediaInterface;
+	readonly id: string;
+	readonly parts: ReadonlyArray<string>;
+	readonly song?: string;
+	readonly media?: MediaInterface;
 }
 
 /**
- * A button offered when Freddie asks a question. Tapping it sends the label as the user's message;
- * typing the label or one of the keywords counts as the same answer. next is the topic id to go to.
+ * Interactive answer choice offered when Freddie asks a question. Selecting `label` or matching
+ * `label` or `keywords` in user text routes to the target topic in `next`.
  *
  * Side Effects: None. Type only.
  *
@@ -59,15 +60,15 @@ export interface ReplyInterface {
  * const option: AnswerOptionInterface = {label: 'Radio Ga Ga', keywords: ['gaga'], next: 'gaga'};
  */
 export interface AnswerOptionInterface {
-    readonly label: string;
-    readonly keywords?: ReadonlyArray<string>;
-    readonly next: string;
+	readonly label: string;
+	readonly keywords?: ReadonlyArray<string>;
+	readonly next: string;
 }
 
 /**
- * One thing Freddie can talk about. Its id is its key in the topics record. keywords select it
- * (empty means it is only reachable through an option), prompt is the text shown on a starter or
- * follow-up button, and sources point into the research and are never sent to the client.
+ * Definition of a single conversation topic keyed by its topic id in `topics`. Empty `keywords`
+ * means the topic is only entered via an option or redirect, `prompt` provides button text for
+ * starters/follow-ups, and `sources` holds research citations kept server-side.
  *
  * Side Effects: None. Type only.
  *
@@ -75,19 +76,19 @@ export interface AnswerOptionInterface {
  * const topics: TopicFileInterface = {hello: {level: 'open', keywords: ['hello'], replies: [...], sources: [...]}};
  */
 export interface TopicInterface {
-    readonly level: HandlingLevelType;
-    readonly prompt?: string;
-    readonly keywords: ReadonlyArray<string>;
-    readonly replies: ReadonlyArray<ReplyInterface>;
-    readonly options?: ReadonlyArray<AnswerOptionInterface>;
-    readonly followUps?: ReadonlyArray<string>;
-    readonly infoNote?: string;
-    readonly sources: ReadonlyArray<string>;
+	readonly level: HandlingLevelType;
+	readonly prompt?: string;
+	readonly keywords: ReadonlyArray<string>;
+	readonly replies: ReadonlyArray<ReplyInterface>;
+	readonly options?: ReadonlyArray<AnswerOptionInterface>;
+	readonly followUps?: ReadonlyArray<string>;
+	readonly infoNote?: string;
+	readonly sources: ReadonlyArray<string>;
 }
 
 /**
- * All of Freddie's conversation data in one object: the meta file merged with every topic file.
- * This is what the validator checks at startup and what the matchers read from.
+ * Complete merged conversation dataset containing metadata (`version`, `starters`, `fallbacks`)
+ * and all `topics` keyed by topic id, used for startup validation and runtime matching.
  *
  * Side Effects: None. Type only.
  *
@@ -95,14 +96,15 @@ export interface TopicInterface {
  * const data = await createConversationData(CONVERSATION_META, TOPIC_FILES);
  */
 export interface ConversationDataInterface {
-    readonly version: 1;
-    readonly starters: ReadonlyArray<string>;
-    readonly fallbacks: ReadonlyArray<ReplyInterface>;
-    readonly topics: Readonly<Record<string, TopicInterface>>;
+	readonly version: 1;
+	readonly starters: ReadonlyArray<string>;
+	readonly fallbacks: ReadonlyArray<ReplyInterface>;
+	readonly topics: Readonly<Record<string, TopicInterface>>;
 }
 
 /**
- * The shape of meta.ts: everything in the conversation data except the topics.
+ * Shape of conversation metadata (`meta.ts`), consisting of `ConversationDataInterface`
+ * without the merged `topics` map.
  *
  * Side Effects: None. Type only.
  *
@@ -112,7 +114,8 @@ export interface ConversationDataInterface {
 export type MetaFileInterface = Omit<ConversationDataInterface, 'topics'>;
 
 /**
- * The shape of each file in data/topics: topics keyed by their id.
+ * Shape of an individual topic module under `data/topics/`, mapping topic ids to `TopicInterface`
+ * entries.
  *
  * Side Effects: None. Type only.
  *

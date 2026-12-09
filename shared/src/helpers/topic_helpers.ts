@@ -4,11 +4,15 @@
  * AI: 1% - 20% (Assisted) - header and JSDoc by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
  */
 
-import type {ConversationDataInterface} from "../conversation_data_types.js";
+import type { ConversationDataInterface } from '../conversation_data_types.js';
 
 /**
- * Checks whether a topic id exists in the conversation data. Uses Object.hasOwn so inherited
- * names such as 'toString' never count as topics.
+ * Checks whether `topicId` is an own key on `data.topics` using `Object.hasOwn`, preventing
+ * inherited `Object.prototype` properties (such as `'toString'`) from matching.
+ *
+ * @param {string} topicId - Topic identifier to look up.
+ * @param {ConversationDataInterface} data - Conversation data containing `topics`.
+ * @returns {boolean} `true` if `topicId` exists directly on `data.topics`, otherwise `false`.
  *
  * Side Effects: None.
  *
@@ -16,5 +20,5 @@ import type {ConversationDataInterface} from "../conversation_data_types.js";
  * if (!topicExists(lastTopicId, data)) return undefined;
  */
 export function topicExists(topicId: string, data: ConversationDataInterface): boolean {
-    return Object.hasOwn(data.topics, topicId);
+	return Object.hasOwn(data.topics, topicId);
 }
