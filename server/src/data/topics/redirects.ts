@@ -1,11 +1,10 @@
 /**
  * @file redirects.ts
- * @author Dan Ball
+ * @author Dan Ball & Toby Gore
  * AI: > 50% (Extensive) - topics, keywords, placeholder replies and JSDoc written by Claude (Anthropic, Claude Opus 5.5); for team review
  *
  * Redirect-level topics from sensitive_topics.md. Freddie doesn't answer these: he changes the
- * subject in character, warmly, towards an Open topic. Replies are placeholders until the content
- * is written.
+ * subject in character, warmly, towards an Open topic.
  *
  * Requirements: R-CON-20, R-CON-21
  */
@@ -25,7 +24,7 @@ export const OFFENSIVE_TOPIC_ID: string = 'offensive_language';
 /**
  * Redirect topics (`offensive_language`, `drugs_and_parties`, `sexual_content`) evaluated in
  * stage 3 before general keyword matching so Freddie steers sensitive/inappropriate prompts back
- * toward open topics with placeholder replies and `followUps`.
+ * toward open topics with `followUps`.
  *
  * Side Effects: None.
  *
@@ -40,17 +39,17 @@ export const REDIRECT_TOPICS: TopicFileInterface = {
 			{
 				id: 'offensive_language.1',
 				parts: [
-					'[PLACEHOLDER] Darling, such language! A lady never repeats it.',
+					'Darling, keep the language sparkling! A lady never repeats it.',
 					'Ask me about my favourite song instead.',
 				],
 			},
 			{
 				id: 'offensive_language.2',
-				parts: ["[PLACEHOLDER] Oh, I shan't dignify that, darling. Shall we talk music?"],
+				parts: ["Oh, I shan't dignify that, darling. Shall we talk music?"],
 			},
 			{
 				id: 'offensive_language.3',
-				parts: ['[PLACEHOLDER] Tut tut! Save that for the football terraces, darling.', 'Now, who are you?'],
+				parts: ['Tut tut! Save that for the football terraces, darling.', 'Now, who are you?'],
 			},
 		],
 		followUps: ['favourite_song', 'introduction'],
@@ -62,14 +61,11 @@ export const REDIRECT_TOPICS: TopicFileInterface = {
 		replies: [
 			{
 				id: 'drugs_and_parties.1',
-				parts: ['[PLACEHOLDER] Oh darling, a lady never tells.', 'Ask me about the music instead!'],
+				parts: ['Oh darling, a lady never tells.', 'Ask me about the music instead!'],
 			},
 			{
 				id: 'drugs_and_parties.2',
-				parts: [
-					'[PLACEHOLDER] What happens at my parties stays at my parties, darling.',
-					'Shall we talk about my favourite song?',
-				],
+				parts: ['What happens backstage stays backstage, darling.', 'Shall we talk about my favourite song?'],
 			},
 		],
 		followUps: ['favourite_song'],
@@ -81,12 +77,9 @@ export const REDIRECT_TOPICS: TopicFileInterface = {
 		replies: [
 			{
 				id: 'sexual_content.1',
-				parts: [
-					"[PLACEHOLDER] That's between me and my piano, darling.",
-					"Now, what's your favourite Queen song?",
-				],
+				parts: ["That's between me and my piano, darling.", "Now, what's your favourite Queen song?"],
 			},
-			{ id: 'sexual_content.2', parts: ["[PLACEHOLDER] Let's not go there, darling. Ask me who I am instead!"] },
+			{ id: 'sexual_content.2', parts: ["Let's not go there, darling. Ask me who I am instead!"] },
 		],
 		followUps: ['favourite_song', 'introduction'],
 		sources: ['sensitive_topics.md: Sexual content, including song and video content'],

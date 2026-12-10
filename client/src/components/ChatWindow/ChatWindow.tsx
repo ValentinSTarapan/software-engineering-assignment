@@ -20,7 +20,15 @@ import './ChatWindow.scss';
 import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
 
-import { MessageTypeSender, APIRoutes, type MessageType, SERVER_URL } from '../../../../shared/src/index';
+import {
+	MessageTypeSender,
+	APIRoutes,
+	type MessageType,
+	type ChatRequestInterface,
+	SERVER_URL,
+	replyWaitTime,
+	replyWaitTimeInterMessage,
+} from '../../../../shared/src/index';
 
 /**
  * Properties required by the ChatWindow component.
@@ -32,6 +40,36 @@ import { MessageTypeSender, APIRoutes, type MessageType, SERVER_URL } from '../.
 interface ChatWindowProps {
 	messages: MessageType[];
 	setMessages: Dispatch<SetStateAction<MessageType[]>>;
+}
+
+function waitMs(ms: number): Promise<void> {
+	return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function buildConversationContext(history: ReadonlyArray<MessageType>): {
+	lastTopicId: string | null;
+	recentReplyIds: string[];
+	seenTopicIds: string[];
+} {
+	let lastTopicId: string | null = null;
+	const seenTopicSet = new Set<string>();
+	const recentReplyIds: string[] = [];
+
+	for (const msg of history) {
+		if (msg.topicId) {
+			lastTopicId = msg.topicId;
+			seenTopicSet.add(msg.topicId);
+		}
+		if (msg.replyId && !recentReplyIds.includes(msg.replyId)) {
+			recentReplyIds.push(msg.replyId);
+		}
+	}
+
+	return {
+		lastTopicId,
+		recentReplyIds: recentReplyIds.slice(-10),
+		seenTopicIds: Array.from(seenTopicSet),
+	};
 }
 
 /**
@@ -87,22 +125,6 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 	}
 
 	/**
-	 * Pops the newest message from the current conversation.
-	 * @author Toby Gore
-	 * @returns {MessageType} - The most recent (now removed) message.
-	 */
-	function popMessage(): MessageType {
-		let lastMessage: MessageType = { id: 0, sender: MessageTypeSender.Freddie, text: '' };
-		setMessages((prevMessages) => {
-			if (prevMessages.length >= 1) {
-				lastMessage = prevMessages[prevMessages.length - 1];
-			}
-			return prevMessages.slice(0, -1);
-		});
-		return lastMessage;
-	}
-
-	/**
 	 * Send a user message to the chatbot server and process its response.
 	 * Handles temporary typing indicators and errors during communication.
 	 * @author Toby Gore + Ben Garratt
@@ -119,7 +141,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 			console.warn('Empty message, will not send');
 			return;
 		}
-		
+
 		if (messageText.length > 500) {
 			alert('Message cannot exceed 500 characters.');
 			return;
@@ -140,6 +162,14 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 			sender: MessageTypeSender.User,
 		};
 
+		const context = buildConversationContext(messages);
+		const payload: ChatRequestInterface = {
+			message: newMessage,
+			lastTopicId: context.lastTopicId,
+			recentReplyIds: context.recentReplyIds,
+			seenTopicIds: context.seenTopicIds,
+		};
+
 		appendMessage(newMessage);
 
 		event.currentTarget.reset();
@@ -156,7 +186,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 				headers: {
 					'Content-Type': 'application/json',
 				},
-				body: JSON.stringify(newMessage),
+				body: JSON.stringify(payload),
 			});
 
 			if (!response.ok) {
@@ -166,14 +196,20 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 			const rawMessages = await response.text();
 			const responseMessages: MessageType[] = JSON.parse(rawMessages);
 
-			popMessage();
-			for (const message of responseMessages) {
-				appendMessage(message);
+			await waitMs(replyWaitTime);
+
+			setMessages((prev) => prev.filter((msg) => msg.sender !== MessageTypeSender.FreddieTyping));
+
+			for (let i = 0; i < responseMessages.length; i++) {
+				appendMessage(responseMessages[i]);
+				if (i < responseMessages.length - 1) {
+					await waitMs(replyWaitTimeInterMessage);
+				}
 			}
 		} catch (error) {
 			console.error('Failed to send message:', error);
 
-			popMessage();
+			setMessages((prev) => prev.filter((msg) => msg.sender !== MessageTypeSender.FreddieTyping));
 			appendMessage({
 				id: Date.now(),
 				text: "Sorry darling, I'm unable to respond at the moment.",

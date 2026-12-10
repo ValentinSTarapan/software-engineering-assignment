@@ -5,7 +5,7 @@
  */
 
 import { type Request, type Response } from 'express';
-import { type MessageType } from 'group-4-shared';
+import { type ChatRequestInterface, type MessageType } from 'group-4-shared';
 import { logMessage } from '../helpers/logger.ts';
 import { generateResponseMessage } from '../services/messages_services.ts';
 
@@ -25,8 +25,25 @@ import { generateResponseMessage } from '../services/messages_services.ts';
  * router.post('/send', logUserMessage, handleUserMessage);
  */
 export async function handleUserMessage(req: Request, res: Response): Promise<void> {
-	const userMessage: MessageType = req.body;
-	const responseMessages: Array<MessageType> = await generateResponseMessage([userMessage]);
+	const body = req.body as Partial<ChatRequestInterface> & Partial<MessageType>;
+	const chatRequest: ChatRequestInterface =
+		body && typeof body === 'object' && 'message' in body && body.message
+			? {
+					message: body.message as MessageType,
+					lastTopicId: body.lastTopicId ?? null,
+					recentReplyIds: Array.isArray(body.recentReplyIds) ? body.recentReplyIds : [],
+					seenTopicIds: Array.isArray(body.seenTopicIds) ? body.seenTopicIds : [],
+				}
+			: {
+					message: body as MessageType,
+					lastTopicId: null,
+					recentReplyIds: [],
+					seenTopicIds: [],
+				};
+
+	const responseMessages: Array<MessageType> = await generateResponseMessage(chatRequest);
 	res.send(JSON.stringify(responseMessages));
-	logMessage(responseMessages[0]);
+	if (responseMessages[0]) {
+		logMessage(responseMessages[0]);
+	}
 }

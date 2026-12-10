@@ -7,27 +7,16 @@
 export * from './chat_types.js';
 export * from './conversation_data_types.js';
 export * from './error_record.js';
+export * from './tree_types.js';
 export * from './helpers/list_helpers.js';
 export * from './helpers/topic_helpers.js';
-
-/**
- * Supported sender identifiers for standard chat participants.
- */
-export const MessageTypeSender = {
-	User: 'user',
-	Freddie: 'freddie',
-} as const;
-
-/**
- * Union of sender values defined in `MessageTypeSender`.
- */
-export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageTypeSender];
 
 /**
  * Default port used for the local development server.
  */
 export const PORT = 5172;
 export const replyWaitTime = 2500;
+export const replyWaitTimeInterMessage = 300;
 
 /**
  * True when running in a browser context on localhost or 127.0.0.1.
