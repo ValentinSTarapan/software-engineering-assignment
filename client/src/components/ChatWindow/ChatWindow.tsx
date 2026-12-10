@@ -5,14 +5,22 @@
  * @AI: 5% - JSDocs and Pep 8 formatting.
  */
 
-import { type SyntheticEvent, type ReactElement, useState, type Dispatch, type SetStateAction } from 'react';
+import {
+	type SyntheticEvent,
+	type ReactElement,
+	useState,
+	useEffect,
+	useRef,
+	type Dispatch,
+	type SetStateAction,
+} from 'react';
 
 import './ChatWindow.scss';
 
 import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
 
-import { APIRoutes, type MessageType, SERVER_URL } from '../../../../shared/src/index';
+import { MessageTypeSender, APIRoutes, type MessageType, SERVER_URL } from '../../../../shared/src/index';
 
 /**
  * Properties required by the ChatWindow component.
@@ -37,6 +45,36 @@ interface ChatWindowProps {
  */
 export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
+	const messageViewRef = useRef<HTMLDivElement | null>(null);
+	const bottomRef = useRef<HTMLDivElement | null>(null);
+
+	/**
+	 * Smoothly scrolls the message container to the bottom after new messages render,
+	 * scheduling across two animation frames and cleaning up pending frames on update/unmount.
+	 */
+	useEffect(() => {
+		let raf1 = 0;
+		let raf2 = 0;
+
+		raf1 = requestAnimationFrame(() => {
+			raf2 = requestAnimationFrame(() => {
+				const container = messageViewRef.current;
+				if (!container) {
+					return;
+				}
+
+				container.scrollTo({
+					top: container.scrollHeight,
+					behavior: 'smooth',
+				});
+			});
+		});
+
+		return () => {
+			cancelAnimationFrame(raf1);
+			cancelAnimationFrame(raf2);
+		};
+	}, [messages]);
 
 	/**
 	 * Append a new message to the current conversation.
@@ -54,11 +92,13 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 	 * @returns {MessageType} - The most recent (now removed) message.
 	 */
 	function popMessage(): MessageType {
-		let lastMessage: MessageType = { id: 0, sender: 'freddie', text: '' };
-		if (messages.length >= 1) {
-			lastMessage = messages[messages.length - 1];
-		}
-		setMessages((prevMessages) => [...prevMessages.slice(0, -1)]);
+		let lastMessage: MessageType = { id: 0, sender: MessageTypeSender.Freddie, text: '' };
+		setMessages((prevMessages) => {
+			if (prevMessages.length >= 1) {
+				lastMessage = prevMessages[prevMessages.length - 1];
+			}
+			return prevMessages.slice(0, -1);
+		});
 		return lastMessage;
 	}
 
@@ -92,7 +132,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 		const newMessage: MessageType = {
 			id: Date.now(),
 			text: messageText,
-			sender: 'user',
+			sender: MessageTypeSender.User,
 		};
 
 		appendMessage(newMessage);
@@ -102,7 +142,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 		appendMessage({
 			id: newMessage.id + 1,
 			text: '',
-			sender: 'freddie-typing',
+			sender: MessageTypeSender.FreddieTyping,
 		});
 
 		try {
@@ -132,7 +172,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 			appendMessage({
 				id: Date.now(),
 				text: "Sorry darling, I'm unable to respond at the moment.",
-				sender: 'freddie',
+				sender: MessageTypeSender.Freddie,
 			});
 		} finally {
 			setIsDisabled(false);
@@ -142,7 +182,11 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 	return (
 		<section id="chat-window">
 			<div id="conversation-window">
-				<MessageView messages={messages} />
+				<MessageView
+					messages={messages}
+					containerRef={messageViewRef}
+					bottomRef={bottomRef}
+				/>
 
 				<InputBox
 					sendMessage={sendMessage}

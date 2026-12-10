@@ -27,7 +27,7 @@ export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageT
  * Default port used for the local development server.
  */
 export const PORT = 5172;
-export const replyWaitTime = 3000;
+export const replyWaitTime = 2500;
 
 /**
  * True when running in a browser context on localhost or 127.0.0.1.
