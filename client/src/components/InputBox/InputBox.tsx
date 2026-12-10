@@ -41,11 +41,14 @@ export function InputBox({ sendMessage, isDisabled }: InputBoxProps): ReactEleme
 			>
 				Message Input Box
 			</label>
-			<input
-				type="text"
+			<textarea
 				name="message"
 				id="message"
 				placeholder="Have a natter with Freddie"
+				disabled={isDisabled}
+				maxLength={500}
+				rows={1}
+				wrap="soft"
 				autoComplete="off"
 				autoCorrect="on"
 				spellCheck={true}

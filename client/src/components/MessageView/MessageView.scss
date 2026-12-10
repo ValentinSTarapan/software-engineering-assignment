@@ -1,6 +1,6 @@
 /** 
 - file: MessageView.scss
-- author: toby gore
+- author: toby gore + Ben Garratt
 - AI: 0%
  */
 
@@ -15,6 +15,11 @@
 	gap: 1.25rem;
 	padding: $padding * 1.5;
 	overflow-y: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	word-break: normal;
+	max-width: 100%;
+	box-sizing: border-box;
 }
 
 @media only screen and (max-width: 900px) {

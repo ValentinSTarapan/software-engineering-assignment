@@ -32,10 +32,12 @@
 	},
 	"devDependencies": {
 		"@types/cors": "^2.8.19",
+		"@types/node": "^26.6.11",
 		"@types/ws": "^8.18.2",
 		"concurrently": "^8.2.2",
+		"force": "^0.0.3",
 		"nodemon": "",
-		"rimraf": "^5.0.5",
+		"rimraf": "^6.1.4",
 		"sass-embedded": "^1.108.2"
 	},
 	"dependencies": {

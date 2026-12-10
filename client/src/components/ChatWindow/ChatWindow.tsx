@@ -2,7 +2,7 @@
  * Display the chatbot conversation and handle sending messages.
  * @file ChatWindow.tsx
  * @author Toby Gore + Ben Garratt
- * @AI: 5% - JSDocs and Pep 8 formatting.
+ * @AI: 5% - JSDocs
  */
 
 import {
@@ -117,6 +117,11 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 
 		if (messageText === '') {
 			console.warn('Empty message, will not send');
+			return;
+		}
+		
+		if (messageText.length > 500) {
+			alert('Message cannot exceed 500 characters.');
 			return;
 		}
 
