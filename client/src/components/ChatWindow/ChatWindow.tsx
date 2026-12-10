@@ -76,10 +76,10 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 		const messageText: string = (formData.get('message') ?? '').toString().trim();
 
 		if (messageText === '') {
-			alert('Empty message, will not send');
+			console.warn('Empty message, will not send');
 			return;
 		}
-
+		
 		if (messageText.length > 500) {
 			alert('Message cannot exceed 500 characters.');
 			return;
