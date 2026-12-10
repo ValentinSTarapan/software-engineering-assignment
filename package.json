@@ -14,7 +14,7 @@
 		"server:build": "npm run build --workspace=server",
 		"build": "npm run shared:build && npm run client:build && npm run server:build",
 		"client:dev": "npm run dev --workspace=client",
-		"server:dev": "npm run watch --workspace=server",
+		"server:dev": "npm run dev --workspace=server",
 		"dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
 		"client:lint": "npm run lint --workspace=client",
 		"server:start": "node server/dist/server.js",

@@ -9,13 +9,18 @@ import { type MessageType } from 'group-4-shared';
 import { logMessage } from '../helpers/logger.ts';
 
 /**
- * Validates and logs a user's message.
- * Checks that the message exists, that its text is a string,
- * that it is not empty and that it does not exceed 500 characters. *
- * @param {Request} req - The Express request containing the user's message.
- * @param {Response} res - The Express response used to return validation errors.
- * @param {NextFunction} next - The function that passes control to the next middleware.
+ * Express middleware that logs the incoming `MessageType` request body and passes control
+ * to the next middleware or route handler.
+ *
+ * @param {Request} req - Express request whose `body` is expected to be a `MessageType`.
+ * @param {Response} res - Express response object.
+ * @param {NextFunction} next - Callback to invoke the next middleware in the chain.
  * @returns {void}
+ *
+ * Side Effects: Writes message details to stdout via `logMessage`.
+ *
+ * How to use:
+ * router.post('/send', logUserMessage, handleUserMessage);
  */
 export function logUserMessage(req: Request, res: Response, next: NextFunction): void {
     const userMessage: MessageType = req.body;

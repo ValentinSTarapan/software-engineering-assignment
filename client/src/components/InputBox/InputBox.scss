@@ -43,9 +43,11 @@
         border-color 0.2s ease,
         background-color 0.2s ease;
 
-    &::placeholder {
-        color: rgba($deep-burgundy, 0.55);
-    }
+		@include fancy-text();
+
+		&::placeholder {
+			color: rgba($deep-burgundy, 0.55);
+		}
 
     &:focus {
         background-color: $white;
@@ -69,6 +71,10 @@
 
 		&:hover {
 			background-color: color.adjust($secondary, $lightness: -6%);
+		}
+
+		&:disabled {
+			background-color: gray;
 		}
 	}
 }

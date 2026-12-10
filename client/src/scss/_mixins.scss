@@ -58,6 +58,8 @@
 
 	text-transform: capitalize;
 
+	@include fancy-text();
+
 	&:hover,
 	&:focus-within {
 		filter: brightness(60%);
@@ -72,4 +74,17 @@
 	img {
 		width: 1rem;
 	}
+}
+
+@mixin normal-text() {
+	font-family: 'Google Sans', sans-serif;
+	font-optical-sizing: auto;
+	font-style: normal;
+	font-variation-settings: 'GRAD' 0;
+}
+
+@mixin fancy-text() {
+	font-family: 'Amita', serif;
+	font-weight: 400;
+	font-style: normal;
 }
