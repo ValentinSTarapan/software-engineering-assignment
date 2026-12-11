@@ -2,7 +2,7 @@
  * Display the chatbot conversation and handle sending messages.
  * @file ChatWindow.tsx
  * @author Toby Gore + Ben Garratt + Dan Ball
- * @AI: 10% - JSDocs and formatting
+ * @AI: > 10% (Assisted) - JSDocs and formatting by Claude (Anthropic, Claude Opus 5.5)
  */
 
 import {
