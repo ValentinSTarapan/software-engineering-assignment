@@ -3,10 +3,10 @@
  * @author Dan Ball
  * AI: 1% - 20% (Assisted) - file skeleton, JSDoc and formatting by Claude (Anthropic, Claude Opus 5.5);  all code written by Dan Ball
  *
- * Turns a match result into the messages Freddie sends back. Answer options, follow-up prompts and
- * info notes are not attached yet: they wait on the client sending lastTopicId and seenTopicIds.
+ * Turns a match result into the messages Freddie sends back.
+ * Info notes are not attached yet: they are now a polish until core functionality is working.
  *
- * Requirements: R-CON-10, R-CON-11, R-CON-24
+ * Requirements: R-CON-10, R-CON-11, R-CON-12, R-CON-24
  */
 
 import type {
@@ -48,7 +48,7 @@ export async function buildReply(
             const topic: TopicInterface | undefined = data.topics[result.topicId];
             if (topic === undefined) return {messages: buildFallbackMessages(data, request)};
             const reply = pickReply(topic.replies, request.recentReplyIds);
-            return {messages: createReplyMessages(reply, result.topicId)};
+            return {messages: createReplyMessages(reply, result.topicId, topic.options?.map(option => option.label))};
         }
         case 'fallback':
             return {messages: buildFallbackMessages(data, request)};
@@ -73,7 +73,7 @@ function buildFallbackMessages(
     request: ChatRequestInterface
 ): ReadonlyArray<MessageType> {
     const reply = pickReply(data.fallbacks, request.recentReplyIds);
-    return createReplyMessages(reply, undefined);
+    return createReplyMessages(reply, undefined, undefined);
 }
 
 /**
@@ -104,6 +104,7 @@ function pickReply(
  *
  * @param {ReplyInterface} reply - Chosen reply variant containing text `parts` and `id`.
  * @param {string | undefined} topicId - Matched topic id, or `undefined` when building a fallback.
+ * @param {ReadonlyArray<string> | undefined} options - Conversation reply option prompts for the user.
  * @returns {ReadonlyArray<MessageType>} Array of `'freddie'` message bubbles.
  *
  * Side Effects: Calls `Date.now()` when assigning message IDs.
@@ -113,14 +114,16 @@ function pickReply(
  */
 function createReplyMessages(
     reply: ReplyInterface,
-    topicId: string | undefined
+    topicId: string | undefined,
+    options: ReadonlyArray<string> | undefined
 ): ReadonlyArray<MessageType> {
     return reply.parts.map((part, index) => ({
         id: Date.now() + index,
         text: part,
         sender: 'freddie',
         topicId,
-        replyId: reply.id
+        replyId: reply.id,
+        options: index === (reply.parts.length - 1) ? options : undefined
     }));
 }
 
