@@ -1,8 +1,8 @@
 /**
  * Display the chatbot conversation and handle sending messages.
  * @file ChatWindow.tsx
- * @author Toby Gore + Ben Garratt
- * @AI: 5% - JSDocs
+ * @author Toby Gore + Ben Garratt + Dan Ball
+ * @AI: > 10% (Assisted) - JSDocs and formatting by Claude (Anthropic, Claude Opus 5.5)
  */
 
 import {
@@ -51,13 +51,12 @@ function buildConversationContext(history: ReadonlyArray<MessageType>): {
 	recentReplyIds: string[];
 	seenTopicIds: string[];
 } {
-	let lastTopicId: string | null = null;
+	const lastTopicId = history.at(-1)?.topicId ?? null;
 	const seenTopicSet = new Set<string>();
 	const recentReplyIds: string[] = [];
 
 	for (const msg of history) {
 		if (msg.topicId) {
-			lastTopicId = msg.topicId;
 			seenTopicSet.add(msg.topicId);
 		}
 		if (msg.replyId && !recentReplyIds.includes(msg.replyId)) {
@@ -70,6 +69,51 @@ function buildConversationContext(history: ReadonlyArray<MessageType>): {
 		recentReplyIds: recentReplyIds.slice(-10),
 		seenTopicIds: Array.from(seenTopicSet),
 	};
+}
+
+/**
+ * Check whether a message can be sent, alerting the user if it is too long.
+ * @author Ben Garratt + Dan Ball
+ * @param {string} messageText - The trimmed message text.
+ * @returns {boolean} True if the message is not empty and is within the character limit.
+ */
+function isValidMessage(messageText: string): boolean {
+	if (messageText === '') {
+		console.warn('Empty message, will not send');
+		return false;
+	}
+
+	if (messageText.length > 500) {
+		alert('Message cannot exceed 500 characters.');
+		return false;
+	}
+
+	return true;
+}
+
+/**
+ * Send a chat request to the server and return Freddie's reply messages.
+ * @author Toby Gore + Dan Ball
+ * @param {ChatRequestInterface} payload - The user's message and the conversation context.
+ * @returns {Promise<MessageType[]>} Resolves to Freddie's reply messages.
+ * @throws {Error} If the server can't be reached or returns an error.
+ */
+async function requestReply(payload: ChatRequestInterface): Promise<MessageType[]> {
+	const response = await fetch(`${SERVER_URL}${APIRoutes.SEND_MESSAGE}`, {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/json',
+		},
+		body: JSON.stringify(payload),
+	});
+
+	if (!response.ok) {
+		throw new Error('Server returned an error');
+	}
+
+	const rawMessages = await response.text();
+	const responseMessages: MessageType[] = JSON.parse(rawMessages);
+	return responseMessages;
 }
 
 /**
@@ -125,91 +169,30 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 	}
 
 	/**
-	 * Send a user message to the chatbot server and process its response.
-	 * Handles temporary typing indicators and errors during communication.
-	 * @author Toby Gore + Ben Garratt
-	 * @param {SyntheticEvent<HTMLFormElement>} event - The form submission event.
-	 * @returns {Promise<void>} Resolves when the message request has completed.
+	 * Send text to the chatbot server as the user's message and show Freddie's reply.
+	 * Handles the typing indicator and errors during communication.
+	 * @author Toby Gore + Ben Garratt + Dan Ball
+	 * @param {string} messageText - The trimmed message text.
+	 * @returns {Promise<void>} Resolves when the reply or an error message has been shown.
 	 */
-	async function sendMessage(event: SyntheticEvent<HTMLFormElement>): Promise<void> {
-		event.preventDefault();
-
-		const formData = new FormData(event.currentTarget);
-		const messageText: string = (formData.get('message') ?? '').toString().trim();
-
-		if (messageText === '') {
-			console.warn('Empty message, will not send');
-			return;
-		}
-
-		if (messageText.length > 500) {
-			alert('Message cannot exceed 500 characters.');
-			return;
-		}
-
-		if (isDisabled) {
-			console.warn('Disabled message, will not send');
-			return;
-		}
-
-		console.info(`Message: ${messageText}`);
-
+	async function sendText(messageText: string): Promise<void> {
+		if (isDisabled || !isValidMessage(messageText)) return;
 		setIsDisabled(true);
 
-		const newMessage: MessageType = {
-			id: Date.now(),
-			text: messageText,
-			sender: MessageTypeSender.User,
-		};
+		const userMessage: MessageType = { id: Date.now(), text: messageText, sender: MessageTypeSender.User };
+		const payload: ChatRequestInterface = { message: userMessage, ...buildConversationContext(messages) };
 
-		const context = buildConversationContext(messages);
-		const payload: ChatRequestInterface = {
-			message: newMessage,
-			lastTopicId: context.lastTopicId,
-			recentReplyIds: context.recentReplyIds,
-			seenTopicIds: context.seenTopicIds,
-		};
-
-		appendMessage(newMessage);
-
-		event.currentTarget.reset();
-
-		appendMessage({
-			id: newMessage.id + 1,
-			text: '',
-			sender: MessageTypeSender.FreddieTyping,
-		});
+		appendMessage(userMessage);
+		appendMessage({ id: userMessage.id + 1, text: '', sender: MessageTypeSender.FreddieTyping });
 
 		try {
-			const response = await fetch(`${SERVER_URL}${APIRoutes.SEND_MESSAGE}`, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				body: JSON.stringify(payload),
-			});
-
-			if (!response.ok) {
-				throw new Error('Server returned an error');
-			}
-
-			const rawMessages = await response.text();
-			const responseMessages: MessageType[] = JSON.parse(rawMessages);
-
+			const replies = await requestReply(payload);
 			await waitMs(replyWaitTime);
-
-			setMessages((prev) => prev.filter((msg) => msg.sender !== MessageTypeSender.FreddieTyping));
-
-			for (let i = 0; i < responseMessages.length; i++) {
-				appendMessage(responseMessages[i]);
-				if (i < responseMessages.length - 1) {
-					await waitMs(replyWaitTimeInterMessage);
-				}
-			}
+			removeTypingIndicator();
+			await showReplies(replies);
 		} catch (error) {
 			console.error('Failed to send message:', error);
-
-			setMessages((prev) => prev.filter((msg) => msg.sender !== MessageTypeSender.FreddieTyping));
+			removeTypingIndicator();
 			appendMessage({
 				id: Date.now(),
 				text: "Sorry darling, I'm unable to respond at the moment.",
@@ -220,6 +203,46 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 		}
 	}
 
+	/**
+	 * Show Freddie's reply messages one at a time, with a short pause between them.
+	 * @author Toby Gore + Dan Ball
+	 * @param {MessageType[]} responseMessages - Freddie's reply messages, in order.
+	 * @returns {Promise<void>} Resolves when every message has been shown.
+	 */
+	async function showReplies(responseMessages: MessageType[]): Promise<void> {
+		for (let i = 0; i < responseMessages.length; i++) {
+			appendMessage(responseMessages[i]);
+			if (i < responseMessages.length - 1) {
+				await waitMs(replyWaitTimeInterMessage);
+			}
+		}
+	}
+
+	/**
+	 * Remove the typing indicator from the current conversation.
+	 * @author Toby Gore + Dan Ball
+	 * @returns {void}
+	 */
+	function removeTypingIndicator(): void {
+		setMessages((prev) => prev.filter((msg) => msg.sender !== MessageTypeSender.FreddieTyping));
+	}
+
+	/**
+	 * Handle the message form being submitted: read and clear the text box, then send its text.
+	 * @author Toby Gore + Ben Garratt + Dan Ball
+	 * @param {SyntheticEvent<HTMLFormElement>} event - The form submission event.
+	 * @returns {Promise<void>} Resolves when the message request has completed.
+	 */
+	async function sendMessage(event: SyntheticEvent<HTMLFormElement>): Promise<void> {
+		event.preventDefault();
+
+		const formData = new FormData(event.currentTarget);
+		const messageText: string = (formData.get('message') ?? '').toString().trim();
+
+		event.currentTarget.reset();
+		await sendText(messageText);
+	}
+
 	return (
 		<section id="chat-window">
 			<div id="conversation-window">
@@ -227,6 +250,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 					messages={messages}
 					containerRef={messageViewRef}
 					bottomRef={bottomRef}
+					onSelectOption={sendText}
 				/>
 
 				<InputBox
