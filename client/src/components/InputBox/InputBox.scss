@@ -1,7 +1,7 @@
-/** 
-- file: InputBox.scss
-- author: toby gore + Ben Garratt
-- AI: 0%
+/**
+ * file: InputBox.scss
+ * author: toby gore + Ben Garratt
+ * AI: 20% - Preserved edge padding and touch target sizing on mobile viewports
  */
 
 @use 'sass:color';
@@ -19,29 +19,29 @@
 	z-index: 1;
 
 	#message {
-    flex: 1 1 0;
-    min-width: 0;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    background-color: rgba($white, 0.6);
-    border: 1px solid rgba($deep-burgundy, 0.35);
-    border-radius: 0.5rem;
-    color: $deep-burgundy;
-    padding: $padding * 0.85 $padding;
-    font-size: 1rem;
-    line-height: 1.4;
-    min-height: 2.75rem;
-    max-height: 8rem;
-    resize: none;
-    overflow-x: hidden;
-    overflow-y: auto;
-    white-space: pre-wrap;
-    overflow-wrap: break-word;
-    outline: none;
-    transition:
-        border-color 0.2s ease,
-        background-color 0.2s ease;
+		flex: 1 1 0;
+		min-width: 0;
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+		background-color: rgba($white, 0.6);
+		border: 1px solid rgba($deep-burgundy, 0.35);
+		border-radius: 0.5rem;
+		color: $deep-burgundy;
+		padding: $padding * 0.85 $padding;
+		font-size: 1rem;
+		line-height: 1.4;
+		min-height: 2.75rem;
+		max-height: 8rem;
+		resize: none;
+		overflow-x: hidden;
+		overflow-y: auto;
+		white-space: pre-wrap;
+		overflow-wrap: break-word;
+		outline: none;
+		transition:
+			border-color 0.2s ease,
+			background-color 0.2s ease;
 
 		@include fancy-text();
 
@@ -49,11 +49,11 @@
 			color: rgba($deep-burgundy, 0.55);
 		}
 
-    &:focus {
-        background-color: $white;
-        border-color: $secondary;
-    }
-}
+		&:focus {
+			background-color: $white;
+			border-color: $secondary;
+		}
+	}
 
 	#send-message {
 		@include button-1();
@@ -81,6 +81,11 @@
 
 @media only screen and (max-width: 900px) {
 	#input-box {
-		padding: 0;
+		gap: 0.5rem;
+		padding: 0.6rem 0.75rem;
+
+		#message {
+			padding: 0.6rem 0.75rem;
+		}
 	}
 }
