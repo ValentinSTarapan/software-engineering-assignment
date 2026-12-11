@@ -1,7 +1,7 @@
-/** 
-- file: Message.scss
-- author: toby gore
-- AI: 0%
+/**
+ * file: Message.scss
+ * author: toby gore
+ * AI: 25% - Refined mobile bubble widths, font sizing, and media dimensions
  */
 
 @use 'sass:color';
@@ -253,7 +253,13 @@
 
 @media only screen and (max-width: 900px) {
 	.message {
-		max-width: 95%;
+		max-width: 90%;
+
+		.bubble,
+		p {
+			padding: 0.65rem 0.85rem;
+			font-size: 1.1rem;
+		}
 
 		&.freddie-media-audio,
 		&.freddie-media-link {
@@ -261,16 +267,16 @@
 		}
 
 		&.freddie-media-image .img-bubble {
-			padding: $padding * 0.5;
+			padding: 0.5rem;
 
 			img {
 				max-width: 100%;
-				max-height: 15rem;
+				max-height: 13rem;
 			}
 		}
 
 		&.freddie-media-link .embed-frame iframe {
-			height: 14rem;
+			height: 12rem;
 		}
 	}
 }
