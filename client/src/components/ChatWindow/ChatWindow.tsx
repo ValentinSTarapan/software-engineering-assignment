@@ -51,13 +51,12 @@ function buildConversationContext(history: ReadonlyArray<MessageType>): {
 	recentReplyIds: string[];
 	seenTopicIds: string[];
 } {
-	let lastTopicId: string | null = null;
+	const lastTopicId = history.at(-1)?.topicId ?? null;
 	const seenTopicSet = new Set<string>();
 	const recentReplyIds: string[] = [];
 
 	for (const msg of history) {
 		if (msg.topicId) {
-			lastTopicId = msg.topicId;
 			seenTopicSet.add(msg.topicId);
 		}
 		if (msg.replyId && !recentReplyIds.includes(msg.replyId)) {
