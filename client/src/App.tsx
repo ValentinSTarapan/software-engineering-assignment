@@ -25,25 +25,25 @@ export default function App(): ReactElement {
 			text: "Hello, darling. I'm Freddie. Ask me about the music, the stage, or the glorious chaos in between.",
 			sender: MessageTypeSender.Freddie,
 		},
-		{
-			id: 2,
-			text: 'test img',
-			sender: MessageTypeSender.FreddieMediaImage,
-			'media-src':
-				'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg.freepik.com%2Fpremium-photo%2Fepic-mountain-picture-with-sunset-colorful-cumulonimbus-cloud-nature-landscape-anime-style_1003829-144980.jpg&f=1&nofb=1&ipt=38f395f835a81094c07ca3dee4dd2ccfd042de06cd7eff540759b6ca4fd8e427&ipo=images',
-		},
-		{
-			id: 3,
-			text: 'test audio',
-			sender: MessageTypeSender.FreddieMediaAudio,
-			'media-src': 'https://radio.t440s.duckdns.org/recordings/ep-030.mp3',
-		},
-		{
-			id: 4,
-			text: 'test link',
-			sender: MessageTypeSender.FreddieMediaLink,
-			'media-src': 'https://t440s.duckdns.org/',
-		},
+		// {
+		// 	id: 2,
+		// 	text: 'test img',
+		// 	sender: MessageTypeSender.FreddieMediaImage,
+		// 	'media-src':
+		// 		'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimg.freepik.com%2Fpremium-photo%2Fepic-mountain-picture-with-sunset-colorful-cumulonimbus-cloud-nature-landscape-anime-style_1003829-144980.jpg&f=1&nofb=1&ipt=38f395f835a81094c07ca3dee4dd2ccfd042de06cd7eff540759b6ca4fd8e427&ipo=images',
+		// },
+		// {
+		// 	id: 3,
+		// 	text: 'test audio',
+		// 	sender: MessageTypeSender.FreddieMediaAudio,
+		// 	'media-src': 'https://radio.t440s.duckdns.org/recordings/ep-030.mp3',
+		// },
+		// {
+		// 	id: 4,
+		// 	text: 'test link',
+		// 	sender: MessageTypeSender.FreddieMediaLink,
+		// 	'media-src': 'https://t440s.duckdns.org/',
+		// },
 	];
 
 	const [messages, setMessages] = useState<MessageType[]>(testData);

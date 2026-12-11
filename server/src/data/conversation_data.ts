@@ -1,6 +1,6 @@
 /**
  * @file conversation_data.ts
- * @author Dan Ball
+ * @author Dan Ball & Toby Gore
  * AI: 1% - 20% (Assisted) - file skeleton and JSDoc by Claude (Anthropic, Claude Opus 5.5); all code written by Dan Ball
  *
  * Requirements: R-ARC-5, R-SEC-4
@@ -15,6 +15,12 @@ import {
 } from 'group-4-shared';
 import { GREETINGS_TOPICS } from './topics/greetings.ts';
 import { REDIRECT_TOPICS } from './topics/redirects.ts';
+import { MUSIC_AND_STAGE_TOPICS } from './topics/music_and_stage.ts';
+import { LIFE_AND_STYLE_TOPICS } from './topics/life_and_style.ts';
+import { SONGWRITING_AND_HITS_TOPICS } from './topics/songwriting_and_hits.ts';
+import { LIVE_PERFORMANCES_TOPICS } from './topics/live_performances.ts';
+import { EARLY_YEARS_AND_ROOTS_TOPICS } from './topics/early_years_and_roots.ts';
+import { CAREFUL_TOPICS } from './topics/careful_topics.ts';
 
 /**
  * Ordered list of all topic file maps included in Freddie's conversation dataset. Adding a new
@@ -25,7 +31,16 @@ import { REDIRECT_TOPICS } from './topics/redirects.ts';
  * How to use:
  * const data = await createConversationData(CONVERSATION_META, TOPIC_FILES);
  */
-export const TOPIC_FILES: readonly TopicFileInterface[] = [GREETINGS_TOPICS, REDIRECT_TOPICS];
+export const TOPIC_FILES: readonly TopicFileInterface[] = [
+	GREETINGS_TOPICS,
+	REDIRECT_TOPICS,
+	SONGWRITING_AND_HITS_TOPICS,
+	LIVE_PERFORMANCES_TOPICS,
+	EARLY_YEARS_AND_ROOTS_TOPICS,
+	CAREFUL_TOPICS,
+	MUSIC_AND_STAGE_TOPICS,
+	LIFE_AND_STYLE_TOPICS,
+];
 
 /**
  * Finds topic ids that appear in more than one topic file so duplicate keys can be rejected

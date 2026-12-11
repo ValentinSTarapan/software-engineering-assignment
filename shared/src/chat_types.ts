@@ -9,6 +9,24 @@
  */
 
 /**
+ * Supported sender identifiers for standard chat participants.
+ */
+export const MessageTypeSender = {
+	User: 'user',
+	Freddie: 'freddie',
+	FreddieTyping: 'freddie-typing',
+	FreddieMediaAudio: 'freddie-media-audio',
+	FreddieMediaImage: 'freddie-media-image',
+	FreddieMediaLink: 'freddie-media-link',
+	Info: 'info',
+} as const;
+
+/**
+ * Union of sender values defined in `MessageTypeSender`.
+ */
+export type MessageTypeSender = (typeof MessageTypeSender)[keyof typeof MessageTypeSender];
+
+/**
  * Represents a single chat message exchanged or stored in conversation history. Freddie's
  * messages carry `topicId` and `replyId` so chat history acts as conversation state, while
  * `options` holds optional button labels rendered under a message.
@@ -21,10 +39,11 @@
 export interface MessageType {
 	readonly id: number;
 	readonly text: string;
-	readonly sender: 'user' | 'freddie' | 'freddie-typing' | 'info';
+	readonly sender: MessageTypeSender;
 	readonly topicId?: string;
 	readonly replyId?: string;
 	readonly options?: ReadonlyArray<string>;
+	readonly 'media-src'?: string;
 }
 
 /**

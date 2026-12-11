@@ -18,10 +18,10 @@ import type { MetaFileInterface } from 'group-4-shared';
  */
 export const CONVERSATION_META: MetaFileInterface = {
 	version: 1,
-	starters: ['introduction', 'favourite_song'],
+	starters: ['introduction', 'favourite_song', 'live_aid', 'stone_town'],
 	fallbacks: [
-		{ id: 'fallback.1', parts: ["[PLACEHOLDER] WHAT I CAN'T HEAR YOU"] },
-		{ id: 'fallback.2', parts: ['[PLACEHOLDER] Could you try again?'] },
-		{ id: 'fallback.3', parts: ["[PLACEHOLDER] I don't even know what you're saying..."] },
+		{ id: 'fallback.1', parts: ["Darling, you're speaking in riddles! Say that one more time."] },
+		{ id: 'fallback.2', parts: ['Oh, give us another go, darling — I missed that tune.'] },
+		{ id: 'fallback.3', parts: ['Now you have me guessing, darling. Try another question!'] },
 	],
 };
