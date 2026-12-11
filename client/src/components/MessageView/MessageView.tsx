@@ -8,6 +8,7 @@ import { type ReactElement, type RefObject } from 'react';
 import './MessageView.scss';
 import { Message } from '../Message/Message';
 import { type MessageType } from '../../../../shared/src/index';
+import {AnswerOptions} from "../AnswerOptions/AnswerOptions.tsx";
 
 /**
  * Properties required by the MessageView component.
@@ -20,6 +21,7 @@ interface MessageViewProps {
 	messages: MessageType[];
 	containerRef?: RefObject<HTMLDivElement | null>;
 	bottomRef?: RefObject<HTMLDivElement | null>;
+	onSelectOption: (label:string) => void;
 }
 
 /**
@@ -31,7 +33,8 @@ interface MessageViewProps {
  * @returns {ReactElement} The rendered message list container.
  * @export
  */
-export function MessageView({ messages, containerRef, bottomRef }: MessageViewProps): ReactElement {
+export function MessageView({ messages, containerRef, bottomRef, onSelectOption }: MessageViewProps): ReactElement {
+	const options = messages.at(-1)?.options;
 	return (
 		<div
 			id="message-view"
@@ -43,6 +46,9 @@ export function MessageView({ messages, containerRef, bottomRef }: MessageViewPr
 					message={message}
 				/>
 			))}
+			{options && (
+				<AnswerOptions options={options} onSelect={onSelectOption}/>
+			)}
 			<div
 				ref={bottomRef}
 				aria-hidden="true"

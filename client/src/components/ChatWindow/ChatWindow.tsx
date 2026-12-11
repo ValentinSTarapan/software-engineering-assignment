@@ -251,6 +251,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 					messages={messages}
 					containerRef={messageViewRef}
 					bottomRef={bottomRef}
+					onSelectOption={sendText}
 				/>
 
 				<InputBox
