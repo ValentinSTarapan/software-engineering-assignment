@@ -39,10 +39,12 @@ import {
  * @property {Dispatch<SetStateAction<MessageType[]>>} setMessages - Updates the conversation messages.
  */
 interface ChatWindowProps {
-	messages: MessageType[];
-	setMessages: Dispatch<SetStateAction<MessageType[]>>;
-	useFancyFonts: boolean;
-	setUseFancyFonts: (enabled: boolean) => void;
+    messages: MessageType[];
+    setMessages: Dispatch<SetStateAction<MessageType[]>>;
+    useFancyFonts: boolean;
+    setUseFancyFonts: (enabled: boolean) => void;
+    useBackgroundImage: boolean;
+    setUseBackgroundImage: (enabled: boolean) => void;
 }
 
 function waitMs(ms: number): Promise<void> {
@@ -133,6 +135,8 @@ export function ChatWindow({
 	setMessages,
 	useFancyFonts,
 	setUseFancyFonts,
+	useBackgroundImage,
+	setUseBackgroundImage,
 }: ChatWindowProps): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
 	const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
@@ -253,7 +257,10 @@ export function ChatWindow({
 	}
 
 	return (
-		<section id="chat-window">
+		<section
+			id="chat-window"
+			className={useBackgroundImage ? '' : 'no-background-image'}
+		>
 			<div className="settings-button-container">
 				<SettingsButton onClick={() => setIsSettingsOpen((open) => !open)} />
 			</div>
@@ -277,6 +284,14 @@ export function ChatWindow({
 							type="checkbox"
 							checked={useFancyFonts}
 							onChange={(event) => setUseFancyFonts(event.target.checked)}
+						/>
+					</label>
+					<label className="settings-option">
+						<span>Show background image</span>
+						<input
+							type="checkbox"
+							checked={useBackgroundImage}
+							onChange={(event) => setUseBackgroundImage(event.target.checked)}
 						/>
 					</label>
 				</section>

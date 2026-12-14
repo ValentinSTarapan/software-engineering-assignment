@@ -50,11 +50,19 @@ export default function App(): ReactElement {
 	const [useFancyFonts, setUseFancyFonts] = useState<boolean>(() => {
 		return localStorage.getItem('useFancyFonts') !== 'false';
 	});
+	const [useBackgroundImage, setUseBackgroundImage] = useState<boolean>(() => {
+	return localStorage.getItem('useBackgroundImage') !== 'false';
+	});
 
 	/** Update the shared font preference and persist it for future visits. */
 	function updateFancyFonts(enabled: boolean): void {
 		setUseFancyFonts(enabled);
 		localStorage.setItem('useFancyFonts', String(enabled));
+	}
+	/** Update the background image preference and persist it. */
+	function updateBackgroundImage(enabled: boolean): void {
+		setUseBackgroundImage(enabled);
+		localStorage.setItem('useBackgroundImage', String(enabled));
 	}
 
 	/**
@@ -79,6 +87,8 @@ export default function App(): ReactElement {
 				setMessages={setMessages}
 				useFancyFonts={useFancyFonts}
 				setUseFancyFonts={updateFancyFonts}
+				useBackgroundImage={useBackgroundImage}
+				setUseBackgroundImage={updateBackgroundImage}
 			/>
 		</main>
 	);

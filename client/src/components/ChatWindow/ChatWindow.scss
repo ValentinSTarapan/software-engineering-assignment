@@ -101,7 +101,10 @@
 		overflow: hidden;
 	}
 }
-
+/* Hide the chat background image when disabled in settings */
+#chat-window.no-background-image::before {
+    display: none;
+}
 @media only screen and (max-width: 900px) {
 	#chat-window {
 		flex: 1 1 auto;
