@@ -1,6 +1,6 @@
 /**
  * file: App.scss
- * author: Toby Gore
+ * author: Toby Gore + Ben Garratt
  * AI: 15% - Added min-height and overflow safety for stacked mobile layout
  */
 
@@ -20,4 +20,54 @@
 		flex-direction: column;
 		align-items: stretch;
 	}
+}
+
+/* Application-wide font size settings */
+
+#app.font-size-small {
+    --font-scale: 0.75;
+}
+
+#app.font-size-medium {
+    --font-scale: 1;
+}
+
+#app.font-size-large {
+    --font-scale: 1.25;
+}
+
+/* Chat message text */
+#app #chat-window .message .bubble,
+#app #chat-window .message p {
+    font-size: calc(1.3rem * var(--font-scale));
+}
+
+/* Freddie's messages */
+#app #chat-window .message.freddie .bubble,
+#app #chat-window .message.freddie p {
+    font-size: calc(1.5rem * var(--font-scale));
+}
+
+/* Message sender labels */
+#app #chat-window .message .sender-info {
+    font-size: calc(0.75rem * var(--font-scale));
+}
+
+/* Message input */
+#app #input-box #message {
+    font-size: calc(1rem * var(--font-scale));
+}
+
+/* Freddie's profile text */
+#app #freddie-tab-window .title {
+    font-size: calc(2.2rem * var(--font-scale));
+}
+
+#app #freddie-tab-window .sub-title {
+    font-size: calc(1.6rem * var(--font-scale));
+}
+
+/* Upload and download buttons */
+#app #freddie-tab-window .buttons button {
+    font-size: calc(1rem * var(--font-scale));
 }

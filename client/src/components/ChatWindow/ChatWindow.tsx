@@ -45,6 +45,8 @@ interface ChatWindowProps {
     setUseFancyFonts: (enabled: boolean) => void;
     useBackgroundImage: boolean;
     setUseBackgroundImage: (enabled: boolean) => void;
+    fontSize: 'small' | 'medium' | 'large';
+    setFontSize: (size: 'small' | 'medium' | 'large') => void;
 }
 
 function waitMs(ms: number): Promise<void> {
@@ -137,6 +139,8 @@ export function ChatWindow({
 	setUseFancyFonts,
 	useBackgroundImage,
 	setUseBackgroundImage,
+	fontSize,
+	setFontSize,
 }: ChatWindowProps): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
 	const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
@@ -278,6 +282,20 @@ export function ChatWindow({
 							&times;
 						</button>
 					</div>
+					<label className="settings-option">
+						<span>Font size</span>
+
+						<select
+							value={fontSize}
+							onChange={(event) =>
+								setFontSize(event.target.value as 'small' | 'medium' | 'large')
+							}
+						>
+							<option value="small">Small</option>
+							<option value="medium">Medium</option>
+							<option value="large">Large</option>
+						</select>
+					</label>
 					<label className="settings-option">
 						<span>Use fancy fonts</span>
 						<input

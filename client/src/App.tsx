@@ -54,6 +54,29 @@ export default function App(): ReactElement {
 	return localStorage.getItem('useBackgroundImage') !== 'false';
 	});
 
+	/** Update font size  */
+	type FontSize = 'small' | 'medium' | 'large';
+
+	const [fontSize, setFontSize] = useState<FontSize>(() => {
+		const savedSize = localStorage.getItem('fontSize');
+
+		if (
+			savedSize === 'small' ||
+			savedSize === 'medium' ||
+			savedSize === 'large'
+		) {
+			return savedSize;
+		}
+
+		return 'medium';
+	});
+
+	/** Update and save the font-size preference. */
+	function updateFontSize(size: FontSize): void {
+		setFontSize(size);
+		localStorage.setItem('fontSize', size);
+	}
+
 	/** Update the shared font preference and persist it for future visits. */
 	function updateFancyFonts(enabled: boolean): void {
 		setUseFancyFonts(enabled);
@@ -76,7 +99,10 @@ export default function App(): ReactElement {
 	}
 
 	return (
-		<main id="app" className={useFancyFonts ? '' : 'plain-fonts'}>
+		<main
+			id="app"
+			className={`${useFancyFonts ? '' : 'plain-fonts'} font-size-${fontSize}`}
+		>
 			<FreddieTabWindow
 				messages={messages}
 				onUpload={uploadMessages}
@@ -89,6 +115,8 @@ export default function App(): ReactElement {
 				setUseFancyFonts={updateFancyFonts}
 				useBackgroundImage={useBackgroundImage}
 				setUseBackgroundImage={updateBackgroundImage}
+				fontSize={fontSize}
+				setFontSize={updateFontSize}
 			/>
 		</main>
 	);
