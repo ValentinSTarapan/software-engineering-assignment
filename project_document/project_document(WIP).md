@@ -5,9 +5,13 @@
 > AI: > 50% (Extensive)
 >
 > AI details:
+
 > Converted from the module's `Software_Engineering_Project_Report_Template_2026-27.docx` into Markdown by Claude (Anthropic) via Claude Code. The template wording is the module's; the report content will be written by the team.
 > Google's Gemini was used to convert `> ` comments to `<!-- -->`, & for proof reading
+
 > Created an APA references list for all tools used in the creation of the project, arranged in alphabetical order
+
+> Spell checking and rephrasing
 
 > How to use this file
 >
@@ -493,9 +497,6 @@ Next, it builds the reply as an array of MessageTypes with atleast 1 randomised 
 
 
 ## Conversational interaction design
-
-**Sorin & Toby**
-
 <!--
   Explain how the historical figure's conversational content is represented (for example JSON structure, dialogue nodes, conditions or state transitions).
 -->
@@ -506,12 +507,24 @@ Next, it builds the reply as an array of MessageTypes with atleast 1 randomised 
   TO BE ADDED LATER IN THE PROJECT
 -->
 
+Freddie's conversational content is stored as a graph of topics, where each topic acts as a dialogue node. Rather than a raw JSON file, each topic is a typed TypeScript object in its own module under 'server/src/data/topics/', which gives the content the readability of JSON while letting the compiler check its structure against shared types. Each topic contains a unique id, a list of keywords used to recognise it in free text, one or more replies (each split into consecutive message parts, so Freddie can answer with several bubbles), a level used to rank matches, and optional answer options. Each option holds a label and a next field naming the topic it leads to, and these options form the state transitions between nodes. Some topics act as redirects, steering sensitive or off-limits subjects back to safer ones.
+
+The server itself is stateless. Instead, the conversation's state is rebuilt by the client from the chat history and sent with every message: lastTopicId (the current node), seenTopicIds (nodes already visited) and recentReplyIds (the last ten replies used). The server then applies a fixed order of conditions: a safety check first, then a match against the current node's options, then redirects, then a keyword match that prefers topics not yet seen, and finally a fallback reply if nothing matches. This separates content from logic, so new dialogue can be added without changing the matching code.
+
+
 <p align="center">
   <img src="assets/example_chat_flow.png" alt="A flowchart representing 3 possible chat-flows" width="475">
 </p>
 
 
-<p align="center"><b><i>Figure Chat Flow. A flowchart of 3 possible chat flows with Freddie.</i></b></p>
+<p align="center"><b><i>Figure Chat Flow. A flowchart of 3 possible chats with Freddie</i></b></p>
+
+<p align="center">
+  <img src="assets/data_code_snippet.png" alt="A code snippet of the data structure" width="475">
+</p>
+
+
+<p align="center"><b><i>Figure data code snippet. A snippet of the JSON data code</i></b></p>
 
 ## User experience and interface design
 
