@@ -191,15 +191,26 @@ As of right now, the project does come with reasonable amounts of technical debt
 
 ### Application data flow
 
-TEXT HERE
-
-
 <p align="center">
   <img src="assets/Diagrams/data_flow_diagram.png" alt="A high-level diagram explaining the communication between the front end and the back end" width="475">
 </p>
 
 
 <p align="center"><b><i>Figure 2. High level diagram explaining the structure of the data-flow between the front end and the back end</i></b></p>
+
+
+**Overview**
+
+The front-end and back-end communicate ONLY through JSON over HTTP with the help of the shared 'APIRoutes' (POST /api/messages/send for chat, and GET /api/health/check polled by ServerStatus) (see Figure 2). Additionally, shared TypeScript types fix the contract at compile time.
+
+**Front-end**
+
+Following user input, the front-end captures the string message text and validates it as text. If the validation passes, it creates a a ChatRequest containing the user message and context from the last topic IDs, respective reply IDs while storing the current sent message in the React state controlled Chat History. The data is then sent via ChatRequestInterface (JSON) to the server.
+The client then awaits for the server to send back a populated array of MessageType elements representing the chatbot's reply. Following that, the reply is stored in Chat history while also being displayed to the user.
+
+**Back-end**
+The server catches the JSON file sent by the client, verifies the validity of the JSON. Once identified as valid, it matches it with topics stored in the Conversation Data via keywords, options and redirects.
+Next, it builds the reply as an array of MessageTypes with atleast 1 randomised element within the matched topic and sends it back to the client.
 
 
 
