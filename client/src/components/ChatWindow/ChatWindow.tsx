@@ -2,7 +2,7 @@
  * Display the chatbot conversation and handle sending messages.
  * @file ChatWindow.tsx
  * @author Toby Gore + Ben Garratt + Dan Ball
- * @AI: > 10% (Assisted) - JSDocs and formatting by Claude (Anthropic, Claude Opus 5.5)
+ * @AI: > 10% (Assisted)
  */
 
 import {
@@ -19,6 +19,7 @@ import './ChatWindow.scss';
 
 import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
+import SettingsButton from '../Settings/SettingsButton';
 
 import {
 	MessageTypeSender,
@@ -32,10 +33,6 @@ import {
 
 /**
  * Properties required by the ChatWindow component.
- * @author Toby Gore + Ben Garratt
- * @interface ChatWindowProps
- * @property {MessageType[]} messages - The current conversation messages.
- * @property {Dispatch<SetStateAction<MessageType[]>>} setMessages - Updates the conversation messages.
  */
 interface ChatWindowProps {
 	messages: MessageType[];
@@ -72,10 +69,7 @@ function buildConversationContext(history: ReadonlyArray<MessageType>): {
 }
 
 /**
- * Check whether a message can be sent, alerting the user if it is too long.
- * @author Ben Garratt + Dan Ball
- * @param {string} messageText - The trimmed message text.
- * @returns {boolean} True if the message is not empty and is within the character limit.
+ * Check whether a message can be sent.
  */
 function isValidMessage(messageText: string): boolean {
 	if (messageText === '') {
@@ -93,10 +87,6 @@ function isValidMessage(messageText: string): boolean {
 
 /**
  * Send a chat request to the server and return Freddie's reply messages.
- * @author Toby Gore + Dan Ball
- * @param {ChatRequestInterface} payload - The user's message and the conversation context.
- * @returns {Promise<MessageType[]>} Resolves to Freddie's reply messages.
- * @throws {Error} If the server can't be reached or returns an error.
  */
 async function requestReply(payload: ChatRequestInterface): Promise<MessageType[]> {
 	const response = await fetch(`${SERVER_URL}${APIRoutes.SEND_MESSAGE}`, {
@@ -118,21 +108,15 @@ async function requestReply(payload: ChatRequestInterface): Promise<MessageType[
 
 /**
  * Display the chat window and manage communication with the chatbot server.
- * @author Toby Gore + Ben Garratt
- * @param {ChatWindowProps} props - The properties passed to the component.
- * @param {MessageType[]} props.messages - The current conversation messages.
- * @param {Dispatch<SetStateAction<MessageType[]>>} props.setMessages - Updates the conversation messages.
- * @returns {ReactElement} The chatbot conversation interface.
- * @export
  */
 export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
+	const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
 	const messageViewRef = useRef<HTMLDivElement | null>(null);
 	const bottomRef = useRef<HTMLDivElement | null>(null);
 
 	/**
-	 * Smoothly scrolls the message container to the bottom after new messages render,
-	 * scheduling across two animation frames and cleaning up pending frames on update/unmount.
+	 * Smoothly scrolls the message container to the bottom after new messages render.
 	 */
 	useEffect(() => {
 		let raf1 = 0;
@@ -160,30 +144,36 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 
 	/**
 	 * Append a new message to the current conversation.
-	 * @author Toby Gore
-	 * @param {MessageType} newMessage - The message to append.
-	 * @returns {void}
 	 */
 	function appendMessage(newMessage: MessageType): void {
 		setMessages((prevMessages) => [...prevMessages, newMessage]);
 	}
 
 	/**
-	 * Send text to the chatbot server as the user's message and show Freddie's reply.
-	 * Handles the typing indicator and errors during communication.
-	 * @author Toby Gore + Ben Garratt + Dan Ball
-	 * @param {string} messageText - The trimmed message text.
-	 * @returns {Promise<void>} Resolves when the reply or an error message has been shown.
+	 * Send text to the chatbot server and show Freddie's reply.
 	 */
 	async function sendText(messageText: string): Promise<void> {
 		if (isDisabled || !isValidMessage(messageText)) return;
 		setIsDisabled(true);
 
-		const userMessage: MessageType = { id: Date.now(), text: messageText, sender: MessageTypeSender.User };
-		const payload: ChatRequestInterface = { message: userMessage, ...buildConversationContext(messages) };
+		const userMessage: MessageType = {
+			id: Date.now(),
+			text: messageText,
+			sender: MessageTypeSender.User,
+		};
+
+		const payload: ChatRequestInterface = {
+			message: userMessage,
+			...buildConversationContext(messages),
+		};
 
 		appendMessage(userMessage);
-		appendMessage({ id: userMessage.id + 1, text: '', sender: MessageTypeSender.FreddieTyping });
+
+		appendMessage({
+			id: userMessage.id + 1,
+			text: '',
+			sender: MessageTypeSender.FreddieTyping,
+		});
 
 		try {
 			const replies = await requestReply(payload);
@@ -204,10 +194,7 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 	}
 
 	/**
-	 * Show Freddie's reply messages one at a time, with a short pause between them.
-	 * @author Toby Gore + Dan Ball
-	 * @param {MessageType[]} responseMessages - Freddie's reply messages, in order.
-	 * @returns {Promise<void>} Resolves when every message has been shown.
+	 * Show Freddie's reply messages one at a time.
 	 */
 	async function showReplies(responseMessages: MessageType[]): Promise<void> {
 		for (let i = 0; i < responseMessages.length; i++) {
@@ -220,18 +207,15 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 
 	/**
 	 * Remove the typing indicator from the current conversation.
-	 * @author Toby Gore + Dan Ball
-	 * @returns {void}
 	 */
 	function removeTypingIndicator(): void {
-		setMessages((prev) => prev.filter((msg) => msg.sender !== MessageTypeSender.FreddieTyping));
+		setMessages((prev) =>
+			prev.filter((msg) => msg.sender !== MessageTypeSender.FreddieTyping)
+		);
 	}
 
 	/**
-	 * Handle the message form being submitted: read and clear the text box, then send its text.
-	 * @author Toby Gore + Ben Garratt + Dan Ball
-	 * @param {SyntheticEvent<HTMLFormElement>} event - The form submission event.
-	 * @returns {Promise<void>} Resolves when the message request has completed.
+	 * Handle the message form being submitted.
 	 */
 	async function sendMessage(event: SyntheticEvent<HTMLFormElement>): Promise<void> {
 		event.preventDefault();
@@ -245,6 +229,38 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 
 	return (
 		<section id="chat-window">
+			<div
+				style={{
+					position: 'absolute',
+					top: '16px',
+					right: '16px',
+					zIndex: 3,
+				}}
+			>
+				<SettingsButton
+					onClick={() => setIsSettingsOpen((open) => !open)}
+				/>
+			</div>
+
+			{/* Settings panel */}
+			{isSettingsOpen && (
+				<section className="settings-panel" aria-label="Settings">
+					<div className="settings-panel-header">
+						<h2>Settings</h2>
+
+						<button
+							type="button"
+							className="settings-close-button"
+							aria-label="Close settings"
+							onClick={() => setIsSettingsOpen(false)}
+						>
+							&times;
+						</button>
+					</div>
+				</section>
+			)}
+
+			
 			<div id="conversation-window">
 				<MessageView
 					messages={messages}

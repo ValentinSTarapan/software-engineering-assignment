@@ -1,6 +1,6 @@
 /**
  * file: ChatWindow.scss
- * author: Toby Gore
+ * author: Toby Gore + Ben Garratt
  * AI: 20% - Added responsive sizing and top-bar wrapping for mobile screens
  */
 
@@ -50,6 +50,40 @@
 			font-size: 1.75rem;
 			font-weight: 800;
 			margin: 0;
+		}
+	}
+
+	.settings-panel {
+		position: absolute;
+		top: 76px;
+		right: $padding;
+		z-index: 3;
+		width: min(320px, calc(100% - 2rem));
+		padding: 1rem;
+		border: 1px solid rgba($deep-burgundy, 0.3);
+		border-radius: 10px;
+		background: $cream-vintage;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+		.settings-panel-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+		}
+
+		h2 {
+			margin: 0;
+			font-size: 1.2rem;
+		}
+
+		.settings-close-button {
+			border: 0;
+			background: transparent;
+			color: inherit;
+			font-size: 1.5rem;
+			line-height: 1;
+			cursor: pointer;
 		}
 	}
 

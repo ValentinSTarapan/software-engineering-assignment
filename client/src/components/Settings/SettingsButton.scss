@@ -1,0 +1,42 @@
+/**
+ * @file SettingsButton.scss
+ * @author Ben Garratt
+ * @AI: 0%
+ */
+@use '@scss/variables' as *;
+
+#settings-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 42px;
+	height: 42px;
+	padding: 8px;
+	border: 1px solid rgba($deep-burgundy, 0.35);
+	border-radius: 8px;
+	background: transparent;
+	color: $deep-burgundy;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.2s ease;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	&:hover {
+		background-color: rgba($deep-burgundy, 0.1);
+	}
+
+	&:active {
+		transform: scale(0.96);
+	}
+
+	&:focus-visible {
+		outline: 2px solid $deep-burgundy;
+		outline-offset: 3px;
+	}
+}
