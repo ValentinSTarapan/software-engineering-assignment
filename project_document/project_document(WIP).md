@@ -280,7 +280,11 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 
 Figma. (2026). _Figma_ [Computer software]. https://www.figma.com/
 
+Flaticon. (2026). _Flaticon_ [Online icons]. https://www.flaticon.com/
+
 Gaphor. (2026). _Gaphor_ [Computer software]. https://gaphor.org/
+
+Google Fonts. (2026). _Google Fonts_ [Online Free Fonts] https://fonts.google.com/
 
 GitHub. (2026). _GitHub_ [Online software]. https://github.com/
 
