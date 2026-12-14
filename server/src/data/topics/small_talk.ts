@@ -114,5 +114,13 @@ export const SMALL_TALK_TOPICS: TopicFileInterface = {
 		],
 		followUps: ['introduction', 'favourite_song'],
 		sources: ['sensitive_topics.md: "Are you real?" (Open, honest); Name and likeness', 'sensitive_topics.md: Impact on Requirements (US-S2 note)']
+	},
+	asd: {
+		level: 'open',
+		keywords: ['asd'],
+		replies: [
+			{id: 'asd.1', parts: ['dsfnsdfdsnoifjsdoi']}
+		],
+		sources: ['Tobys voicenote']
 	}
 };
