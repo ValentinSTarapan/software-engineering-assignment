@@ -272,7 +272,7 @@ Next, it builds the reply as an array of MessageTypes with atleast 1 randomised 
   If an LLM or other generative service is used for an optional extension, explain its purpose and how it connects through Express; distinguish it explicitly from your team-built core conversation.
 -->
 
-### Front-end data
+### Front-end
 
 <p align="center">
   <img src="assets/Diagrams/client_input_diagram.png" alt="A diagram following the data flow of the user input message" width="475">
