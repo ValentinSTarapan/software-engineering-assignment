@@ -161,7 +161,8 @@ The team has decided to create a modular back-end for the following reasons:
 - Easier testing: can test individual modules. Eg: can test buildReply() without the requirement of sending HTTP requests
 - Readability: easy to explain and justify design choices due to the one-way layered nature of the source.
 
-However, as more modules are created, managing the files and the wirings becomes more complex can lead to unused code still being found in the codebase, such as 'request_validation.ts'. (See Figure X)
+However, as more modules are created, managing the files and the wirings becomes more complex can lead to unused code still being found in the codebase, such as 'request_validation.ts'. (See Figure X modularity one)
+
 
 
 
@@ -171,6 +172,10 @@ However, as more modules are created, managing the files and the wirings becomes
 
 
 <p align="center"><b><i>Figure X. Diagram showcasing the modularity of the server source code, including the controllers, routes, middleware, helpers and services</i></b></p>
+
+### Maintainability
+
+
 
 
 
