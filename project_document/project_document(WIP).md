@@ -506,6 +506,13 @@ Next, it builds the reply as an array of MessageTypes with atleast 1 randomised 
   TO BE ADDED LATER IN THE PROJECT
 -->
 
+<p align="center">
+  <img src="assets/example_chat_flow.png" alt="A flowchart representing 3 possible chat-flows" width="475">
+</p>
+
+
+<p align="center"><b><i>Figure Chat Flow. A flowchart of 3 possible chat flows with Freddie.</i></b></p>
+
 ## User experience and interface design
 
 **Dan**
@@ -534,8 +541,6 @@ Next, it builds the reply as an array of MessageTypes with atleast 1 randomised 
 # IMPLEMENTATION
 
 ## Frontend, backend and integration
-
-**Team**
 
 <!--
   Describe the implemented React frontend and Express backend, including key components, routes/endpoints, state and data flow. Show how the two parts are meaningfully integrated.
