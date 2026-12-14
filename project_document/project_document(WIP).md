@@ -129,6 +129,29 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 -->
 
 
+<!--
+  The API designed API routes required for the chatbot functionality
+-->
+
+We have identified 3 API routes required for the project funtionality:
+
+- '/' - The main page of the application
+
+- 'api/messages/send' -> Route used by a POST HTTP command used by the client when a message needs to be send to the server.
+
+- '/api/health/check' -> Route used by a GET HTTP command used by the client whenever a server connection check is needed.
+
+As we have expected the routes to be used by both the back-end and front-end, all have been grouped in a shared "APIRoutes" class that lives in the shared environment of the project.
+
+
+<p align="center">
+  <img src="assets/APIRoutes.png" alt="A picture of the APIRoutes exported class" width="475">
+</p>
+
+
+<p align="center"><b><i>Figure X. Estabilished API routes class</i></b></p>
+
+
 <p align="center">
   <img src="assets/Diagrams/data_flow_diagram.png" alt="A high-level diagram explaining the communication between the front end and the back end" width="475">
 </p>
