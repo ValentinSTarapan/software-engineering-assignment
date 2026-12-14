@@ -212,7 +212,7 @@ The client then awaits for the server to send back a populated array of MessageT
 The server catches the JSON file sent by the client, verifies the validity of the JSON. Once identified as valid, it matches it with topics stored in the Conversation Data via keywords, options and redirects.
 Next, it builds the reply as an array of MessageTypes with atleast 1 randomised element within the matched topic and sends it back to the client.
 
-
+### Front-end data flow
 
 <p align="center">
   <img src="assets/Diagrams/client_input_diagram.png" alt="A diagram following the data flow of the user input message" width="475">
