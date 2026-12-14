@@ -47,6 +47,15 @@ export default function App(): ReactElement {
 	];
 
 	const [messages, setMessages] = useState<MessageType[]>(testData);
+	const [useFancyFonts, setUseFancyFonts] = useState<boolean>(() => {
+		return localStorage.getItem('useFancyFonts') !== 'false';
+	});
+
+	/** Update the shared font preference and persist it for future visits. */
+	function updateFancyFonts(enabled: boolean): void {
+		setUseFancyFonts(enabled);
+		localStorage.setItem('useFancyFonts', String(enabled));
+	}
 
 	/**
 	 * Replaces the current chat messages with an uploaded chat history.
@@ -59,7 +68,7 @@ export default function App(): ReactElement {
 	}
 
 	return (
-		<main id="app">
+		<main id="app" className={useFancyFonts ? '' : 'plain-fonts'}>
 			<FreddieTabWindow
 				messages={messages}
 				onUpload={uploadMessages}
@@ -68,6 +77,8 @@ export default function App(): ReactElement {
 			<ChatWindow
 				messages={messages}
 				setMessages={setMessages}
+				useFancyFonts={useFancyFonts}
+				setUseFancyFonts={updateFancyFonts}
 			/>
 		</main>
 	);
