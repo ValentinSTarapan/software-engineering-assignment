@@ -127,7 +127,7 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 <!--
   Justify significant design decisions (e.g. API routes, component boundaries, how state is managed, how data is organised, or choices supporting modularity and maintainability).
 -->
-
+### API Routing
 
 <!--
   The API designed API routes required for the chatbot functionality
@@ -141,7 +141,7 @@ We have identified 3 API routes required for the project funtionality:
 
 - '/api/health/check' -> Route used by a GET HTTP command used by the client whenever a server connection check is needed.
 
-As we have expected the routes to be used by both the back-end and front-end, all have been grouped in a shared "APIRoutes" class that lives in the shared environment of the project.
+As we have expected the routes to be used by both the back-end and front-end, all have been grouped in a shared "APIRoutes" class that lives in the shared environment of the project. (Figure X)
 
 
 <p align="center">
@@ -151,7 +151,30 @@ As we have expected the routes to be used by both the back-end and front-end, al
 
 <p align="center"><b><i>Figure X. Estabilished API routes class</i></b></p>
 
+### Modularity
 
+The team has decided to create a modular back-end for the following reasons:
+
+- Spearation of concerns: middleware, controllers, services and helpers have their own files, reducing the amount of code and making it easy to reason
+- Reusability: types, such as 'MessageType' live in one place, making it so all actors agree on a singular contract
+- Work efficiency: increases the amount of paralel work that can be accomplished and reduces the number of conflicts
+- Easier testing: can test individual modules. Eg: can test buildReply() without the requirement of sending HTTP requests
+- Readability: easy to explain and justify design choices due to the one-way layered nature of the source.
+
+However, as more modules are created, managing the files and the wirings becomes more complex can lead to unused code still being found in the codebase, such as 'request_validation.ts'. (See Figure X)
+
+
+
+<p align="center">
+  <img src="assets/Diagrams/modularity_diagram.png" alt="A diagram showcasing the modularity within the server source" width="475">
+</p>
+
+
+<p align="center"><b><i>Figure X. Diagram showcasing the modularity of the server source code, including the controllers, routes, middleware, helpers and services</i></b></p>
+
+
+
+### Application data flow
 <p align="center">
   <img src="assets/Diagrams/data_flow_diagram.png" alt="A high-level diagram explaining the communication between the front end and the back end" width="475">
 </p>
