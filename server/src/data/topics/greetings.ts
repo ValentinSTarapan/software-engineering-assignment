@@ -27,7 +27,7 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
 	},
 	introduction: {
 		level: 'open',
-		keywords: ['who are you', 'who is this', 'my name is', 'introduce yourself'],
+		keywords: ['who are you', 'who is this', 'my name is', 'introduce yourself', 'your name'],
 		replies: [
 			{
 				id: 'introduction.1',
@@ -37,8 +37,13 @@ export const GREETINGS_TOPICS: TopicFileInterface = {
 				id: 'introduction.2',
 				parts: ['Born Farrokh Bulsara in Stone Town, Zanzibar, before taking to the stage with Queen.'],
 			},
+			{
+				id: 'introduction.3',
+				parts: ['Call me Mr. Fahrenheit, darling — travelling at the speed of light!'],
+				song: 'Don’t Stop Me Now',
+			},
 		],
-		sources: ['Freddie Mercury biography'],
+		sources: ['Freddie Mercury biography', "Queen - Don't Stop Me Now"],
 		options: [
 			{
 				label: 'Where did you grow up?',

@@ -6,7 +6,7 @@
 
 import { type ReactElement } from 'react';
 import './Message.scss';
-import { MessageTypeSender, type MessageType } from '../../../../shared/src/index';
+import { MessageTypeSender, SERVER_URL, type MessageType } from '../../../../shared/src/index';
 import placeholderImage from '../../assets/placeholder_img.png';
 import { LinkMessage } from '../LinkMessage/LinkMessage';
 
@@ -43,7 +43,7 @@ export function Message({ message }: MessageProps): ReactElement {
 				<div className={`message ${message.sender}`}>
 					<div className="aud-bubble">
 						<audio
-							src={message['media-src'] ?? ''}
+							src={resolveMediaSrc(message['media-src'])}
 							autoPlay
 							controls
 							preload="metadata"
@@ -82,4 +82,10 @@ export function Message({ message }: MessageProps): ReactElement {
 				</div>
 			);
 	}
+}
+
+function resolveMediaSrc(src: string | undefined): string {
+	if (!src) return '';
+	if (src.startsWith('http://') || src.startsWith('https://')) return src;
+	return `${SERVER_URL}${src.startsWith('/') ? '' : '/'}${src}`;
 }
