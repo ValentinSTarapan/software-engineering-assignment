@@ -132,6 +132,7 @@ AI tools may be used but must be acknowledged. The core conversational functiona
 <!--
   The API designed API routes required for the chatbot functionality
 -->
+As the project is required to use a React front-end and an Express back-end, the project will use API routes in order to accomplish communication between the two.
 
 We have identified 3 API routes required for the project funtionality:
 
