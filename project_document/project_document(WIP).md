@@ -214,11 +214,6 @@ The server catches the JSON file sent by the client, verifies the validity of th
 Next, it builds the reply as an array of MessageTypes with atleast 1 randomised element within the matched topic and sends it back to the client.
 
 
-
-
-- TO BE ADDED LATER IN THE PROJECT
-- CAN DO DATA FLOW
-
 ## Conversational interaction design
 
 **Sorin & Toby**
