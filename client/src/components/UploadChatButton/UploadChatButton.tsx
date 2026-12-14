@@ -22,6 +22,11 @@ interface UploadChatButtonProps {
 }
 
 /**
+ * Supported chat file format version.
+ */
+const CHAT_FORMAT_VERSION = 1;
+
+/**
  * Checks whether parsed JSON data is a valid array of chat messages.
  * Each message must contain a numeric ID, string text, and a valid sender.
  * @param {unknown} data - The parsed JSON data to validate.
@@ -43,6 +48,29 @@ function isMessageArray(data: unknown): data is MessageType[] {
         (candidate.sender === "user" || candidate.sender === "freddie")
       );
     })
+  );
+}
+
+/**
+ * Checks whether the uploaded file has a supported format version
+ * and contains a valid array of chat messages.
+ *
+ * @param {unknown} data - The parsed JSON data.
+ * @returns {data is { formatVersion: number; messages: MessageType[] }}
+ * True if the file is valid and supported.
+ */
+function isValidChatFile(
+  data: unknown,
+): data is { formatVersion: number; messages: MessageType[] } {
+  if (typeof data !== "object" || data === null) {
+    return false;
+  }
+
+  const candidate = data as Record<string, unknown>;
+
+  return (
+    candidate.formatVersion === CHAT_FORMAT_VERSION &&
+    isMessageArray(candidate.messages)
   );
 }
 
@@ -78,16 +106,38 @@ export function UploadChatButton({
       const fileContents = await file.text();
       const chatHistory: unknown = JSON.parse(fileContents);
 
-      if (!isMessageArray(chatHistory)) {
-        throw new Error("Invalid chat history format");
+      if (typeof chatHistory !== "object" || chatHistory === null) {
+        throw new Error("Invalid chat file.");
       }
 
-      onUpload(chatHistory);
+      const candidate = chatHistory as Record<string, unknown>;
+
+      if (candidate.formatVersion !== CHAT_FORMAT_VERSION) {
+        throw new Error(
+          "This chat file uses an unsupported format version. Please upload a supported chat file.",
+        );
+      }
+
+      if (!isValidChatFile(chatHistory)) {
+        throw new Error(
+          "This file is not a valid chat history. Please select a valid chat file.",
+        );
+      }
+
+      // Only update the current chat after all validation succeeds.
+      onUpload(chatHistory.messages);
 
       alert("Chat history uploaded successfully!");
     } catch (error) {
       console.error("Failed to upload chat:", error);
-      alert("Unable to upload chat. Please select a valid chat JSON file.");
+
+      if (error instanceof Error && error.message.includes("unsupported format version")) {
+        alert(error.message);
+      } else {
+        alert(
+          "Unable to upload chat. This file is invalid or corrupted. Your current chat has not been changed.",
+        );
+      }
     } finally {
       event.target.value = "";
     }
