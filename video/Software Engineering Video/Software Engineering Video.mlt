@@ -1,0 +1,1100 @@
+<?xml version="1.0" standalone="no"?>
+<mlt LC_NUMERIC="C" version="7.43.0" title="Shotcut version 26.11.15" producer="main_bin">
+  <profile description="PAL 4:3 DV or DVD" width="3840" height="2160" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="16" display_aspect_den="9" frame_rate_num="60000" frame_rate_den="1001" colorspace="709"/>
+  <chain id="chain0" out="00:00:18.218">
+    <property name="length">00:00:18.235</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-31-02 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.8333</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1196</property>
+    <property name="meta.media.0.codec.height">1080</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">9571737</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:31:02.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:31:02.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:31:02</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">179</property>
+    <property name="meta.media.frame_rate_den">6</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1196</property>
+    <property name="meta.media.height">1080</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">cb1cf89f88b79fd3f921b8e5b8174cc9</property>
+    <property name="xml">was here</property>
+  </chain>
+  <chain id="chain1" out="00:00:18.218">
+    <property name="length">00:00:18.235</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-31-02 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.8333</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1196</property>
+    <property name="meta.media.0.codec.height">1080</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">9571737</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:31:02.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:31:02.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:31:02</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">179</property>
+    <property name="meta.media.frame_rate_den">6</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1196</property>
+    <property name="meta.media.height">1080</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">cb1cf89f88b79fd3f921b8e5b8174cc9</property>
+    <property name="xml">was here</property>
+  </chain>
+  <chain id="chain2" out="00:00:34.001">
+    <property name="length">00:00:34.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.75</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">11414101</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:33:26</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">119</property>
+    <property name="meta.media.frame_rate_den">4</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">71a9a8178ab2ae9bc83fc7af5f476b90</property>
+    <property name="xml">was here</property>
+  </chain>
+  <chain id="chain3" out="00:00:19.903">
+    <property name="length">00:00:19.920</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-35-30 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.6667</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">10823290</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:35:30.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:35:30.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:35:30</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">89</property>
+    <property name="meta.media.frame_rate_den">3</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">9231a34c8d96c99b5bf6540f20c996b4</property>
+    <property name="xml">was here</property>
+  </chain>
+  <playlist id="main_bin">
+    <property name="shotcut:colorTransfer">sdr</property>
+    <property name="xml_retain">1</property>
+    <entry producer="chain0" in="00:00:00.000" out="00:00:18.218"/>
+    <entry producer="chain1" in="00:00:00.000" out="00:00:18.218"/>
+    <entry producer="chain2" in="00:00:00.000" out="00:00:34.001"/>
+    <entry producer="chain3" in="00:00:00.000" out="00:00:19.903"/>
+  </playlist>
+  <producer id="black" in="00:00:00.000" out="00:04:09.760">
+    <property name="length">00:04:09.776</property>
+    <property name="eof">pause</property>
+    <property name="resource">0</property>
+    <property name="aspect_ratio">1</property>
+    <property name="mlt_service">color</property>
+    <property name="mlt_image_format">rgba</property>
+    <property name="set.test_audio">0</property>
+  </producer>
+  <playlist id="background">
+    <entry producer="black" in="00:00:00.000" out="00:04:09.760"/>
+  </playlist>
+  <producer id="producer0" in="00:00:00.000" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/Screenshots/Screenshot from 2026-12-14 18-48-21.png</property>
+    <property name="ttl">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="meta.media.progressive">1</property>
+    <property name="seekable">1</property>
+    <property name="format">2</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="mlt_service">qimage</property>
+    <property name="creation_time">2026-12-14T18:48:21</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">0f1f818d9669f4c9c8601a8fb8ef3ce9</property>
+    <property name="shotcut:caption">Screenshot from 2026-12-14 18-48-21.png</property>
+  </producer>
+  <chain id="chain4" out="00:00:18.218">
+    <property name="length">00:00:18.235</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-31-02 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.8333</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1196</property>
+    <property name="meta.media.0.codec.height">1080</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">9571737</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:31:02.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:31:02.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:31:02</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">179</property>
+    <property name="meta.media.frame_rate_den">6</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1196</property>
+    <property name="meta.media.height">1080</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">cb1cf89f88b79fd3f921b8e5b8174cc9</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-31-02 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+  </chain>
+  <chain id="chain5" out="00:00:34.001">
+    <property name="length">00:00:34.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.75</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">11414101</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:33:26</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">119</property>
+    <property name="meta.media.frame_rate_den">4</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">71a9a8178ab2ae9bc83fc7af5f476b90</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+  </chain>
+  <chain id="chain6" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.75</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">11414101</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:33:26</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">119</property>
+    <property name="meta.media.frame_rate_den">4</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">71a9a8178ab2ae9bc83fc7af5f476b90</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+    <link id="link0" in="00:00:12.713" out="00:00:13.697">
+      <property name="mlt_service">timeremap</property>
+      <property name="shotcut:filter">speedForward</property>
+      <property name="speed_map">00:00:00.000|=0</property>
+      <property name="speed">0</property>
+    </link>
+  </chain>
+  <chain id="chain7" out="00:00:34.001">
+    <property name="length">00:00:34.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.75</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">11414101</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:33:26</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">119</property>
+    <property name="meta.media.frame_rate_den">4</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">71a9a8178ab2ae9bc83fc7af5f476b90</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+  </chain>
+  <chain id="chain8" out="00:00:34.001">
+    <property name="length">00:00:34.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.75</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">11414101</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:33:26</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">119</property>
+    <property name="meta.media.frame_rate_den">4</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">71a9a8178ab2ae9bc83fc7af5f476b90</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+  </chain>
+  <chain id="chain9" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.75</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">11414101</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:33:26</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">119</property>
+    <property name="meta.media.frame_rate_den">4</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">71a9a8178ab2ae9bc83fc7af5f476b90</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+    <link id="link1" in="00:00:33.934" out="00:00:35.769">
+      <property name="mlt_service">timeremap</property>
+      <property name="shotcut:filter">speedForward</property>
+      <property name="speed_map">00:00:00.000|=0</property>
+      <property name="speed">0</property>
+    </link>
+  </chain>
+  <chain id="chain10" out="00:00:19.903">
+    <property name="length">00:00:19.920</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-35-30 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.6667</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">10823290</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:35:30.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:35:30.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:35:30</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">89</property>
+    <property name="meta.media.frame_rate_den">3</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">9231a34c8d96c99b5bf6540f20c996b4</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-35-30 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+  </chain>
+  <chain id="chain11" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-35-30 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.6667</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">10823290</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:35:30.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:35:30.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:35:30</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">89</property>
+    <property name="meta.media.frame_rate_den">3</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">9231a34c8d96c99b5bf6540f20c996b4</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-35-30 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+    <link id="link2" in="00:00:19.887" out="00:00:21.555">
+      <property name="mlt_service">timeremap</property>
+      <property name="shotcut:filter">speedForward</property>
+      <property name="speed_map">00:00:00.000|=0</property>
+      <property name="speed">0</property>
+    </link>
+  </chain>
+  <producer id="producer1" in="00:00:00.000" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/downloads/client_input_diagram.png</property>
+    <property name="ttl">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="meta.media.progressive">1</property>
+    <property name="seekable">1</property>
+    <property name="format">1</property>
+    <property name="meta.media.width">2352</property>
+    <property name="meta.media.height">1104</property>
+    <property name="mlt_service">qimage</property>
+    <property name="creation_time">2026-12-14T18:51:24</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">a66a6b4ccb44f813f509a8e158f566c3</property>
+    <property name="shotcut:caption">client_input_diagram.png</property>
+  </producer>
+  <producer id="producer2" in="00:00:00.000" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/downloads/data_flow_diagram.png</property>
+    <property name="ttl">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="meta.media.progressive">1</property>
+    <property name="seekable">1</property>
+    <property name="format">1</property>
+    <property name="meta.media.width">2163</property>
+    <property name="meta.media.height">4488</property>
+    <property name="mlt_service">qimage</property>
+    <property name="creation_time">2026-12-14T18:51:46</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">a914a49c3d0f0bc91fbaccc6f9c96995</property>
+    <property name="shotcut:caption">data_flow_diagram.png</property>
+  </producer>
+  <producer id="producer3" in="00:00:00.000" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/downloads/modularity_diagram.png</property>
+    <property name="ttl">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="meta.media.progressive">1</property>
+    <property name="seekable">1</property>
+    <property name="format">2</property>
+    <property name="meta.media.width">2352</property>
+    <property name="meta.media.height">2685</property>
+    <property name="mlt_service">qimage</property>
+    <property name="creation_time">2026-12-14T18:51:58</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">062dc3e7efd35a19f499a3acfc8a60e3</property>
+    <property name="shotcut:caption">modularity_diagram.png</property>
+  </producer>
+  <producer id="producer4" in="00:00:00.000" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/downloads/server_message_path.png</property>
+    <property name="ttl">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="meta.media.progressive">1</property>
+    <property name="seekable">1</property>
+    <property name="format">1</property>
+    <property name="meta.media.width">2352</property>
+    <property name="meta.media.height">1815</property>
+    <property name="mlt_service">qimage</property>
+    <property name="creation_time">2026-12-14T18:52:07</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">8c0ed9b30c5bcf119ff3f5021641bbb7</property>
+    <property name="shotcut:caption">server_message_path.png</property>
+  </producer>
+  <producer id="producer5" in="00:00:00.000" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/downloads/APIRoutes.png</property>
+    <property name="ttl">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="meta.media.progressive">1</property>
+    <property name="seekable">1</property>
+    <property name="format">2</property>
+    <property name="meta.media.width">925</property>
+    <property name="meta.media.height">231</property>
+    <property name="mlt_service">qimage</property>
+    <property name="creation_time">2026-12-14T22:34:51</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">8378cd43f7a63393b203db08ec1d8a59</property>
+    <property name="shotcut:caption">APIRoutes.png</property>
+  </producer>
+  <producer id="producer6" in="00:00:00.000" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/downloads/data_code_snippet.png</property>
+    <property name="ttl">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="meta.media.progressive">1</property>
+    <property name="seekable">1</property>
+    <property name="format">2</property>
+    <property name="meta.media.width">1391</property>
+    <property name="meta.media.height">240</property>
+    <property name="mlt_service">qimage</property>
+    <property name="creation_time">2026-12-14T22:34:54</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">cba6f7aa440ff94f054cec0a33d06bb8</property>
+    <property name="shotcut:caption">data_code_snippet.png</property>
+  </producer>
+  <producer id="producer7" in="00:00:00.000" out="03:60:00.000">
+    <property name="length">04:00:00.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/downloads/example_chat_flow.png</property>
+    <property name="ttl">1</property>
+    <property name="aspect_ratio">1</property>
+    <property name="meta.media.progressive">1</property>
+    <property name="seekable">1</property>
+    <property name="format">2</property>
+    <property name="meta.media.width">2352</property>
+    <property name="meta.media.height">2949</property>
+    <property name="mlt_service">qimage</property>
+    <property name="creation_time">2026-12-14T22:34:57</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">0d6e0c3d9f932a37872534b6f6ec9fc9</property>
+    <property name="shotcut:caption">example_chat_flow.png</property>
+  </producer>
+  <chain id="chain12" out="00:00:19.903">
+    <property name="length">00:00:19.920</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-35-30 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.6667</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">10823290</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:35:30.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:35:30.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:35:30</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">89</property>
+    <property name="meta.media.frame_rate_den">3</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">9231a34c8d96c99b5bf6540f20c996b4</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-35-30 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+  </chain>
+  <chain id="chain13" out="00:00:34.001">
+    <property name="length">00:00:34.017</property>
+    <property name="eof">pause</property>
+    <property name="resource">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">video</property>
+    <property name="meta.media.0.stream.frame_rate">29.75</property>
+    <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.width">1352</property>
+    <property name="meta.media.0.codec.height">1076</property>
+    <property name="meta.media.0.codec.rotate">0</property>
+    <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+    <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+    <property name="meta.media.0.codec.colorspace">709</property>
+    <property name="meta.media.0.codec.color_trc">1</property>
+    <property name="meta.media.0.codec.name">h264</property>
+    <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+    <property name="meta.media.0.codec.bit_rate">11414101</property>
+    <property name="meta.attr.0.stream.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+    <property name="meta.attr.0.stream.encoder.markup">Lavc63.1.102 libx264</property>
+    <property name="meta.attr.major_brand.markup">isom</property>
+    <property name="meta.attr.minor_version.markup">512</property>
+    <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+    <property name="meta.attr.creation_time.markup">2026-12-14T18:33:26.000000Z</property>
+    <property name="meta.attr.encoder.markup">Lavf63.1.102</property>
+    <property name="seekable">1</property>
+    <property name="meta.media.sample_aspect_num">1</property>
+    <property name="meta.media.sample_aspect_den">1</property>
+    <property name="format">3</property>
+    <property name="audio_index">-1</property>
+    <property name="video_index">0</property>
+    <property name="creation_time">2026-12-14T18:33:26</property>
+    <property name="vstream">0</property>
+    <property name="meta.media.frame_rate_num">119</property>
+    <property name="meta.media.frame_rate_den">4</property>
+    <property name="meta.media.colorspace">709</property>
+    <property name="meta.media.color_trc">1</property>
+    <property name="meta.media.has_b_frames">0</property>
+    <property name="meta.media.width">1352</property>
+    <property name="meta.media.height">1076</property>
+    <property name="meta.media.aspect_ratio">1</property>
+    <property name="meta.media.color_range">mpeg</property>
+    <property name="shotcut:hash">71a9a8178ab2ae9bc83fc7af5f476b90</property>
+    <property name="shotcut:caption">Screencast from 2026-12-14 18-33-25 - Converted.mp4</property>
+    <property name="xml">was here</property>
+    <property name="meta.media.top_field_first">0</property>
+    <property name="meta.media.progressive">1</property>
+  </chain>
+  <playlist id="playlist0">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V1</property>
+    <entry producer="producer0" in="00:00:00.000" out="00:00:22.339"/>
+    <entry producer="chain4" in="00:00:00.000" out="00:00:15.782"/>
+    <entry producer="chain5" in="00:00:00.000" out="00:00:12.696"/>
+    <entry producer="chain6" in="00:00:12.713" out="00:00:13.697"/>
+    <entry producer="chain7" in="00:00:12.713" out="00:00:17.084"/>
+    <entry producer="chain8" in="00:00:22.873" out="00:00:33.917"/>
+    <entry producer="chain9" in="00:00:33.934" out="00:00:35.769"/>
+    <entry producer="chain10" in="00:00:00.000" out="00:00:19.870"/>
+    <entry producer="chain11" in="00:00:19.887" out="00:00:21.555"/>
+    <entry producer="producer1" in="00:00:00.000" out="00:00:14.264"/>
+    <entry producer="producer2" in="00:00:00.000" out="00:00:14.248"/>
+    <entry producer="producer3" in="00:00:00.000" out="00:00:16.049"/>
+    <entry producer="producer4" in="00:00:00.000" out="00:00:14.414"/>
+    <entry producer="producer5" in="00:00:00.000" out="00:00:10.694"/>
+    <entry producer="producer6" in="00:00:00.000" out="00:00:12.696"/>
+    <entry producer="producer7" in="00:00:00.000" out="00:00:20.988"/>
+    <entry producer="chain12" in="00:00:19.887" out="00:00:19.887"/>
+    <entry producer="chain13" in="00:00:33.934" out="00:00:33.984"/>
+    <filter id="filter0">
+      <property name="iec_scale">1</property>
+      <property name="prefix">meta.audio.track.1.audio_level.</property>
+      <property name="mlt_service">audiolevel</property>
+      <property name="shotcut:filter">audioLevel</property>
+      <property name="shotcut:hidden">1</property>
+      <property name="shotcut:hiddenPosition">post</property>
+    </filter>
+  </playlist>
+  <chain id="chain14" out="00:04:04.271">
+    <property name="length">00:04:04.288</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/bournemouth/software engineering/software-engineering-assignment/video/voice over.mp3</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">audio</property>
+    <property name="meta.media.0.codec.sample_fmt">fltp</property>
+    <property name="meta.media.0.codec.sample_rate">44100</property>
+    <property name="meta.media.0.codec.channels">2</property>
+    <property name="meta.media.0.codec.layout">stereo</property>
+    <property name="meta.media.0.codec.name">mp3float</property>
+    <property name="meta.media.0.codec.long_name">MP3 (MPEG audio layer 3)</property>
+    <property name="meta.media.0.codec.bit_rate">135611</property>
+    <property name="meta.attr.0.stream.encoder.markup">LAME3.100</property>
+    <property name="seekable">1</property>
+    <property name="audio_index">0</property>
+    <property name="video_index">-1</property>
+    <property name="creation_time">2026-12-14T16:33:55</property>
+    <property name="astream">0</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">1145b2d6e1e92de812b961acd392faa7</property>
+    <property name="shotcut:caption">voice over.mp3</property>
+    <property name="xml">was here</property>
+  </chain>
+  <chain id="chain15" out="00:00:04.071">
+    <property name="length">00:00:04.087</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/bournemouth/software engineering/software-engineering-assignment/server/public/assets/tunderbolts_and_lightning.mp3</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">audio</property>
+    <property name="meta.media.0.codec.sample_fmt">fltp</property>
+    <property name="meta.media.0.codec.sample_rate">44100</property>
+    <property name="meta.media.0.codec.channels">2</property>
+    <property name="meta.media.0.codec.layout">stereo</property>
+    <property name="meta.media.0.codec.name">mp3float</property>
+    <property name="meta.media.0.codec.long_name">MP3 (MPEG audio layer 3)</property>
+    <property name="meta.media.0.codec.bit_rate">320000</property>
+    <property name="meta.attr.0.stream.encoder.markup">LAME3.100</property>
+    <property name="meta.attr.track.markup">1</property>
+    <property name="meta.attr.genre.markup">Rock; Classic Rock</property>
+    <property name="meta.attr.album.markup">Queen Greatest Hits</property>
+    <property name="meta.attr.artist.markup">Queen</property>
+    <property name="meta.attr.TXXX.markup">1981</property>
+    <property name="meta.attr.title.markup">Bohemian Rhapsody</property>
+    <property name="seekable">1</property>
+    <property name="audio_index">0</property>
+    <property name="video_index">-1</property>
+    <property name="creation_time">2026-12-14T18:42:34</property>
+    <property name="astream">0</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">a69d71ce1b04683f611f5f4f2773a0ea</property>
+    <property name="shotcut:caption">tunderbolts_and_lightning.mp3</property>
+  </chain>
+  <chain id="chain16" out="00:04:04.271">
+    <property name="length">00:04:04.288</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/bournemouth/software engineering/software-engineering-assignment/video/voice over.mp3</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">audio</property>
+    <property name="meta.media.0.codec.sample_fmt">fltp</property>
+    <property name="meta.media.0.codec.sample_rate">44100</property>
+    <property name="meta.media.0.codec.channels">2</property>
+    <property name="meta.media.0.codec.layout">stereo</property>
+    <property name="meta.media.0.codec.name">mp3float</property>
+    <property name="meta.media.0.codec.long_name">MP3 (MPEG audio layer 3)</property>
+    <property name="meta.media.0.codec.bit_rate">135611</property>
+    <property name="meta.attr.0.stream.encoder.markup">LAME3.100</property>
+    <property name="seekable">1</property>
+    <property name="audio_index">0</property>
+    <property name="video_index">-1</property>
+    <property name="creation_time">2026-12-14T16:33:55</property>
+    <property name="astream">0</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">1145b2d6e1e92de812b961acd392faa7</property>
+    <property name="shotcut:caption">voice over.mp3</property>
+  </chain>
+  <playlist id="playlist1">
+    <property name="shotcut:audio">1</property>
+    <property name="shotcut:name">A1</property>
+    <entry producer="chain14" in="00:00:00.000" out="00:00:59.009"/>
+    <blank length="00:00:01.401"/>
+    <entry producer="chain15" in="00:00:00.000" out="00:00:04.071"/>
+    <entry producer="chain16" in="00:00:59.026" out="00:04:04.271"/>
+    <filter id="filter1">
+      <property name="iec_scale">1</property>
+      <property name="prefix">meta.audio.track.2.audio_level.</property>
+      <property name="mlt_service">audiolevel</property>
+      <property name="shotcut:filter">audioLevel</property>
+      <property name="shotcut:hidden">1</property>
+      <property name="shotcut:hiddenPosition">post</property>
+    </filter>
+  </playlist>
+  <chain id="chain17" out="00:00:01.885">
+    <property name="length">00:00:01.902</property>
+    <property name="eof">pause</property>
+    <property name="resource">/home/toby/bournemouth/software engineering/software-engineering-assignment/server/public/assets/another_one_bites_the_dust.mp3</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="meta.media.nb_streams">1</property>
+    <property name="meta.media.0.stream.type">audio</property>
+    <property name="meta.media.0.codec.sample_fmt">fltp</property>
+    <property name="meta.media.0.codec.sample_rate">44100</property>
+    <property name="meta.media.0.codec.channels">2</property>
+    <property name="meta.media.0.codec.layout">stereo</property>
+    <property name="meta.media.0.codec.name">mp3float</property>
+    <property name="meta.media.0.codec.long_name">MP3 (MPEG audio layer 3)</property>
+    <property name="meta.media.0.codec.bit_rate">320000</property>
+    <property name="meta.attr.0.stream.encoder.markup">LAME3.100</property>
+    <property name="meta.attr.track.markup">2</property>
+    <property name="meta.attr.genre.markup">Rock; Classic Rock</property>
+    <property name="meta.attr.album.markup">Queen Greatest Hits</property>
+    <property name="meta.attr.artist.markup">Queen</property>
+    <property name="meta.attr.TXXX.markup">1981</property>
+    <property name="meta.attr.title.markup">Another One Bites The Dust</property>
+    <property name="seekable">1</property>
+    <property name="audio_index">0</property>
+    <property name="video_index">-1</property>
+    <property name="creation_time">2026-12-14T18:42:34</property>
+    <property name="astream">0</property>
+    <property name="shotcut:skipConvert">1</property>
+    <property name="shotcut:hash">e9c76fb8a26555c501fe7a8ed05b426c</property>
+    <property name="shotcut:caption">another_one_bites_the_dust.mp3</property>
+  </chain>
+  <playlist id="playlist2">
+    <property name="shotcut:audio">1</property>
+    <property name="shotcut:name">A2</property>
+    <blank length="00:00:51.868"/>
+    <entry producer="chain17" in="00:00:00.000" out="00:00:01.885"/>
+    <filter id="filter2">
+      <property name="iec_scale">1</property>
+      <property name="prefix">meta.audio.track.3.audio_level.</property>
+      <property name="mlt_service">audiolevel</property>
+      <property name="shotcut:filter">audioLevel</property>
+      <property name="shotcut:hidden">1</property>
+      <property name="shotcut:hiddenPosition">post</property>
+    </filter>
+  </playlist>
+  <tractor id="tractor0" title="Shotcut version 26.11.15" in="00:00:00.000" out="00:04:09.760">
+    <property name="shotcut:colorTransfer">sdr</property>
+    <property name="shotcut">1</property>
+    <property name="shotcut:projectAudioChannels">2</property>
+    <property name="shotcut:projectFolder">1</property>
+    <property name="shotcut:processingMode">Native8Cpu</property>
+    <property name="shotcut:scaleFactor">0.213794</property>
+    <property name="shotcut:skipConvert">0</property>
+    <property name="shotcut:trackHeight">53</property>
+    <track producer="background"/>
+    <track producer="playlist0"/>
+    <track producer="playlist1" hide="video"/>
+    <track producer="playlist2" hide="video"/>
+    <transition id="transition0">
+      <property name="a_track">0</property>
+      <property name="b_track">1</property>
+      <property name="compositing">0</property>
+      <property name="distort">0</property>
+      <property name="rotate_center">0</property>
+      <property name="mlt_service">qtblend</property>
+      <property name="threads">0</property>
+      <property name="disable">1</property>
+    </transition>
+    <transition id="transition1">
+      <property name="a_track">0</property>
+      <property name="b_track">1</property>
+      <property name="duck_threshold">0</property>
+      <property name="duck_attenuation">-12</property>
+      <property name="duck_level">0</property>
+      <property name="duck_fade_in">1500</property>
+      <property name="duck_fade_out">250</property>
+      <property name="prefix">meta.audio.track.1.</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+    <transition id="transition2">
+      <property name="a_track">0</property>
+      <property name="b_track">2</property>
+      <property name="duck_threshold">0</property>
+      <property name="duck_attenuation">-12</property>
+      <property name="duck_level">0</property>
+      <property name="duck_fade_in">1500</property>
+      <property name="duck_fade_out">250</property>
+      <property name="prefix">meta.audio.track.2.</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+      <property name="shotcut:duck_threshold">-12</property>
+      <property name="shotcut:duck_enabled">0</property>
+    </transition>
+    <transition id="transition3">
+      <property name="a_track">0</property>
+      <property name="b_track">3</property>
+      <property name="duck_threshold">0</property>
+      <property name="duck_attenuation">-12</property>
+      <property name="duck_level">0</property>
+      <property name="duck_fade_in">1500</property>
+      <property name="duck_fade_out">250</property>
+      <property name="prefix">meta.audio.track.3.</property>
+      <property name="mlt_service">mix</property>
+      <property name="always_active">1</property>
+      <property name="sum">1</property>
+    </transition>
+  </tractor>
+</mlt>

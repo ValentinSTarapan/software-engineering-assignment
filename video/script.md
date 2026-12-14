@@ -12,7 +12,7 @@
 1. **Introduction & Team Credits**
     - _Visual:_ Open the web application on desktop and show the title/credits overlay listing Toby Gore, Dan Ball, Ben Garratt, and Valentin-Sorin Tarapan alongside the Freddie Mercury visual theme.
     - _Narration:_ "Hello, and welcome to our demonstration of the interactive Freddie Mercury conversational experience, developed by Toby Gore, Dan Ball, Ben Garratt, and Valentin-Sorin Tarapan. We chose Freddie Mercury because his music, stage presence, and personality span generations, making him an engaging figure for users of all ages to explore through conversation."
-2. **Interface Polish & Responsive Layout**
+2. **Interface Polish & Responsive  Layout**
     - _Visual:_ Highlight the cohesive colour palette, typography, and layout hierarchy, then resize the browser window or switch to mobile view to show responsive adaptation.
     - _Narration:_ "The interface pairs a context-appropriate visual design with clear layout hierarchy and responsive behaviour across desktop and mobile viewports, so the chat remains legible and easy to use on different screen sizes."
 
