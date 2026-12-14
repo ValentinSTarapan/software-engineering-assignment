@@ -47,6 +47,8 @@ interface ChatWindowProps {
     setUseBackgroundImage: (enabled: boolean) => void;
     fontSize: 'small' | 'medium' | 'large';
     setFontSize: (size: 'small' | 'medium' | 'large') => void;
+	highContrast: boolean;
+	setHighContrast: (enabled: boolean) => void;
 }
 
 function waitMs(ms: number): Promise<void> {
@@ -141,6 +143,8 @@ export function ChatWindow({
 	setUseBackgroundImage,
 	fontSize,
 	setFontSize,
+	highContrast,
+	setHighContrast
 }: ChatWindowProps): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
 	const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
@@ -310,6 +314,14 @@ export function ChatWindow({
 							type="checkbox"
 							checked={useBackgroundImage}
 							onChange={(event) => setUseBackgroundImage(event.target.checked)}
+						/>
+					</label>
+					<label className="settings-option">
+						<span>High contrast mode</span>
+						<input
+							type="checkbox"
+							checked={highContrast}
+							onChange={(event) => setHighContrast(event.target.checked)}
 						/>
 					</label>
 				</section>

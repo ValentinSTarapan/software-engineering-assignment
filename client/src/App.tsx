@@ -87,6 +87,15 @@ export default function App(): ReactElement {
 		setUseBackgroundImage(enabled);
 		localStorage.setItem('useBackgroundImage', String(enabled));
 	}
+	const [highContrast, setHighContrast] = useState<boolean>(() => {
+		return localStorage.getItem('highContrast') === 'true';
+	});
+
+	/** Update and save the high contrast preference. */
+	function updateHighContrast(enabled: boolean): void {
+		setHighContrast(enabled);
+		localStorage.setItem('highContrast', String(enabled));
+	}
 
 	/**
 	 * Replaces the current chat messages with an uploaded chat history.
@@ -101,7 +110,11 @@ export default function App(): ReactElement {
 	return (
 		<main
 			id="app"
-			className={`${useFancyFonts ? '' : 'plain-fonts'} font-size-${fontSize}`}
+			className={[
+				!useFancyFonts ? 'plain-fonts' : '',
+				highContrast ? 'high-contrast' : '',
+        		`font-size-${fontSize}`,
+			].filter(Boolean).join(' ')}
 		>
 			<FreddieTabWindow
 				messages={messages}
@@ -117,6 +130,8 @@ export default function App(): ReactElement {
 				setUseBackgroundImage={updateBackgroundImage}
 				fontSize={fontSize}
 				setFontSize={updateFontSize}
+				highContrast={highContrast}
+				setHighContrast={updateHighContrast}
 			/>
 		</main>
 	);

@@ -71,3 +71,141 @@
 #app #freddie-tab-window .buttons button {
     font-size: calc(1rem * var(--font-scale));
 }
+
+
+/* ==========================================
+   HIGH CONTRAST ACCESSIBILITY MODE
+   ========================================== */
+
+#app.high-contrast {
+
+    /* Main application backgrounds */
+    #freddie-tab-window,
+    #chat-window,
+    #input-box {
+        background: #000000 !important;
+        color: #ffffff !important;
+    }
+
+    /* Remove decorative chat background */
+    #chat-window::before {
+        display: none;
+    }
+
+    /* Freddie's profile text */
+    #freddie-tab-window {
+        color: #ffffff !important;
+
+        hr {
+            border-color: #ffffff;
+        }
+
+        /* Upload and download buttons */
+        .buttons button {
+            background: #ffff00 !important;
+            color: #000000 !important;
+            border: 2px solid #ffffff !important;
+
+            &:hover {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+        }
+    }
+
+    /* Chat messages */
+    #chat-window {
+
+        .message.user .bubble,
+        .message.user p {
+            background: #ffff00 !important;
+            color: #000000 !important;
+            border: 2px solid #ffffff !important;
+        }
+
+        .message.freddie .bubble,
+        .message.freddie p {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border: 2px solid #ffff00 !important;
+            box-shadow: none !important;
+        }
+
+        /* Message sender labels */
+        .sender-info {
+            color: #ffffff !important;
+        }
+
+        /* Message input */
+        #input-box {
+            background: #000000 !important;
+            border-top: 2px solid #ffffff;
+
+            #message {
+                background: #000000 !important;
+                color: #ffffff !important;
+                border: 2px solid #ffffff !important;
+
+                &::placeholder {
+                    color: #cccccc !important;
+                }
+
+                &:focus {
+                    border-color: #ffff00 !important;
+                }
+            }
+
+            /* Send button */
+            #send-message {
+                background: #ffff00 !important;
+                color: #000000 !important;
+                border: 2px solid #ffffff !important;
+
+                &:hover {
+                    background: #ffffff !important;
+                }
+            }
+        }
+
+        /* Settings panel */
+        .settings-panel {
+            background: #000000 !important;
+            color: #ffffff !important;
+            border: 2px solid #ffffff !important;
+
+            h2,
+            span {
+                color: #ffffff !important;
+            }
+
+            .settings-close-button {
+                color: #ffffff !important;
+            }
+
+            input {
+                accent-color: #ffff00;
+            }
+        }
+
+        /* Settings button */
+        .settings-button-container button {
+            background: #ffff00 !important;
+            border: 2px solid #ffffff !important;
+        }
+    }
+
+    /* Keyboard focus indicators */
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+        outline: 3px solid #ffff00 !important;
+        outline-offset: 3px;
+    }
+
+    /* Links */
+    a {
+        color: #ffff00 !important;
+        text-decoration: underline;
+    }
+}
