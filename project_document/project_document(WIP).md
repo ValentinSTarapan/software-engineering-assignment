@@ -156,13 +156,13 @@ As we have expected the routes to be used by both the back-end and front-end, al
 
 The team has decided to create a modular back-end for the following reasons:
 
-- Spearation of concerns: middleware, controllers, services and helpers have their own files, reducing the amount of code and making it easy to reason
+- Separation of concerns: middleware, controllers, services and helpers have their own files, reducing the amount of code and making it easy to reason
 - Reusability: types, such as 'MessageType' live in one place, making it so all actors agree on a singular contract
-- Work efficiency: increases the amount of paralel work that can be accomplished and reduces the number of conflicts
+- Work efficiency: increases the amount of parallel work that can be accomplished and reduces the number of conflicts
 - Easier testing: can test individual modules. Eg: can test buildReply() without the requirement of sending HTTP requests
-- Readability: easy to explain and justify design choices due to the one-way layered nature of the source.
+- Readability: easy to explain and justify design choices due to the one-way layered nature of the source (routes -> middleware -> controllers -> services -> data/helpers).
 
-However, as more modules are created, managing the files and the wirings becomes more complex can lead to unused code still being found in the codebase, such as 'request_validation.ts'. (See Figure X modularity one)
+However, as more modules are created, managing the files and the wirings becomes more complex and can lead to unused code still being found in the codebase, such as 'request_validation.ts'. (See Figure X modularity one)
 
 
 
@@ -176,19 +176,30 @@ However, as more modules are created, managing the files and the wirings becomes
 
 ### Maintainability
 
+Maintainability describes how easily a system can be understood, corrected and extended over its lifetime. For a chatbot built by four developers working in parallel it is crucial that every member is able to read, change and test code they did not write, without breaking another member's work.
 
+In its current state, the project is designed as a one-way layered flow (See Figure modularity), for both the front-end and back-end sources, ensuring that changes stay within their respective layers.
 
+Both sides of the application use one shared set of types, along with strict TypeScript flags, leading to errors being caught before the code is run.
+
+Adding more replies to the chatbot is simply done within '/data/topics/' and requires 0 changes to the existing server/client source code.
+
+Any changes done to the project can easily be tracked due to the existing file headers (checked by a script), JSDoc comments and the numbered GitHub branches. Headers also ensure that ownership is clear.
+
+As of right now, the project does come with reasonable amounts of technical debt, in the form of functions that are either unfinished or deprecated but still exist in the codebase ('fallback_message.ts', 'json_validation.ts', 'request_validation.ts'). (See Figure modularity)
 
 
 ### Application data flow
+
+TEXT HERE
+
+
 <p align="center">
   <img src="assets/Diagrams/data_flow_diagram.png" alt="A high-level diagram explaining the communication between the front end and the back end" width="475">
 </p>
 
 
 <p align="center"><b><i>Figure 2. High level diagram explaining the structure of the data-flow between the front end and the back end</i></b></p>
-
-DESCRIPTION HERE (WIP)
 
 
 
