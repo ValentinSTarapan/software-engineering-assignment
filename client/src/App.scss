@@ -209,3 +209,27 @@
         text-decoration: underline;
     }
 }
+
+/* Increased text spacing accessibility setting */
+#app.increased-text-spacing {
+    #chat-window {
+        .message .bubble,
+        .message p {
+            letter-spacing: 0.12em;
+            word-spacing: 0.16em;
+            line-height: 1.8;
+        }
+
+        .sender-info {
+            letter-spacing: 0.08em;
+            word-spacing: 0.12em;
+            line-height: 1.6;
+        }
+    }
+
+    #input-box #message {
+        letter-spacing: 0.12em;
+        word-spacing: 0.16em;
+        line-height: 1.8;
+    }
+}

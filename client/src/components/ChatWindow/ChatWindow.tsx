@@ -49,6 +49,8 @@ interface ChatWindowProps {
     setFontSize: (size: 'small' | 'medium' | 'large') => void;
 	highContrast: boolean;
 	setHighContrast: (enabled: boolean) => void;
+	increasedTextSpacing: boolean;
+	setIncreasedTextSpacing: (enabled: boolean) => void;
 }
 
 function waitMs(ms: number): Promise<void> {
@@ -144,7 +146,9 @@ export function ChatWindow({
 	fontSize,
 	setFontSize,
 	highContrast,
-	setHighContrast
+	setHighContrast,
+	increasedTextSpacing,
+	setIncreasedTextSpacing
 }: ChatWindowProps): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
 	const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
@@ -299,6 +303,16 @@ export function ChatWindow({
 							<option value="medium">Medium</option>
 							<option value="large">Large</option>
 						</select>
+					</label>
+					<label className="settings-option">
+						<span>Increased text spacing</span>
+						<input
+							type="checkbox"
+							checked={increasedTextSpacing}
+							onChange={(event) =>
+								setIncreasedTextSpacing(event.target.checked)
+							}
+						/>
 					</label>
 					<label className="settings-option">
 						<span>Use fancy fonts</span>

@@ -50,9 +50,20 @@ export default function App(): ReactElement {
 	const [useFancyFonts, setUseFancyFonts] = useState<boolean>(() => {
 		return localStorage.getItem('useFancyFonts') !== 'false';
 	});
+
 	const [useBackgroundImage, setUseBackgroundImage] = useState<boolean>(() => {
 	return localStorage.getItem('useBackgroundImage') !== 'false';
 	});
+
+	const [increasedTextSpacing, setIncreasedTextSpacing] = useState<boolean>(() => {
+    return localStorage.getItem('increasedTextSpacing') === 'true';
+	});
+
+	/** Update and save the increased text spacing preference. */
+	function updateTextSpacing(enabled: boolean): void {
+		setIncreasedTextSpacing(enabled);
+		localStorage.setItem('increasedTextSpacing', String(enabled));
+	}
 
 	/** Update font size  */
 	type FontSize = 'small' | 'medium' | 'large';
@@ -114,6 +125,7 @@ export default function App(): ReactElement {
 				!useFancyFonts ? 'plain-fonts' : '',
 				highContrast ? 'high-contrast' : '',
         		`font-size-${fontSize}`,
+				increasedTextSpacing ? 'increased-text-spacing' : '',
 			].filter(Boolean).join(' ')}
 		>
 			<FreddieTabWindow
@@ -132,6 +144,8 @@ export default function App(): ReactElement {
 				setFontSize={updateFontSize}
 				highContrast={highContrast}
 				setHighContrast={updateHighContrast}
+				increasedTextSpacing={increasedTextSpacing}
+				setIncreasedTextSpacing={updateTextSpacing}
 			/>
 		</main>
 	);
