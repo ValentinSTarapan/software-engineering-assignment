@@ -22,6 +22,7 @@ import { LIVE_PERFORMANCES_TOPICS } from './topics/live_performances.ts';
 import { EARLY_YEARS_AND_ROOTS_TOPICS } from './topics/early_years_and_roots.ts';
 import { CAREFUL_TOPICS } from './topics/careful_topics.ts';
 import { SMALL_TALK_TOPICS } from './topics/small_talk.ts';
+import { ALBUMS_AND_SONGS_TOPICS } from './topics/albums_and_songs.ts';
 
 /**
  * Ordered list of all topic file maps included in Freddie's conversation dataset. Adding a new
@@ -42,6 +43,7 @@ export const TOPIC_FILES: readonly TopicFileInterface[] = [
 	MUSIC_AND_STAGE_TOPICS,
 	LIFE_AND_STYLE_TOPICS,
 	SMALL_TALK_TOPICS,
+	ALBUMS_AND_SONGS_TOPICS,
 ];
 
 /**
