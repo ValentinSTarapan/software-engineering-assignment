@@ -24,6 +24,7 @@ import { CAREFUL_TOPICS } from './topics/careful_topics.ts';
 import { SMALL_TALK_TOPICS } from './topics/small_talk.ts';
 import { ALBUMS_AND_SONGS_TOPICS } from './topics/albums_and_songs.ts';
 import { MAGIC_TOUR_TOPICS } from './topics/magic_tour.ts';
+import { VOICE_AND_NAME_TOPICS } from './topics/voice_and_name.ts';
 
 /**
  * Ordered list of all topic file maps included in Freddie's conversation dataset. Adding a new
@@ -46,6 +47,7 @@ export const TOPIC_FILES: readonly TopicFileInterface[] = [
 	SMALL_TALK_TOPICS,
 	ALBUMS_AND_SONGS_TOPICS,
 	MAGIC_TOUR_TOPICS,
+	VOICE_AND_NAME_TOPICS,
 ];
 
 /**
