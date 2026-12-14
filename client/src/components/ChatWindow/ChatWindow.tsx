@@ -268,6 +268,69 @@ export function ChatWindow({
 		await sendText(messageText);
 	}
 
+	useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent): void {
+        const target = event.target as HTMLElement;
+
+        // Ignore shortcuts while typing.
+        if (
+            target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.isContentEditable
+        ) {
+            return;
+        }
+
+        // "/" focuses the message box.
+        if (event.key === "/") {
+            const messageBox = document.getElementById("message");
+
+            if (
+                messageBox instanceof HTMLTextAreaElement ||
+                messageBox instanceof HTMLInputElement
+            ) {
+                event.preventDefault();
+                messageBox.focus();
+            }
+        }
+
+        // "s" opens settings.
+        if (event.key.toLowerCase() === "s") {
+            document.querySelector<HTMLButtonElement>(
+                ".settings-button"
+            )?.click();
+        }
+
+        // "d" downloads chat history.
+		if (event.key.toLowerCase() === "d") {
+			const downloadChatButton = document.getElementById(
+				"download-chat-button"
+			);
+
+			if (downloadChatButton instanceof HTMLButtonElement) {
+				event.preventDefault();
+				downloadChatButton.click();
+			}
+		}
+
+		// "u" uploads chat history.
+		if (event.key.toLowerCase() === "u") {
+			const uploadChatButton = document.getElementById(
+				"upload-chat-button"
+			);
+
+			if (uploadChatButton instanceof HTMLButtonElement) {
+				event.preventDefault();
+				uploadChatButton.click();
+			}
+		}
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+        window.removeEventListener("keydown", handleKeyDown);
+    };
+}, []);
+
 	return (
 		<section
 			id="chat-window"
