@@ -1,6 +1,6 @@
 > File: project_document.md
 >
-> Author: Valentin-Sorin Tarapan & Toby Gore
+> Author: Valentin-Sorin Tarapan & Toby Gore & Ben Garratt
 >
 > AI: 40%
 >
