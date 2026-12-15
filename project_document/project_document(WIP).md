@@ -32,16 +32,6 @@ _Historical Figure – Interactive Conversational Experience | Project Report (S
 
 # PROJECT SUMMARY
 
-<!--
-  Explain the purpose of your interactive conversational experience, its intended audience, and why you selected this historical figure.
--->
-<!--
-  Summarise the main user interactions, including how the user's choices or actions influence the progression of the experience.
--->
-<!--
-  Introduce your overall solution (React frontend, Express backend and structured conversational data/logic), plus any distinctive features or optional extensions.
--->
-
 ## Purpose
 
 - Our interactive conversational experience aims to allow users of all ages to have a conversation with Freddie Mercury
@@ -54,33 +44,11 @@ _Historical Figure – Interactive Conversational Experience | Project Report (S
 
 # REQUIREMENTS
 
-<!--
-  Explain how you identified and refined requirements (for example: team discussion, review of comparable experiences, user needs, prototyping or feedback). Describe any significant changes to scope.
--->
-<!--
-  List functional requirements that describe observable user or system behaviours. Give each a clear identifier and consider how you will verify it.
--->
-<!--
-  List specific, testable non-functional requirements for quality attributes such as usability, accessibility, responsiveness, performance, security, robustness and maintainability. Where relevant, reference measurable targets or standards.
--->
-
 - At first, requirements have been identified through BU material, such as lecture slides from CiB 2025-2026, team discussion and user stories + journey maps
 - During later stages, more requirements have been added through research (BU Software Engineering lectures), comparable experiences and prototypes designed by team members
 
 ## Functional requirements
 
-<!--
-  Organise requirements logically, grouping related features where appropriate.
--->
-<!--
-  Use consistent numbering (e.g., 1.1, 1.2, 2.1).
--->
-<!--
-  Ensure each requirement is atomic, clear and testable.
--->
-<!--
-  Provide a brief rationale for each requirement.
--->
 
 **Functional Requirements:** 
 Functional requirements were found and expanded on through group discussions, analysing the briefing, user stories, research into other AI chatbots and considering the needs of the users. These discussions helped us outline the core functionality of Freddie, including guided conversations, matching, directed choices, safeguarding features, the ability to save and upload chat histories and the main gimmick of audio clips from Queen songs. Requirements were organised using unique identifiers and MoSCoW priorities (Must, Should, Could and Won't Have) to establish their importance and ensure that each requirement could be verified through testing. For example, we ultimately decided against server-side chat history, instead opting for a downloadable chat history. The initial focus was on the system's essential functionality, before we branched out into stylising and expanding conversation trees.
@@ -90,9 +58,6 @@ Non-functional requirements were developed alongside the functional requirements
 
 # DESIGN
 
-<!--
-  Describe and justify the design you planned before implementation. Use clear, labelled diagrams or wireframes where they provide evidence; refer to them in the text.
--->
 
 ## System architecture and data flow
 
@@ -104,9 +69,7 @@ Non-functional requirements were developed alongside the functional requirements
 -->
 ### API Routing
 
-<!--
-  The API designed API routes required for the chatbot functionality
--->
+
 As the project is required to use a React front-end and an Express back-end, the project will use API routes in order to accomplish communication between the two.
 
 We have identified 3 API routes required for the project funtionality:
@@ -221,14 +184,6 @@ The server itself is stateless. Instead, the conversation's state is rebuilt by 
 
 ## User experience and interface design
 
-**Dan**
-
-<!--
-  Include a wireframe, user journey or annotated design visual and explain the reasoning behind your interaction and presentation choices.
--->
-<!--
-  Discuss clarity, consistency, accessibility, navigation and responsive behaviour across devices; refer to user needs and design trade-offs, not just visual appearance.
--->
 
 The interface was prototyped in Figma before development, using two rounds of wireframes (the second round is shown in Figure 6). The first version split the screen evenly between a large character panel and a "Chat history" column. Suggested questions and the input box were under the character, away from the conversation. Reviewing it against our personas showed that this pulled attention away from the conversation, which is the core of the experience. It also put the input far from the replies it produced. The second version moved the suggestions and input into a single "Conversation" panel and made that panel the focus of the screen. The character stays the same size, but clutter such as the quote, the "In character" label and the message counter was removed. The "Chat file" dropdown was replaced by visible "Download chat" and "Upload chat" buttons, because hidden menus are harder to find for less confident users.
 
