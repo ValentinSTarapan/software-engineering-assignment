@@ -94,13 +94,7 @@ Non-functional requirements were developed alongside the functional requirements
   Describe and justify the design you planned before implementation. Use clear, labelled diagrams or wireframes where they provide evidence; refer to them in the text.
 -->
 
-- TO CREATE DIAGRAGMS AND WIREFRAMES
-- Wireframes: [Figma](https://www.figma.com/)
-- Labelled Diagrams: [Mermaid](https://mermaid.js.org/) / [Gaphor](https://gaphor.org/)
-
 ## System architecture and data flow
-
-**Toby & Sorin, add here**
 
 <!--
   Include an architecture diagram showing the client, server, data/logic and their responsibilities. Explain the data flow and how the frontend and backend communicate.
@@ -173,7 +167,7 @@ As of right now, the project does come with reasonable amounts of technical debt
 ### Application data flow
 
 <p align="center">
-  <img src="assets/Diagrams/data_flow_diagram_horizontal.png.png" alt="A high-level diagram explaining the communication between the front end and the back end" width="475">
+  <img src="assets/Diagrams/data_flow_diagram_horizontal.png" alt="A high-level diagram explaining the communication between the front end and the back end" width="475">
 </p>
 
 
@@ -236,19 +230,29 @@ The server itself is stateless. Instead, the conversation's state is rebuilt by 
   Discuss clarity, consistency, accessibility, navigation and responsive behaviour across devices; refer to user needs and design trade-offs, not just visual appearance.
 -->
 
-- TO CREATE WIREFRAMES
-- TO ADD FROM [user_stories](../design_documents/user_stories.md)
-- CAN DO UI/UX FROM CURRENT FRONTEND
+The interface was prototyped in Figma before development, using two rounds of wireframes (Figures X and Y). The first version split the screen evenly between a large character panel and a "Chat history" column. Suggested questions and the input box were under the character, away from the conversation. Reviewing it against our personas showed that this pulled attention away from the conversation, which is the core of the experience. It also put the input far from the replies it produced. The second version moved the suggestions and input into a single "Conversation" panel and made that panel the focus of the screen. The character stays the same size, but clutter such as the quote, the "In character" label and the message counter was removed. The "Chat file" dropdown was replaced by visible "Download chat" and "Upload chat" buttons, because hidden menus are harder to find for less confident users.
+
+Clarity and navigation. The app is a single page with no navigation to learn, and everything happens in one conversation panel. Freddie's messages are labelled with his name and initials. Suggested messages give new users a way to start, and each one is guaranteed a real answer rather than a fallback reply. The input placeholder, "type your question here or click one of the suggested questions above", tells users both ways to take part.
+
+Consistency. Typed questions and clicked suggestions follow the same path and look the same in the chat. Suggestions and follow-up answer options use one card style throughout, so users learn the pattern once.
+
+Accessibility. The layout uses large text and high-contrast, mostly monochrome styling for users like Earl. A typing indicator shows that Freddie is replying. A settings menu offers small, medium and large text, saved between visits, so teachers can enlarge text on a projector (US-S4). Safety messages are styled differently from Freddie's, so they are never mistaken for part of the act (US-S7).
+
+Responsive behaviour. The mobile wireframe keeps the same structure but narrows the character panel and stacks the download and upload buttons. The page uses a responsive viewport with breakpoints at 900 px and 600 px, so the conversation stays usable on a phone. The wireframe simulates iPhone safe-area padding because Figma cannot model a real device, so this had to be checked on real phones during development.
+
+Trade-offs. Making the conversation the focus came at the cost of a larger, more expressive character. We accepted this because the brief centres on the conversation. Limiting the starting suggestions to three keeps the screen calm, but fewer topics are visible at a glance. Follow-up options and free text make up for this.
+
+*AI disclaimer: AI has been used to locate the figures, explain the workflow during their creation and match it against known existing accessbility rules. Information reviewed by Sorin
 
 <p align="center">
-  <img src="assets/figure_1_example_chatbot.png" alt="A screenshot of a chatbot" width="475">
+  <img src="assets/chat_app_desktop_v2.png" alt="A screenshot of a chatbot wireframe" width="475">
 </p>
 
 <!--
   Figure 1. Insert a numbered caption below each figure or table and describe the figure. Captions should be in Times New Roman 9-point italic bold font. One-line captions should be centred; multi-line captions should be justified. For example, this caption should be:
 -->
 
-<p align="center"><b><i>Figure 1. React Ben Chatbot interface, illustrating a short conversation where the chatbot explains JSON logic with humorous feedback options ("Ohhh okay" and "Still confused").</i></b></p>
+<p align="center"><b><i>Figure Prototype. The second version of the prototyped user interface</i></b></p>
 
 # IMPLEMENTATION
 
