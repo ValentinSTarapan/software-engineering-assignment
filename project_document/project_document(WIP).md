@@ -52,13 +52,6 @@ Non-functional requirements were developed alongside the functional requirements
 
 ## System architecture and data flow
 
-<!--
-  Include an architecture diagram showing the client, server, data/logic and their responsibilities. Explain the data flow and how the frontend and backend communicate.
--->
-<!--
-  Justify significant design decisions (e.g. API routes, component boundaries, how state is managed, how data is organised, or choices supporting modularity and maintainability).
--->
-
 ### API Routing
 
 As the project is required to use a React front-end and an Express back-end, the project will use API routes in order to accomplish communication between the two.
@@ -238,19 +231,6 @@ We have not yet tested the interface with real users. With more time, we would w
 # IMPLEMENTATION
 
 ## Frontend, backend and integration
-
-<!--
-  Describe the implemented React frontend and Express backend, including key components, routes/endpoints, state and data flow. Show how the two parts are meaningfully integrated.
--->
-<!--
-  Explain how the conversation actually runs using structured data and your team's application logic. Include one concise, relevant example of data and/or code, with commentary on its purpose.
--->
-<!--
-  Highlight technical decisions that contribute to understandable, maintainable code (e.g. component structure, separation of concerns, naming, documentation, error-handling).
--->
-<!--
-  If an LLM or other generative service is used for an optional extension, explain its purpose and how it connects through Express; distinguish it explicitly from your team-built core conversation.
--->
 
 ### Front-end
 
