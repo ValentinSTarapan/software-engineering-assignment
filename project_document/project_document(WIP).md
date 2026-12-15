@@ -73,9 +73,13 @@ We have identified 3 API routes required for the project funtionality:
 
 As we have expected the routes to be used by both the back-end and front-end (Figure 2), all have been grouped in a shared "APIRoutes" class that lives in the shared environment of the project.
 
-<p align="center">
-  <img src="assets/APIRoutes.png" alt="A picture of the APIRoutes exported class" width="475">
-</p>
+```tsx
+export class APIRoutes {
+	static readonly SEND_MESSAGE = '/api/messages/send';
+	static readonly HEALTH = '/api/health/check';
+	static readonly ROOT = '/';
+}
+```
 
 <p align="center"><b><i>Figure 1. Estabilished API routes class</i></b></p>
 
@@ -145,9 +149,20 @@ The server itself is stateless. Instead, the conversation's state is rebuilt by 
 
 <p align="center"><b><i>Figure 4. A flowchart of 3 possible chats with Freddie</i></b></p>
 
-<p align="center">
-  <img src="assets/data_code_snippet.png" alt="A code snippet of the data structure" width="475">
-</p>
+```tsx
+export const ALBUMS_AND_SONGS_TOPICS: TopicFileInterface = {
+	first_album: {
+		level: 'open',
+		keywords: ['first album', 'debut album', 'debut', 'first record'],
+		prompt: 'Tell me about your first album',
+		replies: [
+			{id: 'first_album.1', parts: ['Our very first album was simply called Queen, and out it came in 1973.', 'Not the most imaginative title, perhaps, but it was the start of something rather grand!']},
+			{id: 'first_album.2', parts: ['1973, darling! That\'s the year our self-titled first album came out.', 'It was the first step on a very long road, and what a road it turned out to be.']}
+		],
+		followUps: ['songwriting_and_hits', 'mr_bad_guy'],
+		sources: ['historical_research.md: Timeline (1973)', 'Britannica (2026)']
+	},
+```
 
 <p align="center"><b><i>Figure 5. A snippet of the JSON data code</i></b></p>
 
@@ -287,9 +302,18 @@ The server finally builds the answer as a JSON of a populated array of MessageTy
 - The earlier mentioned ChatRequestInterface and MessageType live in a shared environment, ensuring that both the server and the client agree on only one contract
 - All functions that exist in the front-end and back-end are properly documented via JSDocs (See Figure 10).
 
-<p align="center">
-  <img src="assets/JSDoc_example.png" alt="A screenshot of a JSDoc style comment" width="475">
-</p>
+```tsx
+ /**
+     * Updates the font size preference and saves it to local storage.
+     * @param {FontSize} size - The font size to apply (small, medium or large).
+     * @returns {void}
+     */
+    function updateFontSize(size: FontSize): void {
+        setFontSize(size);
+        localStorage.setItem('fontSize', size);
+    }
+
+```
 
 <p align="center"><b><i>Figure 10. Example of a JSDoc comment</i></b></p>
 
