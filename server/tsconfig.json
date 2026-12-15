@@ -11,9 +11,15 @@
     "verbatimModuleSyntax": true,
     "noEmit": false,
     "strict": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["node", "express"]
   },
   "include": [
     "src/**/*"
+  ],
+  "references": [
+    {
+      "path": "../shared"
+    }
   ]
 }

@@ -58,6 +58,8 @@
 
 	text-transform: capitalize;
 
+	@include fancy-text();
+
 	&:hover,
 	&:focus-within {
 		filter: brightness(60%);
@@ -71,5 +73,60 @@
 
 	img {
 		width: 1rem;
+	}
+}
+
+@mixin normal-text() {
+	font-family: 'Google Sans', sans-serif;
+	font-optical-sizing: auto;
+	font-style: normal;
+	font-variation-settings: 'GRAD' 0;
+}
+
+@mixin fancy-text() {
+	font-family: 'Amita', serif;
+	font-weight: 400;
+	font-style: normal;
+}
+
+@mixin refined-glint($opacity: 0.35, $speed: 9s, $blend: soft-light, $colors: null) {
+	position: relative;
+	overflow: hidden;
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		opacity: $opacity;
+		mix-blend-mode: $blend;
+		background: if(
+			$colors != null,
+			$colors,
+			linear-gradient(
+				112deg,
+				transparent 10%,
+				rgba(255, 245, 225, 0.75) 32%,
+				rgba(235, 195, 255, 0.45) 48%,
+				rgba(255, 215, 180, 0.65) 64%,
+				transparent 88%
+			)
+		);
+		background-size: 320% 320%;
+		background-position: 100% 50%;
+		animation: enchanted-glint $speed ease-in-out infinite;
+	}
+}
+
+@keyframes enchanted-glint {
+	0% {
+		background-position: 100% 50%;
+	}
+	50% {
+		background-position: 0% 50%;
+	}
+	100% {
+		background-position: 100% 50%;
 	}
 }

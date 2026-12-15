@@ -1,7 +1,7 @@
-/** 
-- file: ChatWindow.scss
-- author: Toby Gore
-- AI: 0%
+/**
+ * file: ChatWindow.scss
+ * author: Toby Gore + Ben Garratt
+ * AI: 20% - Added responsive sizing and top-bar wrapping for mobile screens
  */
 
 @use 'sass:color';
@@ -9,53 +9,116 @@
 @use '@scss/mixins' as *;
 
 #chat-window {
+	position: relative;
+	overflow: hidden;
 	display: flex;
 	flex-direction: column;
 	flex: 3;
+	min-height: 0;
+	width: 100%;
 	height: 100%;
 	background-color: $cream-vintage;
 	color: $deep-burgundy;
 
-	#top-bar {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
-		padding: $padding;
-		border-bottom: 1px solid rgba($deep-burgundy, 0.25);
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-image: url('../../assets/chat_bg.png');
+		background-size: cover;
+		background-position: center;
+		filter: blur(8px);
+		transform: scale(1.1);
+		opacity: 0.25;
+		z-index: 0;
+	}
 
-		.title {
-			color: $deep-burgundy;
-			font-size: 1.75rem;
-			font-weight: 800;
-			margin: 0;
+	.settings-button-container {
+		position: absolute;
+		top: 16px;
+		right: 16px;
+		z-index: 4;
+	}
+
+	.settings-panel {
+		position: absolute;
+		top: 68px;
+		right: $padding;
+		z-index: 3;
+		width: min(320px, calc(100% - 2rem));
+		padding: 1rem;
+		border: 1px solid rgba($deep-burgundy, 0.3);
+		border-radius: 10px;
+		background: $cream-vintage;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+		.settings-option {
+			select {
+				padding: 0.4rem 0.6rem;
+				border: 1px solid rgba($deep-burgundy, 0.4);
+				border-radius: 5px;
+				background-color: $white;
+				color: $deep-burgundy;
+				font-size: 0.9rem;
+				cursor: pointer;
+			}
 		}
 
-		.buttons {
-			display: inline-flex;
-			flex-direction: row;
-			gap: $padding * 0.6;
+		.settings-panel-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+		}
+
+		h2 {
 			margin: 0;
+			font-size: 1.2rem;
+		}
 
-			button {
-				background: transparent;
-				border: 1px solid rgba($deep-burgundy, 0.4);
-				border-radius: 0.4rem;
-				padding: ($padding * 0.4) ($padding * 0.8);
-				color: $deep-burgundy;
+		.settings-option {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.75rem;
+			margin-top: 1rem;
+			font-size: 1rem;
+			cursor: pointer;
+
+			input {
+				width: 18px;
+				height: 18px;
+				accent-color: $secondary;
 				cursor: pointer;
-
-				&:hover {
-					background-color: rgba($deep-burgundy, 0.08);
-				}
 			}
+		}
+
+		.settings-close-button {
+			border: 0;
+			background: transparent;
+			color: inherit;
+			font-size: 1.5rem;
+			line-height: 1;
+			cursor: pointer;
 		}
 	}
 
 	#conversation-window {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		flex: 1;
+		min-height: 0;
 		overflow: hidden;
+	}
+}
+// Hide the chat background image when disabled in settings
+#chat-window.no-background-image::before {
+    display: none;
+}
+@media only screen and (max-width: 900px) {
+	#chat-window {
+		flex: 1 1 auto;
 	}
 }

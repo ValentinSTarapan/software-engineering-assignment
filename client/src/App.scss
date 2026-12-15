@@ -1,15 +1,296 @@
 /**
  * file: App.scss
- * author: Toby Gore
- * AI: 0%
+ * author: Toby Gore + Ben Garratt
+ * AI: 20% - Added min-height and overflow safety for stacked mobile layout. JSDocs
  */
 
-#app {
-	display: flex;
-	flex-direction: row;
-	justify-content: center;
-	align-items: center;
+@use "sass:map";
+@use "sass:math";
 
-	height: 100dvh;
-	width: 100dvw;
+/**
+ * Font size scale values used throughout the application.
+ * @type {Map}
+ */
+$font-scales: (
+  small: 0.75,
+  medium: 1,
+  large: 1.25,
+);
+
+/**
+ * Retrieves the multiplier associated with a font size scale.
+ * @param {string} $size - The font size scale to retrieve (small, medium or large).
+ * @return {number} The multiplier associated with the specified font size scale.
+ */
+@function font-scale($size) {
+  @return map.get($font-scales, $size);
+}
+
+/**
+ * Applies a font size multiplied by the currently selected font scale.
+ * @param {number} $size - The base font size to apply.
+ */
+@mixin scaled-font($size) {
+  font-size: calc(#{$size} * var(--font-scale));
+}
+
+/**
+ * Sets the CSS font scale custom property using a named font size scale.
+ * @param {string} $scale - The font size scale to apply (small, medium or large).
+ */
+@mixin set-font-scale($scale) {
+  --font-scale: #{font-scale($scale)};
+}
+
+/**
+ * Applies high-contrast styling to buttons.
+ * Uses a yellow background, black text and a white border.
+ * Changes the background to white when the button is hovered.
+ */
+@mixin high-contrast-button {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+
+  &:hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+/**
+ * Applies high-contrast styling to a message.
+ * @param {color} $background - The background colour of the message.
+ * @param {color} $foreground - The text colour of the message.
+ * @param {color} $border - The border colour of the message.
+ */
+@mixin high-contrast-message($background, $foreground, $border) {
+  background: $background !important;
+  color: $foreground !important;
+  border: 2px solid $border !important;
+}
+
+/**
+ * Increases the spacing between letters, words and lines of text.
+ * @param {number} $letter - Letter spacing value. Defaults to 0.12em.
+ * @param {number} $word - Word spacing value. Defaults to 0.16em.
+ * @param {number} $line - Line height value. Defaults to 1.8.
+ */
+@mixin increased-text-spacing($letter: 0.12em, $word: 0.16em, $line: 1.8) {
+  letter-spacing: $letter;
+  word-spacing: $word;
+  line-height: $line;
+}
+
+/**
+ * Applies a visible keyboard focus indicator to an element.
+ * Uses a yellow outline with an offset to improve visibility.
+ */
+@mixin keyboard-focus {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 3px;
+}
+
+#app {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
+  height: 100dvh;
+  width: 100dvw;
+  overflow: hidden;
+
+  // Font size settings using Sass loop
+  @each $name, $scale in $font-scales {
+    &.font-size-#{$name} {
+      --font-scale: #{$scale};
+    }
+  }
+}
+
+/**
+ * Adjusts the application layout for smaller screens.
+ * Changes the main application container to a vertical layout and prevents overflowing content on mobile devices.
+ */
+@media only screen and (max-width: 900px) {
+  #app {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+#app {
+  #chat-window {
+    .message {
+      .bubble,
+      p {
+        @include scaled-font(1.3rem);
+      }
+
+      &.freddie {
+        .bubble,
+        p {
+          @include scaled-font(1.5rem);
+        }
+      }
+
+      .sender-info {
+        @include scaled-font(0.75rem);
+      }
+    }
+  }
+
+  #input-box {
+    #message {
+      @include scaled-font(1rem);
+    }
+  }
+
+  #freddie-tab-window {
+    .title {
+      @include scaled-font(2.2rem);
+    }
+
+    .sub-title {
+      @include scaled-font(1.6rem);
+    }
+
+    .buttons {
+      button {
+        @include scaled-font(1rem);
+      }
+    }
+  }
+}
+
+#app.high-contrast {
+  #freddie-tab-window,
+  #chat-window,
+  #input-box {
+    background: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  #chat-window::before {
+    display: none;
+  }
+
+  #freddie-tab-window {
+    color: #ffffff !important;
+
+    hr {
+      border-color: #ffffff;
+    }
+
+    .buttons {
+      button {
+        @include high-contrast-button;
+      }
+    }
+  }
+
+  #chat-window {
+    .message.user {
+      .bubble,
+      p {
+        @include high-contrast-message(#ffff00, #000000, #ffffff);
+      }
+    }
+
+    .message.freddie {
+      .bubble,
+      p {
+        @include high-contrast-message(#ffffff, #000000, #ffff00);
+        box-shadow: none !important;
+      }
+    }
+
+    .sender-info {
+      color: #ffffff !important;
+    }
+  }
+
+  #input-box {
+    background: #000000 !important;
+    border-top: 2px solid #ffffff;
+
+    #message {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+
+      &::placeholder {
+        color: #cccccc !important;
+      }
+
+      &:focus {
+        border-color: #ffff00 !important;
+      }
+    }
+
+    #send-message {
+      @include high-contrast-button;
+    }
+  }
+
+  .settings-panel {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+
+    h2,
+    span {
+      color: #ffffff !important;
+    }
+
+    .settings-close-button {
+      color: #ffffff !important;
+    }
+
+    input {
+      accent-color: #ffff00;
+    }
+  }
+
+  .settings-button-container {
+    button {
+      @include high-contrast-button;
+    }
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @include keyboard-focus;
+  }
+
+  a {
+    color: #ffff00 !important;
+    text-decoration: underline;
+  }
+}
+
+#app.increased-text-spacing {
+  #chat-window {
+    .message {
+      .bubble,
+      p {
+        @include increased-text-spacing();
+      }
+    }
+
+    .sender-info {
+      @include increased-text-spacing(0.08em, 0.12em, 1.6);
+    }
+  }
+
+  #input-box {
+    #message {
+      @include increased-text-spacing();
+    }
+  }
 }

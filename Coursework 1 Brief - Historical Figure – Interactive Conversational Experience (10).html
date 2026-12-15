@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historical Figure – Interactive Conversational Experience — Coursework Brief | Bournemouth University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bu-blue:#012b3b; --bu-salmon:#ee6b63; --bu-offwhite:#f7f8f1;
+  --bu-rule:#dde3e7; --bu-tint:#edf2f5; --bu-body:#22303a;
+  --bu-red:#BE123C; --bu-amber:#B45309; --bu-green:#15803D;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:'PT Sans','PT Sans Pro',Arial,Helvetica,sans-serif;
+  font-size:16px;line-height:1.6;color:var(--bu-body);background:#ffffff;
+  margin:0;padding:0 16px 48px;
+}
+main{max-width:900px;margin:0 auto;}
+p{margin:0 0 12px;}
+a{color:#01475f;text-decoration:underline;}
+a:hover,a:focus{color:#012b3b;text-decoration-thickness:2px;}
+a:focus-visible,a:focus{outline:3px solid #012b3b;outline-offset:2px;}
+strong{font-weight:700;}
+
+.cwb-skip{position:absolute;left:-9999px;top:0;background:var(--bu-blue);color:#ffffff;
+  padding:10px 16px;z-index:100;text-decoration:none;font-weight:700;}
+.cwb-skip:focus{left:8px;top:8px;color:#ffffff;}
+
+/* ---------- DARK BU HEADER ---------- */
+.cwb-hdr-bar{height:8px;background:linear-gradient(to right,#FF7F00,#E7008A);
+  max-width:900px;margin:24px auto 0;}
+header[role="banner"]{max-width:900px;margin:0 auto 26px;background:var(--bu-blue);
+  color:#ffffff;padding:22px 24px 24px;border:0;}
+header[role="banner"] h1{font-size:28px;line-height:1.25;color:#ffffff;margin:0;font-weight:700;}
+header[role="banner"] a{color:#ffffff;}
+
+/* resubmission variant */
+body.cwb-resub header[role="banner"]{border-left:8px solid var(--bu-salmon);}
+.cwb-attempt-badge{display:inline-block;background:var(--bu-salmon);color:#012b3b;
+  font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 11px;border-radius:3px;margin:0 0 12px;}
+
+main > section{margin:0 0 28px;}
+main h2{font-size:21px;color:var(--bu-blue);font-weight:700;margin:0 0 12px;padding:0 0 6px;
+  border-bottom:3px solid var(--bu-salmon);}
+main h3{font-size:17px;color:var(--bu-blue);font-weight:700;margin:18px 0 8px;}
+main h4{font-size:16px;color:var(--bu-blue);font-weight:700;margin:14px 0 6px;}
+
+.cwb-brief-table{border-collapse:collapse;width:100%;border:1px solid var(--bu-rule);margin:0 0 4px;}
+.cwb-brief-table td{border:1px solid var(--bu-rule);padding:8px 10px;vertical-align:top;font-size:15px;}
+.cwb-brief-table .cwb-td-lbl{background-color:var(--bu-tint);color:var(--bu-blue);font-weight:700;
+  width:220px;white-space:nowrap;}
+@media (max-width:560px){
+  .cwb-brief-table .cwb-td-lbl{white-space:normal;width:40%;}
+}
+
+.cwb-prose{font-size:16px;}
+.cwb-prose > *:first-child{margin-top:0;}
+.cwb-prose > *:last-child{margin-bottom:0;}
+.cwb-prose ul,.cwb-prose ol{margin:0 0 12px;padding-left:26px;}
+.cwb-prose li{margin-bottom:4px;}
+.cwb-prose table,.cwb-prose .cgb-rte-tbl{border-collapse:collapse;width:100%;margin:12px 0;}
+.cwb-prose th,.cwb-prose td{border:1px solid #cdd6dd;padding:6px 9px;text-align:left;
+  vertical-align:top;font-size:15px;}
+.cwb-prose th{background:var(--bu-tint);color:var(--bu-blue);font-weight:700;}
+.cwb-prose img{max-width:100%;height:auto;border:0;}
+.cwb-prose img.cgb-img-center{display:block;margin:14px auto;}
+.cwb-prose img.cgb-img-left{display:block;margin:14px auto 14px 0;}
+.cwb-prose img.cgb-img-right{display:block;margin:14px 0 14px auto;}
+main img{max-width:100%;height:auto;}
+.cwb-special-req{margin-top:12px;}
+
+.cwb-ilos{margin:0;padding-left:24px;}
+.cwb-ilos li{margin-bottom:8px;}
+
+.cwb-ai-sec{border:1px solid var(--bu-rule);border-left:6px solid var(--bu-blue);
+  background:var(--bu-offwhite);padding:16px 18px;border-radius:0 4px 4px 0;}
+.cwb-ai-sec h2{margin-top:0;}
+.cwb-ai-sec-t1{border-left-color:var(--bu-red);}
+.cwb-ai-sec-t2{border-left-color:var(--bu-amber);}
+.cwb-ai-sec-t3{border-left-color:var(--bu-green);}
+.cwb-ai-note{font-size:14px;color:#3f4c55;margin-bottom:12px;}
+.cwb-ai-tier-badge{display:inline-block;font-weight:700;font-size:15px;padding:6px 12px;
+  border-radius:3px;margin:0 0 12px;border:1px solid transparent;}
+.cwb-ai-tier-badge.cwb-t1{background:#FEE2E2;color:#8a1414;border-color:#e6b4ad;}
+.cwb-ai-tier-badge.cwb-t2{background:#FEF3C7;color:#7a4a06;border-color:#e2c284;}
+.cwb-ai-tier-badge.cwb-t3{background:#DCFCE7;color:#14532d;border-color:#a8cdb6;}
+.cwb-ai-stmt{background:#ffffff;border:1px solid var(--bu-rule);border-left:4px solid var(--bu-blue);
+  padding:12px 14px;margin:0 0 14px;font-size:15px;}
+.cwb-ai-stmt p:last-child{margin-bottom:0;}
+.cwb-ai-content{background:#ffffff;border:1px solid var(--bu-rule);padding:12px 14px;
+  margin:0 0 14px;font-size:15px;}
+.cwb-ai-content p:last-child{margin-bottom:0;}
+.cwb-learn-note{background:#e7f1f5;border-left:4px solid var(--bu-blue);padding:12px 14px;
+  margin:14px 0 0;font-size:15px;border-radius:0 4px 4px 0;}
+.cwb-learn-note p{margin:0;}
+
+.cwb-fixed{background:var(--bu-offwhite);border:1px solid var(--bu-rule);padding:14px 16px;border-radius:4px;}
+.cwb-fixed h2{margin-top:0;}
+.cwb-fixed p:last-child{margin-bottom:0;}
+
+footer[role="contentinfo"]{max-width:900px;margin:28px auto 0;padding-top:8px;}
+.cwb-date-issued{font-size:15px;margin-bottom:10px;}
+.cwb-footer-rule{border:0;border-top:1px solid var(--bu-rule);margin:0 0 14px;}
+footer[role="contentinfo"] img{height:48px;width:auto;display:block;}
+
+.cwb-ph{max-width:900px;margin:20px auto 0;background:#e7f1f5;border:1px solid #b6cfd9;
+  border-left:5px solid var(--bu-blue);padding:12px 16px;border-radius:0 4px 4px 0;}
+.cwb-ph p{margin:0 0 10px;font-size:15px;color:var(--bu-blue);}
+.cwb-ph-btn{background:var(--bu-blue);color:#ffffff;border:1px solid var(--bu-blue);
+  padding:8px 16px;font-size:15px;font-weight:700;border-radius:3px;cursor:pointer;font-family:inherit;}
+.cwb-ph-btn:hover{background:#023d53;}
+.cwb-ph-btn:focus-visible,.cwb-ph-btn:focus{outline:3px solid #ee6b63;outline-offset:2px;}
+
+@media print{
+  @page{margin:14mm;}
+  body{font-size:11.5pt;padding:0;color:#000000;}
+  .cwb-ph,.cwb-skip{display:none !important;}
+  .cwb-hdr-bar{height:5px;margin-top:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  header[role="banner"]{background:#012b3b !important;color:#ffffff !important;
+    padding:14px 16px 16px;margin-bottom:18px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  header[role="banner"] h1{font-size:20pt;color:#ffffff !important;}
+  main h2{font-size:14pt;page-break-after:avoid;break-after:avoid;}
+  main h3{font-size:12pt;page-break-after:avoid;break-after:avoid;}
+  main > section,.cwb-fixed,.cwb-ai-stmt,.cwb-ai-content,.cwb-learn-note{
+    page-break-inside:avoid;break-inside:avoid;}
+  .cwb-prose img,main img{max-width:100%;page-break-inside:avoid;break-inside:avoid;}
+  .cwb-brief-table,.cwb-prose table{page-break-inside:auto;}
+  .cwb-brief-table tr,.cwb-prose tr{page-break-inside:avoid;break-inside:avoid;}
+  .cwb-attempt-badge,.cwb-brief-table .cwb-td-lbl,.cwb-prose th,.cwb-ai-tier-badge,
+  .cwb-ai-sec,.cwb-fixed,.cwb-learn-note{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  a{color:#000000;text-decoration:underline;}
+  header[role="banner"] a{color:#ffffff;}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all;}
+}
+</style>
+</head><body><p><a href="#cwb-main" class="cwb-skip">Skip to main content</a></p>
+<div class="cwb-hdr-bar" aria-hidden="true"></div>
+<header role="banner">
+<h1>Coursework Brief: Historical Figure – Interactive Conversational Experience</h1>
+</header><main id="cwb-main">
+<section aria-labelledby="cwb-hd-details">
+<h2 id="cwb-hd-details">Assessment Details</h2>
+<table class="cwb-brief-table" cellpadding="8" cellspacing="0" border="1" width="100%" style="border-collapse: collapse; width: 100%; border-color: #dde3e7; margin-bottom: 0;">
+<tbody>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Unit</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">Software Engineering</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Unit contact</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">Benjamin Gorman</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Level</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">Level 5</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Weighting</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">70%</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Assignment title</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">Historical Figure – Interactive Conversational Experience</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Coursework number</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">1 of 1</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Deadline</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">15 December 2026 at 12:00pm (midday)</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Mark and feedback return date</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">22 January 2027</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Type</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">Group</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Type of coursework</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">Product</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="cwb-hd-sub">
+<h2 id="cwb-hd-sub">Submission</h2>
+<table class="cwb-brief-table" cellpadding="8" cellspacing="0" border="1" width="100%" style="border-collapse: collapse; width: 100%; border-color: #dde3e7; margin-bottom: 0;">
+<tbody>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">Submission method</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">Brightspace assignment (Large/multiple file)</td>
+</tr>
+<tr>
+<td class="cwb-td-lbl" bgcolor="#edf2f5" width="220" valign="top" style="font-weight: bold; color: #012b3b; background-color: #edf2f5; font-size: 15px; border-color: #dde3e7; white-space: nowrap;">File format and additional details</td>
+<td valign="top" style="font-size: 15px; border-color: #dde3e7;">
+<div class="cwb-prose">
+<p data-start="84" data-end="363" class="PDq2pG_selectionAnchorContainer">You must submit a <span data-start="102" data-end="160"><i><b>.zip file</b></i> containing your complete project source code</span>, a <span data-start="164" data-end="203">6-minute video demonstration (.mp4)</span>, a <span data-start="207" data-end="310">group project report (PDF, maximum 12 pages excluding references)</span>, and an <span data-start="319" data-end="360">individual peer evaluation form (PDF)</span>.<span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
+<p data-start="368" data-end="453" data-is-last-node=""><strong data-start="368" data-end="453" data-is-last-node="">Full submission requirements and guidance are provided in the Task section below.</strong></p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="cwb-hd-task">
+<h2 id="cwb-hd-task">Task</h2>
+<div class="cwb-prose">
+<h3><span style="color: #22303a;"><span style="font-size: 15px; font-weight: normal;">You will work in a team to design and develop a web-based interactive conversational experience based on a historical figure of your choice. This could be a well-known historical figure such as Henry VIII, Ada Lovelace or Kamehameha the Great, or someone more niche such as Mary Anning, Nellie Bly or Graham Gore. Do not feel constrained to the standard famous-person list; unusual and interesting choices are encouraged.</span></span></h3>
+<h3><span style="color: #22303a;"><span style="font-size: 15px; font-weight: normal;">Your application must:</span></span></h3>
+<ul>
+<li><span style="color: #22303a;"><span style="font-size: 15px; font-weight: normal;">Run as a React frontend with an Express backend, written in either JavaScript or TypeScript.</span></span></li>
+<li><span style="color: #22303a;"><span style="font-size: 15px; font-weight: normal;">Use structured data, such as JSON, and application logic to control the conversational experience.</span></span></li>
+<li><span style="color: #22303a;"><span style="font-size: 15px; font-weight: normal;">Provide meaningful interaction in which user choices or actions influence how the conversation progresses.</span></span></li>
+<li><span style="color: #22303a;"><span style="font-size: 15px; font-weight: normal;">Present a responsive and well-designed user interface.</span></span></li>
+<li><span style="color: #22303a;"><span style="font-size: 15px; font-weight: normal;">Demonstrate an appropriate software architecture, including meaningful integration between the frontend and backend.</span></span></li>
+<li><span style="color: #22303a;"><span style="font-size: 15px; font-weight: normal;">Apply good coding practices to produce a structured, understandable and maintainable implementation.</span></span></li>
+</ul>
+<h3><span style="color: #22303a;"><span style="font-size: 15px; font-weight: normal;">The core conversational experience must demonstrate your team's own software design and implementation. You are not permitted to use a Large Language Model (LLM) or external generative AI service to provide the core conversational functionality. You may use these technologies to extend or enhance your own conversational system, but any such integration must be implemented through the Express backend.</span></span></h3>
+<h3><span style="font-size: 15px; color: #22303a; font-weight: normal;">Your project should demonstrate strong software engineering practice, including requirements analysis, user-focused design, architecture decisions, testing, software quality, security, robustness, collaborative development and version control using GitHub.</span></h3>
+<h2><span style="font-size: medium;">Team Working &amp; Expectations</span></h2>
+<p data-start="2090" data-end="2490" class="PDq2pG_selectionAnchorContainer">You will complete this coursework in a <strong data-start="2129" data-end="2154">team of four students</strong>. All members are expected to contribute meaningfully to the practical design and development of the application and work collaboratively using <strong data-start="2298" data-end="2308">GitHub</strong>. Your repository should provide evidence of the development process and individual contributions through appropriate use of commits, branches, pull requests, issues and code review.<span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
+<p data-start="2492" data-end="2696">Significant participation or contribution issues should be raised with the Unit Leader as early as possible. Different group sizes will only be permitted in exceptional circumstances with prior agreement.</p>
+<p data-start="2698" data-end="2742"><strong data-start="2698" data-end="2742">You must form your team by the 15th October, after this date any unallocated students will be assigned a team by the Unit Leader.</strong></p>
+<h2><span style="font-size: medium;">Submission Format</span></h2>
+<p data-start="2766" data-end="2789" class="PDq2pG_selectionAnchorContainer">Your group must submit:<span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
+<ul data-start="2791" data-end="3241">
+<li data-section-id="18ful7b" data-start="2791" data-end="2870">A <strong data-start="2795" data-end="2807">ZIP file</strong> containing the complete React and Express project source code.</li>
+<li data-section-id="3fuk7o" data-start="2871" data-end="3085">A <strong data-start="2875" data-end="2907">6-minute video demonstration</strong> of the completed application and its key interactions. The video <strong data-start="2973" data-end="3002">must not exceed 6 minutes</strong>; substantially shorter demonstrations are unlikely to provide sufficient evidence.</li>
+<li data-section-id="e869mh" data-start="3086" data-end="3162">A <strong data-start="3090" data-end="3139">group project report of no more than 12 pages</strong>, excluding references.</li>
+<li data-section-id="13loobg" data-start="3163" data-end="3241">An <strong data-start="3168" data-end="3198">individual peer evaluation</strong>, completed separately by each team member.</li>
+</ul>
+<p data-start="3243" data-end="3316">The supplied report template must be used (see under the assessment tab on Brightspace) and should provide evidence of:</p>
+<ul data-start="3318" data-end="3679">
+<li data-section-id="1nk42uk" data-start="3318" data-end="3368">Requirements and the purpose of the application.</li>
+<li data-section-id="1jm9c4x" data-start="3369" data-end="3422"><strong data-start="3371" data-end="3396">Software architecture</strong> and key design decisions.</li>
+<li data-section-id="pb32xj" data-start="3423" data-end="3475">Conversational design, data and application logic.</li>
+<li data-section-id="ayl5xl" data-start="3476" data-end="3531"><strong data-start="3478" data-end="3520">User experience and interaction design</strong> decisions.</li>
+<li data-section-id="1qcsdd5" data-start="3532" data-end="3589"><strong data-start="3534" data-end="3588">Testing, software quality, security and robustness</strong>.</li>
+<li data-section-id="1gwndwq" data-start="3590" data-end="3645">The team's <strong data-start="3603" data-end="3644">development process and use of GitHub</strong>.</li>
+<li data-section-id="pq8y15" data-start="3646" data-end="3679">Appropriate <strong data-start="3660" data-end="3678">APA references</strong>.</li>
+</ul>
+<p data-start="3681" data-end="3933">Your submission will be assessed <strong data-start="3714" data-end="3730">holistically</strong> across the application and source code, report, video demonstration and evidence of development activity. Evidence relevant to an assessment criterion may be drawn from multiple parts of the submission.</p>
+<h2><span style="font-size: medium;">Individual Contribution</span></h2>
+<p>The coursework will normally receive a <strong data-start="4002" data-end="4016">group mark</strong>. Where peer evaluation and development evidence demonstrate a significant difference in an individual's contribution, the Unit Leader may adjust that student's mark accordingly.</p>
+</div>
+</section>
+<section aria-labelledby="cwb-hd-ilos">
+<h2 id="cwb-hd-ilos">Intended Learning Outcomes</h2>
+<ol class="cwb-ilos">
+<li>Understand the software development process and lifecycle as well as activities in different stages with appreciation of software quality and relevant professional standards, legal and ethical principles.</li>
+<li>Demonstrate the ability to critically analyse the requirements, design and develop software applications.</li>
+<li>Understand and improve security and usability during the development.</li>
+<li>Demonstrate the ability to work in a team in applying the above to solve complex problems.</li>
+</ol>
+</section>
+<section class="cwb-ai-sec cwb-ai-sec-t3" aria-labelledby="cwb-hd-ai">
+<h2 id="cwb-hd-ai">AI Use</h2>
+<p class="cwb-ai-note"><em>Basic spelling and grammar correction tools are always permitted.</em></p>
+<div class="cwb-ai-tier-badge cwb-t3" aria-label="AI use tier: Tier 3 — Unrestricted AI use">● Tier 3 — Unrestricted AI use</div>
+<div class="cwb-ai-stmt">
+<p>AI may be used to complete any elements of the assessment. All AI use must be acknowledged as stipulated in the coursework brief.</p>
+</div>
+<aside class="cwb-learn-note" aria-label="Note about AI use and learning">
+<p><strong>💡 A note on AI use and your learning:</strong> These AI restrictions apply at the point of <strong>assessment</strong>, not at the point of <strong>learning</strong>. You are free to use AI tools to help you engage with lectures, reading, and course materials — exploring ideas, checking your understanding, and preparing for study. These AI guidelines apply only to your submitted work for this specific assessment.</p>
+</aside>
+</section>
+<section aria-labelledby="cwb-hd-assess">
+<h2 id="cwb-hd-assess">How Will This Be Assessed?</h2>
+<div class="cwb-prose">
+<div class="qMYqUG_convSearchResultHighlightRoot">
+<div class="" data-turn-id-container="request-WEB:d5deb8e2-a259-4e94-90f0-56982476c787-37" data-is-intersecting="true">
+<section class="text-token-text-primary w-full focus:outline-none has-data-writing-block:pointer-events-none [&amp;:has([data-writing-block])&gt;*]:pointer-events-auto R6Vx5W_threadScrollVars scroll-mb-[calc(var(--scroll-root-safe-area-inset-bottom,0px)+var(--thread-response-height))] scroll-mt-[calc(var(--header-height)+min(200px,max(70px,20svh)))]" dir="auto" data-turn-id="request-WEB:d5deb8e2-a259-4e94-90f0-56982476c787-37" data-turn-id-container="request-WEB:d5deb8e2-a259-4e94-90f0-56982476c787-37" data-testid="conversation-turn-76" data-turn="assistant">
+<div class="text-base my-auto mx-auto pb-8 [--thread-content-margin:var(--thread-content-margin-xs,calc(var(--spacing)*4))] @w-sm/main:[--thread-content-margin:var(--thread-content-margin-sm,calc(var(--spacing)*6))] @w-lg/main:[--thread-content-margin:var(--thread-content-margin-lg,calc(var(--spacing)*16))] px-(--thread-content-margin)">
+<div data-conversation-screenshot-content="" class="[--thread-content-max-width:40rem] @w-lg/main:[--thread-content-max-width:48rem] mx-auto max-w-(--thread-content-max-width) flex-1 group/turn-messages focus-visible:outline-hidden relative flex w-full min-w-0 flex-col agent-turn">
+<div class="flex max-w-full flex-col gap-4 grow">
+<div data-message-author-role="assistant" data-message-id="8e3d8d2b-535d-4981-a710-7dd9fd047433" dir="auto" data-message-model-slug="gpt-5-6" class="min-h-8 text-message relative flex w-full flex-col items-end gap-2 text-start break-words whitespace-normal outline-none keyboard-focused:focus-ring [.text-message+&amp;]:mt-1" data-turn-start-message="true" tabindex="0">
+<div class="flex w-full flex-col gap-1 empty:hidden">
+<div class="markdown prose dark:prose-invert wrap-break-word w-full dark markdown-new-styling">
+<p><strong>System Architecture &amp; Implementation – 40% (ILOs 1, 2, 3)</strong></p>
+<p>a) Architecture &amp; Design – appropriateness and quality of the overall software architecture and technical design; <br>b) Frontend &amp; Backend Integration – effective implementation and integration of the React frontend and Express backend; <br>c) Implementation Quality – effective implementation of the conversational experience, structured data and application logic, using appropriate coding practices to produce a maintainable solution.</p>
+<p><strong>User Experience &amp; Interaction – 30% (ILOs 2, 3)</strong><br>a) Interaction Design – quality and effectiveness of the interactions and conversational experience; <br>b) User Interface Design – quality, clarity and consistency of the visual interface and presentation; <br>c) Usability &amp; Responsiveness – overall usability of the application across appropriate devices and contexts.</p>
+<p><strong>Software Engineering Practice – 30% (ILOs 1, 2, 3, 4)</strong><br>a) Requirements &amp; Design Process – evidence of appropriate requirements analysis and informed design decisions; <br>b) Development &amp; Collaboration – evidence of an organised development process, effective teamwork and appropriate use of GitHub and version control; <br>c) Software Quality – evidence of appropriate testing, quality assurance, security and robustness throughout the development process.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-3 w-full empty:hidden has-[&gt;_:empty]:hidden">
+<div class="text-center"><span style="font-size: 20px;">See full marking rubric under the assessment tab on <strong>Brightspace</strong>.</span></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="cwb-hd-integrity">
+<div class="cwb-fixed">
+<h2 id="cwb-hd-integrity">Academic Integrity</h2>
+<p>The work you submit must be your own. Any attempt to gain an unfair advantage in your assessment by <strong>cheating</strong>, deception or fraud is considered an academic offence. The ‘Assessment help and support’ section of the unit (found under ‘Assessment’ in the content area) provides more guidance on avoiding academic offences, including <strong>any guidance on what will or will not be considered an academic offence in this specific assessment</strong>.</p>
+</div>
+</section>
+<section aria-labelledby="cwb-hd-support">
+<div class="cwb-fixed">
+<h2 id="cwb-hd-support">Help and Support</h2>
+<p>The ‘Assessment help and support’ section of the unit (found under ‘Assessment’ in the content area) provides information and guidance, including specific information on support for this assessment. It provides help with our policies on deadline extensions and information on support available in the university, including academic skills support and additional learning support for students with disabilities.</p>
+</div>
+</section>
+<section aria-labelledby="cwb-hd-disclaimer">
+<h2 id="cwb-hd-disclaimer">Disclaimer</h2>
+<p>The information provided in this coursework brief is correct at time of publication. In the unlikely event that any changes are deemed necessary, they will be communicated clearly via e-mail and via the VLE and a new version of this coursework brief will be made available.</p>
+</section>
+<footer role="contentinfo">
+<p class="cwb-date-issued"><strong>Date issued:</strong> 28 November 2026</p>
+<hr class="cwb-footer-rule"><img src="pic0_20261005144327518.svg" alt="Bournemouth University"></footer></main></body></html>
