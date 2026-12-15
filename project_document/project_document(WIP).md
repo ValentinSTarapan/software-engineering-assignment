@@ -302,7 +302,6 @@ Testing was carried out throughout the development process to ensure the functio
   Identify any outstanding quality limitations and explain their impact. Cross-reference supporting screenshots, tables, tests or repository evidence.
 -->
 
-- TO ADD CLEAR TESTING TO THE CODE, LATER IN THE PROJECT
 
 # PROJECT PROCESS
 
