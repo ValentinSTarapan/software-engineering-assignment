@@ -44,7 +44,7 @@ export function InputBox({ sendMessage, isDisabled }: InputBoxProps): ReactEleme
 			<input
 				name="message"
 				id="message"
-				placeholder="Have a natter with Freddie"
+				placeholder="Have a natter with Freddie (press / to start typing)"
 				maxLength={500}
 				autoComplete="off"
 				autoCorrect="on"

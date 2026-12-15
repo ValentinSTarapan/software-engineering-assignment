@@ -1,6 +1,6 @@
 /**
  * file: Message.scss
- * author: toby gore
+ * author: toby gore + ben garratt
  * AI: 25% - Refined mobile bubble widths, font sizing, and media dimensions
  */
 
@@ -334,5 +334,17 @@
 			0 0 0 0 rgba($deep-burgundy, 0.3),
 			0.75rem 0 0 0 rgba($deep-burgundy, 0.3),
 			1.5rem -0.25rem 0 0 rgba($deep-burgundy, 1);
+	}
+}
+
+// Use standard typography for chat messages when fancy fonts are disabled.
+.plain-fonts {
+	.message .bubble,
+	.message p {
+		font-family: Arial, Helvetica, sans-serif !important;
+		font-weight: 400;
+		font-style: normal;
+		font-optical-sizing: auto;
+		letter-spacing: normal;
 	}
 }

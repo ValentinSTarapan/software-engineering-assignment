@@ -19,6 +19,7 @@ import './ChatWindow.scss';
 
 import { MessageView } from '../MessageView/MessageView';
 import { InputBox } from '../InputBox/InputBox';
+import SettingsButton from '../Settings/SettingsButton';
 
 import {
 	MessageTypeSender,
@@ -38,8 +39,18 @@ import {
  * @property {Dispatch<SetStateAction<MessageType[]>>} setMessages - Updates the conversation messages.
  */
 interface ChatWindowProps {
-	messages: MessageType[];
-	setMessages: Dispatch<SetStateAction<MessageType[]>>;
+    messages: MessageType[];
+    setMessages: Dispatch<SetStateAction<MessageType[]>>;
+    useFancyFonts: boolean;
+    setUseFancyFonts: (enabled: boolean) => void;
+    useBackgroundImage: boolean;
+    setUseBackgroundImage: (enabled: boolean) => void;
+    fontSize: 'small' | 'medium' | 'large';
+    setFontSize: (size: 'small' | 'medium' | 'large') => void;
+	highContrast: boolean;
+	setHighContrast: (enabled: boolean) => void;
+	increasedTextSpacing: boolean;
+	setIncreasedTextSpacing: (enabled: boolean) => void;
 }
 
 function waitMs(ms: number): Promise<void> {
@@ -125,8 +136,22 @@ async function requestReply(payload: ChatRequestInterface): Promise<MessageType[
  * @returns {ReactElement} The chatbot conversation interface.
  * @export
  */
-export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactElement {
+export function ChatWindow({
+	messages,
+	setMessages,
+	useFancyFonts,
+	setUseFancyFonts,
+	useBackgroundImage,
+	setUseBackgroundImage,
+	fontSize,
+	setFontSize,
+	highContrast,
+	setHighContrast,
+	increasedTextSpacing,
+	setIncreasedTextSpacing
+}: ChatWindowProps): ReactElement {
 	const [isDisabled, setIsDisabled] = useState<boolean>(false);
+	const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
 	const messageViewRef = useRef<HTMLDivElement | null>(null);
 	const bottomRef = useRef<HTMLDivElement | null>(null);
 
@@ -243,8 +268,145 @@ export function ChatWindow({ messages, setMessages }: ChatWindowProps): ReactEle
 		await sendText(messageText);
 	}
 
+	useEffect(() => {
+		function handleKeyDown(event: KeyboardEvent): void {
+			const target = event.target as HTMLElement;
+
+			if (
+				target.tagName === "INPUT" ||
+				target.tagName === "TEXTAREA" ||
+				target.isContentEditable
+			) {
+				return;
+			}
+
+			switch (event.key.toLowerCase()) {
+				case "/": {
+					const messageBox = document.getElementById("message");
+
+					if (
+						messageBox instanceof HTMLTextAreaElement ||
+						messageBox instanceof HTMLInputElement
+					) {
+						event.preventDefault();
+						messageBox.focus();
+					}
+					break;
+				}
+
+				case "s": {
+					document.querySelector<HTMLButtonElement>(
+						".settings-button"
+					)?.click();
+					break;
+				}
+
+				case "d": {
+					const downloadChatButton = document.getElementById(
+						"download-chat-button"
+					);
+
+					if (downloadChatButton instanceof HTMLButtonElement) {
+						event.preventDefault();
+						downloadChatButton.click();
+					}
+					break;
+				}
+
+				case "u": {
+					const uploadChatButton = document.getElementById(
+						"upload-chat-button"
+					);
+
+					if (uploadChatButton instanceof HTMLButtonElement) {
+						event.preventDefault();
+						uploadChatButton.click();
+					}
+					break;
+				}
+			}
+		}
+
+		window.addEventListener("keydown", handleKeyDown);
+
+		return () => {
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, []);
+
 	return (
-		<section id="chat-window">
+		<section
+			id="chat-window"
+			className={useBackgroundImage ? '' : 'no-background-image'}
+		>
+			<div className="settings-button-container">
+				<SettingsButton onClick={() => setIsSettingsOpen((open) => !open)} />
+			</div>
+
+			{isSettingsOpen && (
+				<section className="settings-panel" aria-label="Settings">
+					<div className="settings-panel-header">
+						<h2>Settings</h2>
+						<button
+							type="button"
+							className="settings-close-button"
+							aria-label="Close settings"
+							onClick={() => setIsSettingsOpen(false)}
+						>
+							&times;
+						</button>
+					</div>
+					<label className="settings-option">
+						<span>Font size</span>
+
+						<select
+							value={fontSize}
+							onChange={(event) =>
+								setFontSize(event.target.value as 'small' | 'medium' | 'large')
+							}
+						>
+							<option value="small">Small</option>
+							<option value="medium">Medium</option>
+							<option value="large">Large</option>
+						</select>
+					</label>
+					<label className="settings-option">
+						<span>Increased text spacing</span>
+						<input
+							type="checkbox"
+							checked={increasedTextSpacing}
+							onChange={(event) =>
+								setIncreasedTextSpacing(event.target.checked)
+							}
+						/>
+					</label>
+					<label className="settings-option">
+						<span>Use fancy fonts</span>
+						<input
+							type="checkbox"
+							checked={useFancyFonts}
+							onChange={(event) => setUseFancyFonts(event.target.checked)}
+						/>
+					</label>
+					<label className="settings-option">
+						<span>Show background image</span>
+						<input
+							type="checkbox"
+							checked={useBackgroundImage}
+							onChange={(event) => setUseBackgroundImage(event.target.checked)}
+						/>
+					</label>
+					<label className="settings-option">
+						<span>High contrast mode</span>
+						<input
+							type="checkbox"
+							checked={highContrast}
+							onChange={(event) => setHighContrast(event.target.checked)}
+						/>
+					</label>
+				</section>
+			)}
+
 			<div id="conversation-window">
 				<MessageView
 					messages={messages}
