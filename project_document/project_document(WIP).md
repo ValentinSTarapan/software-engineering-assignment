@@ -173,7 +173,7 @@ As of right now, the project does come with reasonable amounts of technical debt
 ### Application data flow
 
 <p align="center">
-  <img src="assets/Diagrams/data_flow_diagram.png" alt="A high-level diagram explaining the communication between the front end and the back end" width="475">
+  <img src="assets/Diagrams/data_flow_diagram_horizontal.png.png" alt="A high-level diagram explaining the communication between the front end and the back end" width="475">
 </p>
 
 
