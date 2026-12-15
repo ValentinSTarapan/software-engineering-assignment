@@ -6,6 +6,11 @@
 - Trapin Sorrin
 - Dan Ball
 
+## Documents
+
+- Project document can be found under `project_document/project_document.pdf`
+- The group video can be found under `video/Software Engineering Video.mp4`; _curtain video players add 1min+ of black screen to the end_
+
 ## How to run
 
 ### 1. Install dependencies
