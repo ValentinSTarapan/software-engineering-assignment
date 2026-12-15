@@ -287,7 +287,7 @@ The server finally builds the answer as a JSON of a populated array of MessageTy
 
 ## Testing, software quality, security and robustness
 
-**Ben**
+Testing was carried out throughout the development process to ensure the functional and non-functional requirements were met. Functional testing included checking core chat functionality, message submission, message display, input validation, character limits and multi-line text input, alongside testing different conversational interactions and ensuring messages were successfully communicated between the frontend and backend. Integration testing was used to verify communication between the React client, Express server and shared TypeScript package. Usability and accessibility were considered through the consistency of the UI, keyboard only compatability and the behaviour of inputs, while responsive behaviour was checked to ensure the application remained usable across different screen sizes. Non-functional testing focused on reliability, maintainability and robustness of the system. Security and robustness were supported through input validation, handling and managing of server requests and errors, and avoiding the exposure of sensitive configuration information. Although the application was tested against its key requirements, there are still some limitations such as automated accessibility, security and cross-device testing.
 
 <!--
   Summarise your testing approach and concrete evidence/results: relevant functional tests, conversational paths, frontend–backend integration, usability/accessibility and responsive behaviour.
