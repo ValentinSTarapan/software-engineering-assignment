@@ -283,16 +283,15 @@ The server finally builds the answer as a JSON of a populated array of MessageTy
 - All functions that exist in the front-end and back-end are properly documented via JSDocs (See Figure 10).
 
 ```tsx
- /**
-     * Updates the font size preference and saves it to local storage.
-     * @param {FontSize} size - The font size to apply (small, medium or large).
-     * @returns {void}
-     */
-    function updateFontSize(size: FontSize): void {
-        setFontSize(size);
-        localStorage.setItem('fontSize', size);
-    }
-
+/**
+ * Updates the font size preference and saves it to local storage.
+ * @param {FontSize} size - The font size to apply (small, medium or large).
+ * @returns {void}
+ */
+function updateFontSize(size: FontSize): void {
+	setFontSize(size);
+	localStorage.setItem('fontSize', size);
+}
 ```
 
 <p align="center"><b><i>Figure 10. Example of a JSDoc comment</i></b></p>
