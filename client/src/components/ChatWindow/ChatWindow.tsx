@@ -269,67 +269,70 @@ export function ChatWindow({
 	}
 
 	useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent): void {
-        const target = event.target as HTMLElement;
+		function handleKeyDown(event: KeyboardEvent): void {
+			const target = event.target as HTMLElement;
 
-        // Ignore shortcuts while typing.
-        if (
-            target.tagName === "INPUT" ||
-            target.tagName === "TEXTAREA" ||
-            target.isContentEditable
-        ) {
-            return;
-        }
+			if (
+				target.tagName === "INPUT" ||
+				target.tagName === "TEXTAREA" ||
+				target.isContentEditable
+			) {
+				return;
+			}
 
-        // "/" focuses the message box.
-        if (event.key === "/") {
-            const messageBox = document.getElementById("message");
+			switch (event.key.toLowerCase()) {
+				case "/": {
+					const messageBox = document.getElementById("message");
 
-            if (
-                messageBox instanceof HTMLTextAreaElement ||
-                messageBox instanceof HTMLInputElement
-            ) {
-                event.preventDefault();
-                messageBox.focus();
-            }
-        }
+					if (
+						messageBox instanceof HTMLTextAreaElement ||
+						messageBox instanceof HTMLInputElement
+					) {
+						event.preventDefault();
+						messageBox.focus();
+					}
+					break;
+				}
 
-        // "s" opens settings.
-        if (event.key.toLowerCase() === "s") {
-            document.querySelector<HTMLButtonElement>(
-                ".settings-button"
-            )?.click();
-        }
+				case "s": {
+					document.querySelector<HTMLButtonElement>(
+						".settings-button"
+					)?.click();
+					break;
+				}
 
-        // "d" downloads chat history.
-		if (event.key.toLowerCase() === "d") {
-			const downloadChatButton = document.getElementById(
-				"download-chat-button"
-			);
+				case "d": {
+					const downloadChatButton = document.getElementById(
+						"download-chat-button"
+					);
 
-			if (downloadChatButton instanceof HTMLButtonElement) {
-				event.preventDefault();
-				downloadChatButton.click();
+					if (downloadChatButton instanceof HTMLButtonElement) {
+						event.preventDefault();
+						downloadChatButton.click();
+					}
+					break;
+				}
+
+				case "u": {
+					const uploadChatButton = document.getElementById(
+						"upload-chat-button"
+					);
+
+					if (uploadChatButton instanceof HTMLButtonElement) {
+						event.preventDefault();
+						uploadChatButton.click();
+					}
+					break;
+				}
 			}
 		}
 
-		// "u" uploads chat history.
-		if (event.key.toLowerCase() === "u") {
-			const uploadChatButton = document.getElementById(
-				"upload-chat-button"
-			);
+		window.addEventListener("keydown", handleKeyDown);
 
-			if (uploadChatButton instanceof HTMLButtonElement) {
-				event.preventDefault();
-				uploadChatButton.click();
-			}
-		}
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-        window.removeEventListener("keydown", handleKeyDown);
-    };
-}, []);
+		return () => {
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, []);
 
 	return (
 		<section
