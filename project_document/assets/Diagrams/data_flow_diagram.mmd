@@ -1,0 +1,60 @@
+---
+config:
+  layout: elk
+  elk:
+    nodePlacementStrategy: BRANDES_KOEPF
+  flowchart:
+    wrappingWidth: 600
+    curve: step
+    nodeSpacing: 40
+    rankSpacing: 60
+---
+flowchart LR
+    U(["User<br/>(external entity)"])
+
+    subgraph FE["Front end: React + TypeScript"]
+        direction TB
+        P1["1.0 Capture and<br/>validate input"]
+        P2["2.0 Build<br/>ChatRequest"]
+        D1[("D1 Chat history<br/>(React state)")]
+        P6["6.0 Display<br/>replies"]
+        P7["7.0 Poll server<br/>status"]
+    end
+
+    subgraph API["JSON over HTTP"]
+        direction TB
+        J1["<b>POST /api/messages/send</b><br/><i>ChatRequestInterface (lastTopicId may be null)</i><br/><code>#123;<br/>&nbsp;&nbsp;#quot;message#quot;: #123;<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;id#quot;: 1765789200000,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;text#quot;: #quot;Tell me about Live Aid#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;sender#quot;: #quot;user#quot;<br/>&nbsp;&nbsp;#125;,<br/>&nbsp;&nbsp;#quot;lastTopicId#quot;: #quot;wembley_1986#quot;,<br/>&nbsp;&nbsp;#quot;recentReplyIds#quot;: #91;#quot;...#quot;#93;,<br/>&nbsp;&nbsp;#quot;seenTopicIds#quot;: #91;#quot;...#quot;#93;<br/>#125;</code>"]
+        J2["<b>200 OK</b><br/><i>Array&lt;MessageType&gt;, length ≥ 1 (sender may be #quot;info#quot;)</i><br/><code>#91;<br/>&nbsp;&nbsp;#123;<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;id#quot;: 1765789200500,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;text#quot;: #quot;...#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;sender#quot;: #quot;freddie#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;topicId#quot;: #quot;...#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;replyId#quot;: #quot;...#quot;,<br/>&nbsp;&nbsp;&nbsp;&nbsp;#quot;options#quot;: #91;#quot;...#quot;#93;<br/>&nbsp;&nbsp;#125;<br/>#93;</code>"]
+        J3["<b>400 Bad Request</b><br/><code>#123; #quot;error#quot;: #quot;Message cannot be empty.#quot; #125;</code><br/><i>also: must be a string /<br/>cannot exceed 500 characters</i>"]
+        J4["<b>GET /api/health/check → 200 OK</b><br/><code>#123; #quot;status#quot;: #quot;ok#quot; #125;</code>"]
+    end
+
+    subgraph BE["Back end: Express"]
+        direction TB
+        P3["3.0 Validate<br/>request"]
+        P4["4.0 Match<br/>message"]
+        P5["5.0 Build<br/>reply"]
+        D2[("D2 Conversation data<br/>topics, keywords,<br/>replies, fallbacks")]
+        P8["8.0 Health<br/>check"]
+    end
+
+    U -- "message text" --> P1
+    P1 -- "valid text" --> P2
+    D1 -- "topicIds, replyIds" --> P2
+    P2 -- "user MessageType" --> D1
+    P2 ==> J1 ==> P3
+    P3 -- "validated request" --> P4
+    D2 -- "keywords, options, redirects" --> P4
+    P4 -- "safety / topic / fallback" --> P5
+    D2 -- "reply variants" --> P5
+    P5 ==> J2 ==> P6
+    P3 -. "invalid text" .-> J3 -.-> P6
+    P7 -. "poll" .-> P8 -.-> J4 -.-> P7
+    P6 -- "Freddie messages" --> D1
+    P6 -- "rendered replies" --> U
+
+    classDef json fill:#fffbe6,stroke:#b8860b,text-align:left,font-size:13px
+    class J1,J2,J3,J4 json
+    style FE fill:#fdf2fd,stroke:#e879f9
+    style BE fill:#f0fbf9,stroke:#2dd4bf
+    style API fill:#ffffff,stroke:#999,stroke-dasharray:4 3
