@@ -117,7 +117,7 @@ We have identified 3 API routes required for the project funtionality:
 
 - '/api/health/check' -> Route used by a GET HTTP command used by the client whenever a server connection check is needed.
 
-As we have expected the routes to be used by both the back-end and front-end (Figure modularity), all have been grouped in a shared "APIRoutes" class that lives in the shared environment of the project.
+As we have expected the routes to be used by both the back-end and front-end (Figure 2), all have been grouped in a shared "APIRoutes" class that lives in the shared environment of the project.
 
 
 <p align="center">
@@ -125,7 +125,7 @@ As we have expected the routes to be used by both the back-end and front-end (Fi
 </p>
 
 
-<p align="center"><b><i>Figure X. Estabilished API routes class</i></b></p>
+<p align="center"><b><i>Figure 1. Estabilished API routes class</i></b></p>
 
 ### Modularity
 
@@ -137,7 +137,7 @@ The team has decided to create a modular back-end for the following reasons:
 - Easier testing: can test individual modules. Eg: can test buildReply() without the requirement of sending HTTP requests
 - Readability: easy to explain and justify design choices due to the one-way layered nature of the source (routes -> middleware -> controllers -> services -> data/helpers).
 
-However, as more modules are created, managing the files and the wirings becomes more complex and can lead to unused code still being found in the codebase, such as 'request_validation.ts'. (See Figure X modularity one)
+However, as more modules are created, managing the files and the wirings becomes more complex and can lead to unused code still being found in the codebase, such as 'request_validation.ts'. (See Figure 2)
 
 
 
@@ -147,13 +147,13 @@ However, as more modules are created, managing the files and the wirings becomes
 </p>
 
 
-<p align="center"><b><i>Figure X. Diagram showcasing the modularity of the server source code, including the controllers, routes, middleware, helpers and services</i></b></p>
+<p align="center"><b><i>Figure 2. Diagram showcasing the modularity of the server source code, including the controllers, routes, middleware, helpers and services</i></b></p>
 
 ### Maintainability
 
 Maintainability describes how easily a system can be understood, corrected and extended over its lifetime. For a chatbot built by four developers working in parallel it is crucial that every member is able to read, change and test code they did not write, without breaking another member's work.
 
-In its current state, the project is designed as a one-way layered flow (See Figure modularity), for both the front-end and back-end sources, ensuring that changes stay within their respective layers.
+In its current state, the project is designed as a one-way layered flow (See Figure 2), for both the front-end and back-end sources, ensuring that changes stay within their respective layers.
 
 Both sides of the application use one shared set of types, along with strict TypeScript flags, leading to errors being caught before the code is run.
 
@@ -161,7 +161,7 @@ Adding more replies to the chatbot is simply done within '/data/topics/' and req
 
 Any changes done to the project can easily be tracked due to the existing file headers (checked by a script), JSDoc comments and the numbered GitHub branches. Headers also ensure that ownership is clear.
 
-As of right now, the project does come with reasonable amounts of technical debt, in the form of functions that are either unfinished or deprecated but still exist in the codebase ('fallback_message.ts', 'json_validation.ts', 'request_validation.ts'). (See Figure modularity)
+As of right now, the project does come with reasonable amounts of technical debt, in the form of functions that are either unfinished or deprecated but still exist in the codebase ('fallback_message.ts', 'json_validation.ts', 'request_validation.ts'). (See Figure 2)
 
 
 ### Application data flow
@@ -171,12 +171,12 @@ As of right now, the project does come with reasonable amounts of technical debt
 </p>
 
 
-<p align="center"><b><i>Figure 2. High level diagram explaining the structure of the data-flow between the front end and the back end</i></b></p>
+<p align="center"><b><i>Figure 3. High level diagram explaining the structure of the data-flow between the front end and the back end</i></b></p>
 
 
 **Overview**
 
-The front-end and back-end communicate ONLY through JSON over HTTP with the help of the shared 'APIRoutes' (POST /api/messages/send for chat, and GET /api/health/check polled by ServerStatus) (see Figure 2). Additionally, shared TypeScript types fix the contract at compile time.
+The front-end and back-end communicate ONLY through JSON over HTTP with the help of the shared 'APIRoutes' (POST /api/messages/send for chat, and GET /api/health/check polled by ServerStatus) (see Figure 3). Additionally, shared TypeScript types fix the contract at compile time.
 
 **Front-end**
 
@@ -210,14 +210,14 @@ The server itself is stateless. Instead, the conversation's state is rebuilt by 
 </p>
 
 
-<p align="center"><b><i>Figure Chat Flow. A flowchart of 3 possible chats with Freddie</i></b></p>
+<p align="center"><b><i>Figure 4. A flowchart of 3 possible chats with Freddie</i></b></p>
 
 <p align="center">
   <img src="assets/data_code_snippet.png" alt="A code snippet of the data structure" width="475">
 </p>
 
 
-<p align="center"><b><i>Figure data code snippet. A snippet of the JSON data code</i></b></p>
+<p align="center"><b><i>Figure 5. A snippet of the JSON data code</i></b></p>
 
 ## User experience and interface design
 
@@ -230,7 +230,7 @@ The server itself is stateless. Instead, the conversation's state is rebuilt by 
   Discuss clarity, consistency, accessibility, navigation and responsive behaviour across devices; refer to user needs and design trade-offs, not just visual appearance.
 -->
 
-The interface was prototyped in Figma before development, using two rounds of wireframes (Figures X and Y). The first version split the screen evenly between a large character panel and a "Chat history" column. Suggested questions and the input box were under the character, away from the conversation. Reviewing it against our personas showed that this pulled attention away from the conversation, which is the core of the experience. It also put the input far from the replies it produced. The second version moved the suggestions and input into a single "Conversation" panel and made that panel the focus of the screen. The character stays the same size, but clutter such as the quote, the "In character" label and the message counter was removed. The "Chat file" dropdown was replaced by visible "Download chat" and "Upload chat" buttons, because hidden menus are harder to find for less confident users.
+The interface was prototyped in Figma before development, using two rounds of wireframes (the second round is shown in Figure 6). The first version split the screen evenly between a large character panel and a "Chat history" column. Suggested questions and the input box were under the character, away from the conversation. Reviewing it against our personas showed that this pulled attention away from the conversation, which is the core of the experience. It also put the input far from the replies it produced. The second version moved the suggestions and input into a single "Conversation" panel and made that panel the focus of the screen. The character stays the same size, but clutter such as the quote, the "In character" label and the message counter was removed. The "Chat file" dropdown was replaced by visible "Download chat" and "Upload chat" buttons, because hidden menus are harder to find for less confident users.
 
 Clarity and navigation. The app is a single page with no navigation to learn, and everything happens in one conversation panel. Freddie's messages are labelled with his name and initials. Suggested messages give new users a way to start, and each one is guaranteed a real answer rather than a fallback reply. The input placeholder, "type your question here or click one of the suggested questions above", tells users both ways to take part.
 
@@ -252,7 +252,7 @@ Trade-offs. Making the conversation the focus came at the cost of a larger, more
   Figure 1. Insert a numbered caption below each figure or table and describe the figure. Captions should be in Times New Roman 9-point italic bold font. One-line captions should be centred; multi-line captions should be justified. For example, this caption should be:
 -->
 
-<p align="center"><b><i>Figure Prototype. The second version of the prototyped user interface</i></b></p>
+<p align="center"><b><i>Figure 6. The second version of the prototyped user interface</i></b></p>
 
 # IMPLEMENTATION
 
@@ -278,7 +278,7 @@ Trade-offs. Making the conversation the focus came at the cost of a larger, more
 </p>
 
 
-<p align="center"><b><i>Figure 3. Diagram explaining the path the user input follows, from the moment the user inputs their message, the data structure created and sent to the server and the handling of the server response</i></b></p>
+<p align="center"><b><i>Figure 7. Diagram explaining the path the user input follows, from the moment the user inputs their message, the data structure created and sent to the server and the handling of the server response</i></b></p>
 
 **Step 1. Capturing input**
  The user can type a message in the InputBox (limited to 500 characters by the input itself) or click one of Freddie's suggested answers in AnswerOptions. Both routes end in the same function, sendText() in ChatWindow, so typed and clicked answers are handled the same way. A submitted form first calls event.preventDefault(), trims the text and resets the field. sendText() then stops early if a request is already in progress (isDisabled) or if isValidMessage() fails. Empty messages are ignored with a console warning, and messages over 500 characters trigger an alert. Nothing is sent to the server in either case.
@@ -314,20 +314,20 @@ The server finally builds the answer as a JSON of a populated array of MessageTy
 </p>
 
 
-<p align="center"><b><i>Figure 4. Diagram of the data flow of the user message and it's mutations generated by the server</i></b></p>
+<p align="center"><b><i>Figure 8. Diagram of the data flow of the user message and it's mutations generated by the server</i></b></p>
 
 
 **Important mentions**
 - The client holds the state in order for the back-end to be simpler, for tests to be more efficiently created and to ensure that each request carries all the required data
 - The earlier mentioned ChatRequestInterface and MessageType live in a shared environment, ensuring that both the server and the client agree on only one contract
-- All functions that exist in the front-end and back-end are properly documented via JSDocs (See Figure JSDoc_example).
+- All functions that exist in the front-end and back-end are properly documented via JSDocs (See Figure 9).
 
 <p align="center">
   <img src="assets/JSDoc_example.png" alt="A screenshot of a JSDoc style comment" width="475">
 </p>
 
 
-<p align="center"><b><i>Figure JSDoc. Example of a JSDoc comment</i></b></p>
+<p align="center"><b><i>Figure 9. Example of a JSDoc comment</i></b></p>
 
 
 ## Testing, software quality, security and robustness
