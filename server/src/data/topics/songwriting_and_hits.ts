@@ -75,13 +75,24 @@ export const SONGWRITING_AND_HITS_TOPICS: TopicFileInterface = {
 	},
 	lyric_easter_eggs: {
 		level: 'open',
-		keywords: ['bicycle', 'bike', 'lyric', 'easter egg', 'sing a line'],
+		keywords: [
+			'bicycle',
+			'bike',
+			'bikes',
+			'tricycle',
+			'tricycles',
+			'horses',
+			'hay',
+			'lyric',
+			'easter egg',
+			'sing a line',
+		],
 		replies: [
 			{
 				id: 'lyric_easter_eggs.1',
 				parts: [
 					'I want to ride my bicycle, I want to ride my bike!',
-					'Spot a line from a song, darling, and I might just tip my hat to it.',
+					"Not tricycles, darling — proper bicycles, though if you ask what horses eat, it's hay, hay, hay!",
 				],
 				song: 'Bicycle Race',
 			},

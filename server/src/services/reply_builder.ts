@@ -9,16 +9,17 @@
  * Requirements: R-CON-10, R-CON-11, R-CON-12, R-CON-24
  */
 
-import type {
-    ChatRequestInterface,
-    ChatResponseInterface,
-    ConversationDataInterface,
-    MessageType,
-    ReplyInterface,
-    TopicInterface
-} from "group-4-shared";
-import type {MatchResultType} from "./matching/match_pipeline.ts";
-import {SAFETY_MESSAGE} from "../data/safety.ts";
+import {
+	type ChatRequestInterface,
+	type ChatResponseInterface,
+	type ConversationDataInterface,
+	type MessageType,
+	MessageTypeSender,
+	type ReplyInterface,
+	type TopicInterface,
+} from 'group-4-shared';
+import type { MatchResultType } from './matching/match_pipeline.ts';
+import { SAFETY_MESSAGE } from '../data/safety.ts';
 
 /**
  * Converts a `MatchResultType` into a `ChatResponseInterface` containing safety, topic, or
@@ -37,22 +38,28 @@ import {SAFETY_MESSAGE} from "../data/safety.ts";
  * const response = await buildReply(result, data, request);
  */
 export async function buildReply(
-    result: MatchResultType,
-    data: ConversationDataInterface,
-    request: ChatRequestInterface
+	result: MatchResultType,
+	data: ConversationDataInterface,
+	request: ChatRequestInterface,
 ): Promise<ChatResponseInterface> {
-    switch (result.kind) {
-        case 'safety':
-            return {messages: createSafetyMessages()};
-        case 'topic': {
-            const topic: TopicInterface | undefined = data.topics[result.topicId];
-            if (topic === undefined) return {messages: buildFallbackMessages(data, request)};
-            const reply = pickReply(topic.replies, request.recentReplyIds);
-            return {messages: createReplyMessages(reply, result.topicId, topic.options?.map(option => option.label))};
-        }
-        case 'fallback':
-            return {messages: buildFallbackMessages(data, request)};
-    }
+	switch (result.kind) {
+		case 'safety':
+			return { messages: createSafetyMessages() };
+		case 'topic': {
+			const topic: TopicInterface | undefined = data.topics[result.topicId];
+			if (topic === undefined) return { messages: buildFallbackMessages(data, request) };
+			const reply = pickReply(topic.replies, request.recentReplyIds);
+			return {
+				messages: createReplyMessages(
+					reply,
+					result.topicId,
+					topic.options?.map((option) => option.label),
+				),
+			};
+		}
+		case 'fallback':
+			return { messages: buildFallbackMessages(data, request) };
+	}
 }
 
 /**
@@ -69,11 +76,11 @@ export async function buildReply(
  * return {messages: buildFallbackMessages(data, request)};
  */
 function buildFallbackMessages(
-    data: ConversationDataInterface,
-    request: ChatRequestInterface
+	data: ConversationDataInterface,
+	request: ChatRequestInterface,
 ): ReadonlyArray<MessageType> {
-    const reply = pickReply(data.fallbacks, request.recentReplyIds);
-    return createReplyMessages(reply, undefined, undefined);
+	const reply = pickReply(data.fallbacks, request.recentReplyIds);
+	return createReplyMessages(reply, undefined, undefined);
 }
 
 /**
@@ -89,13 +96,17 @@ function buildFallbackMessages(
  * How to use:
  * const reply = pickReply(topic.replies, request.recentReplyIds);
  */
-function pickReply(
-    replies: ReadonlyArray<ReplyInterface>,
-    recentReplyIds: ReadonlyArray<string>
-): ReplyInterface {
-    const unused = replies.filter(reply => !recentReplyIds.includes(reply.id));
-    const list = unused.length === 0 ? replies : unused;
-    return list[Math.floor(Math.random() * list.length)];
+function pickReply(replies: ReadonlyArray<ReplyInterface>, recentReplyIds: ReadonlyArray<string>): ReplyInterface {
+	const unused = replies.filter((reply) => !recentReplyIds.includes(reply.id));
+	const list = unused.length === 0 ? replies : unused;
+	return list[Math.floor(Math.random() * list.length)];
+}
+
+/**
+ * Normalises straight and curly apostrophes so song titles match reliably.
+ */
+function normaliseSongKey(song: string): string {
+	return song.replace(/[’']/g, "'").trim().toLowerCase();
 }
 
 /**
@@ -113,18 +124,37 @@ function pickReply(
  * const messages = createReplyMessages(reply, 'hello');
  */
 function createReplyMessages(
-    reply: ReplyInterface,
-    topicId: string | undefined,
-    options: ReadonlyArray<string> | undefined
+	reply: ReplyInterface,
+	topicId: string | undefined,
+	options: ReadonlyArray<string> | undefined,
 ): ReadonlyArray<MessageType> {
-    return reply.parts.map((part, index) => ({
-        id: Date.now() + index,
-        text: part,
-        sender: 'freddie',
-        topicId,
-        replyId: reply.id,
-        options: index === (reply.parts.length - 1) ? options : undefined
-    }));
+	const baseTime = Date.now();
+	const audioUrl = resolveAudioUrl(reply.song);
+
+	const textMessages: MessageType[] = reply.parts.map((part, index) => ({
+		id: baseTime + index,
+		text: part,
+		sender: MessageTypeSender.Freddie,
+		topicId,
+		replyId: reply.id,
+		options: !audioUrl && index === reply.parts.length - 1 ? options : undefined,
+	}));
+
+	if (!audioUrl) {
+		return textMessages;
+	}
+
+	const audioMessage: MessageType = {
+		id: baseTime + textMessages.length,
+		text: reply.parts.join(' '),
+		sender: MessageTypeSender.FreddieMediaAudio,
+		topicId,
+		replyId: reply.id,
+		'media-src': audioUrl,
+		options,
+	};
+
+	return [...textMessages, audioMessage];
 }
 
 /**
@@ -138,5 +168,26 @@ function createReplyMessages(
  * return {messages: createSafetyMessages()};
  */
 function createSafetyMessages(): ReadonlyArray<MessageType> {
-    return [{id: Date.now(), text: SAFETY_MESSAGE, sender: 'info'}];
+	return [{ id: Date.now(), text: SAFETY_MESSAGE, sender: 'info' }];
+}
+
+/**
+ * Maps known song titles on `ReplyInterface` to static asset URLs served from `server/public/assets`.
+ */
+const SONG_AUDIO_MAP: Readonly<Record<string, string>> = {
+	[normaliseSongKey('Another One Bites the Dust')]: '/assets/another_one_bites_the_dust.mp3',
+	[normaliseSongKey('Bohemian Rhapsody')]: '/assets/tunderbolts_and_lightning.mp3',
+	[normaliseSongKey("Don't Stop Me Now")]: '/assets/mr_fahrenheit.mp3',
+	[normaliseSongKey('Bicycle Race')]: '/assets/hey_hey_hey.mp3',
+};
+
+/**
+ * Resolves a song title to its public asset URL if available.
+ *
+ * @param {string | undefined} song - Song label attached to a reply variant.
+ * @returns {string | undefined} Asset path under `/assets/`, or `undefined` when unmapped.
+ */
+function resolveAudioUrl(song: string | undefined): string | undefined {
+	if (!song) return undefined;
+	return SONG_AUDIO_MAP[normaliseSongKey(song)];
 }

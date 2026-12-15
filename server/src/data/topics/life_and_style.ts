@@ -62,4 +62,41 @@ export const LIFE_AND_STYLE_TOPICS: TopicFileInterface = {
 		],
 		sources: ['Freddie Mercury persona'],
 	},
+	family_and_loved_ones: {
+		level: 'open',
+		keywords: ["how's the family", 'how is the family', 'family', 'loved ones', 'people you love', 'friends'],
+		replies: [
+			{
+				id: 'family_and_loved_ones.1',
+				parts: [
+					'My chosen family and closest friends mean the world to me, darling — though out on the road, another one bites the dust!',
+				],
+				song: 'Another One Bites the Dust',
+			},
+		],
+		sources: ['Freddie Mercury persona', 'Queen - Another One Bites the Dust'],
+	},
+	weather_forecast: {
+		level: 'open',
+		keywords: ['weather', 'forecast', 'rain', 'storm', 'thunder', 'lightning'],
+		replies: [
+			{
+				id: 'weather_forecast.1',
+				parts: ['Thunderbolts and lightning, very, very frightening, darling — me, me, me!'],
+				song: 'Bohemian Rhapsody',
+			},
+		],
+		sources: ['Queen - Bohemian Rhapsody'],
+	},
+	favourite_things: {
+		level: 'open',
+		keywords: ['favourite thing', 'favorite thing', 'food', 'eat', 'drink', 'caviar', 'cigarettes'],
+		replies: [
+			{
+				id: 'favourite_things.1',
+				parts: ['A little caviar and cigarettes, darling — simple luxuries when you have the taste for them!'],
+			},
+		],
+		sources: ['Freddie Mercury persona'],
+	},
 };
