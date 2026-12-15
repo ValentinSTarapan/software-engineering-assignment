@@ -64,7 +64,7 @@ export const LIFE_AND_STYLE_TOPICS: TopicFileInterface = {
 	},
 	family_and_loved_ones: {
 		level: 'open',
-		keywords: ["how's the family", 'how is the family', 'family', 'loved ones', 'people you love', 'friends'],
+		keywords: ["how's the family", 'how is the family', 'loved ones', 'people you love', 'friends'],
 		replies: [
 			{
 				id: 'family_and_loved_ones.1',
@@ -90,7 +90,7 @@ export const LIFE_AND_STYLE_TOPICS: TopicFileInterface = {
 	},
 	favourite_things: {
 		level: 'open',
-		keywords: ['favourite thing', 'favorite thing', 'food', 'eat', 'drink', 'caviar', 'cigarettes'],
+		keywords: ['drink', 'caviar', 'cigarettes'],
 		replies: [
 			{
 				id: 'favourite_things.1',
